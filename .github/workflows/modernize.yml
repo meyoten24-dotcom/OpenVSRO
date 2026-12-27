@@ -6,6 +6,7 @@
 #   noui           the servers without any window code
 #   includes       every source on its own, without precompiled headers: shows a missing #include
 #   packets        the packet types and structures are the committed ones (tests/expected)
+#   linux          the servers for Linux with their tests; the packet structures are those of Windows
 #
 # Starting the servers needs databases and the game data, which are not in the repository:
 # tests/run_servers.py does that on a machine that has them (docs/MODERNIZE.md).
@@ -94,6 +95,22 @@ jobs:
             ${{ matrix.out }}/bin/*.exe
             ${{ matrix.out }}/bin/*.dll
           if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the compiler and the headers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends g++-14 ninja-build python3 unixodbc-dev gdb
+      - name: Build the servers, build and run the tests
+        run: |
+          python3 Platform/Linux/build.py
+          ninja -f build/linux/build.ninja servers tests
+      - name: Compare the packet structures with those of Windows
+        run: python3 Platform/Linux/check_layouts.py
 
   packets:
     needs: toolchain

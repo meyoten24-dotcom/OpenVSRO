@@ -24,6 +24,11 @@
 # The client links the last D3DX 9 of the NuGet package Microsoft.DXSDK.D3DX (pinned by SHA-256,
 # toolchain/fetch_d3dx.py) and the DirectX libraries of the Windows SDK.
 #
+# The linux job builds the servers for Linux on Ubuntu 24.04 with GCC 14 (docs/LINUX.md), runs the
+# tests, compares the packet structures with those of Windows and packs the programs as
+# OpenVSRO-Linux-vX.Y.Z.tar.gz: a tar file keeps the execute permission, a workflow artifact does
+# not. There is no crash report URL in them: the Linux servers write a crash to a file only.
+#
 # The client's and the launcher's resources are in the repository (res\*.res), so the release
 # exes carry the original dialogs, bitmaps and icons.
 name: Build
@@ -214,8 +219,42 @@ jobs:
           path: ${{ matrix.files }}
           if-no-files-found: error
 
+  linux:
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the compiler and the headers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends g++-14 ninja-build python3 unixodbc-dev gdb
+      - name: Build the servers, build and run the tests
+        run: |
+          python3 Platform/Linux/build.py
+          ninja -f build/linux/build.ninja servers tests
+      - name: Compare the packet structures with those of Windows
+        run: python3 Platform/Linux/check_layouts.py
+      # Without the debug information (90 % of the size). The names of the functions stay: the
+      # call stack of a crash file needs them.
+      - name: Pack
+        env:
+          NEXT: ${{ needs.version.outputs.tag }}
+        run: |
+          dir=OpenVSRO-Linux-$NEXT
+          mkdir -p "stage/$dir" dist
+          cp build/linux/bin/* "stage/$dir/"
+          strip --strip-debug "stage/$dir"/*
+          tar -C stage --owner=0 --group=0 -czf "dist/$dir.tar.gz" "$dir"
+          tar -tvzf "dist/$dir.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Linux
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
   release:
-    needs: [version, build]
+    needs: [version, build, linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -239,6 +278,7 @@ jobs:
             g=$(basename "$g")
             (cd "stage/$g" && zip -qr "../../dist/OpenVSRO-$g-$NEXT.zip" .)
           done
+          cp artifacts/Linux/*.tar.gz dist/
           for z in dist/*.zip; do echo "== $z"; unzip -l "$z" | tail -n +4 | head -n -2; done
       - name: Publish the release
         env:
@@ -257,7 +297,10 @@ jobs:
             echo "(sro_client.exe, Silkroad.exe, Replacer.exe, GFXFileManager.dll) and SMC (smc.exe,"
             echo "CommonGuiControl.dll, VerData.dll, MailSender.dll, SMPlugins\\; start with \`smc.exe 1\`, see docs/INSTALL.md)."
             echo
-            echo "Everything is 64-bit and needs a 64-bit Windows. The DLLs next to a program have to be"
+            echo "OpenVSRO-Linux-$next.tar.gz has the servers for x86-64 Linux (Ubuntu 24.04, Debian 13 or"
+            echo "later, with unixODBC and FreeTDS); see docs/LINUX.md."
+            echo
+            echo "Everything is 64-bit; the zips need a 64-bit Windows. The DLLs next to a program have to be"
             echo "64-bit too: the original 32-bit XTrap4Server.dll and billing DLLs cannot be loaded, the"
             echo "servers run without them. The client needs D3DX9_43.dll and D3DCompiler_43.dll (64-bit), which"
             echo "the DirectX End-User Runtimes of June 2010 install. See docs/MODERNIZE.md."
@@ -267,7 +310,7 @@ jobs:
             echo "\`GatewayServer\` block (tools/gen_silk_constants.py and tools/gen_certify_constants.py"
             echo "write them from your own original exes; docs/INSTALL.md, step 7)."
             echo
-            echo "Crash reporting is on by default (not in the originals): the servers, sro_client.exe"
+            echo "Crash reporting is on by default in the Windows programs (not in the originals): the servers, sro_client.exe"
             echo "and Silkroad.exe send their crashes to the OpenVSRO developers (release"
             echo "\`openvsro@$next\`): a minidump of crashes and asserts (one per assert site per 10"
             echo "minutes; threads, stacks, part of the process memory - for the client this can include"

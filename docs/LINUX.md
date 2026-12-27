@@ -21,6 +21,10 @@ python3 Platform/Linux/check_layouts.py         # needs gdb
 `CXX` chooses the compiler (default `g++-14`). `build.py` takes the source lists from `targets.py`,
 so a new source file needs no second entry.
 
+Every release has the programs as `OpenVSRO-Linux-vX.Y.Z.tar.gz`, built on Ubuntu 24.04. They need
+Ubuntu 24.04, Debian 13 or later and the packages `unixodbc` and `tdsodbc`. The debug information is
+not in them; the call stack of a crash has the names of the functions.
+
 ## Run
 
 The configuration and the data are those of Windows: `Server.cfg`, `Data`, `Script` and the rest next
