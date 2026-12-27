@@ -22,7 +22,9 @@ struct SMsgMapEntry
     SMsgMapHandler  handler;        // +0x18 stored by the dynamic initializer
 };
 
-// The handler signatures InvokeMessageHandler (0xB92540) knows. "msg" is the dispatched MSG.
+// The handler signatures InvokeMessageHandler (0xB92540) knows. "msg" is the dispatched MSG. The four
+// *_MESSAGE_HWND serve the windows' own notices (code 0x2), whose record holds two pointers in place of
+// a MSG: they pass the info pointer and the argument pointer.
 enum
 {
     MSGSIG_I_ID             = 2,    // int  (UINT nId)
@@ -32,10 +34,10 @@ enum
     MSGSIG_I_WPARAM_LOWORD_LPARAM = 16, // int (WPARAM, LOWORD(lParam), lParam)
     MSGSIG_V_WPARAM_POINT   = 17,   // void (WPARAM, LOWORD(lParam), HIWORD(lParam))
     MSGSIG_I                = 35,   // int  ()
-    MSGSIG_V_MESSAGE_HWND   = 38,   // void (message, hwnd)
-    MSGSIG_I_MESSAGE_HWND   = 39,   // int  (message, hwnd)
-    MSGSIG_V_ID_MESSAGE_HWND = 40,  // void (UINT nId, message, hwnd)
-    MSGSIG_I_ID_MESSAGE_HWND = 41,  // int  (UINT nId, message, hwnd)
+    MSGSIG_V_MESSAGE_HWND   = 38,   // void (info, argument)
+    MSGSIG_I_MESSAGE_HWND   = 39,   // int  (info, argument)
+    MSGSIG_V_ID_MESSAGE_HWND = 40,  // void (UINT nId, info, argument)
+    MSGSIG_I_ID_MESSAGE_HWND = 41,  // int  (UINT nId, info, argument)
     MSGSIG_V_MSG_RESULT     = 44,   // void (MSG*); handled unless it set the result field
     MSGSIG_V_MSG_ID_RESULT  = 45,   // void (MSG*, UINT nId); as 44
     MSGSIG_V_MSG            = 46,   // void (MSG*)

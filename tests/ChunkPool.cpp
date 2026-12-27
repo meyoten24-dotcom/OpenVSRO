@@ -70,7 +70,7 @@ void TestObjects()
                 pool.m_nItemsPerBlock = 20;
             COUNTED* p = pool.Alloc();
             Check(p && p->nValue == 42 && p->strText.size() == 47, "a new object");
-            Check(((DWORD_PTR)p % 16) == 0, "the alignment");
+            Check(((DWORD_PTR)p % alignof(COUNTED)) == 0, "the alignment");
             Check(setTaken.insert(p).second, "an object taken twice");
         }
         Check(COUNTED::nAlive == 30, "the objects of two blocks");

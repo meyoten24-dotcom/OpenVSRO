@@ -716,7 +716,7 @@ WORD COpenMarketMgr::CheckPutonItemList(GoodsList* pGoods, CGObjPC* pPC)
             return 0x700B;
         if (bySlot < 13)
             return 0x700C;
-        if (pEntry->Price < 1 || pEntry->Price > 9999999999i64)
+        if (pEntry->Price < 1 || pEntry->Price > 9999999999LL)
             return 0x701C;
         if (GObj_Cast(pItem)->IsEquip())
         {

@@ -4,6 +4,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef _WIN32
+#include <signal.h>
+#endif
 #include <list>
 #include <string>
 
@@ -553,6 +556,7 @@ void ServerConsole_Close(bool bSuccess)
 // ---------------------------------------------------------------------------------------------
 // Stop request
 
+#ifdef _WIN32
 static HANDLE s_hStopEvent = NULL;
 static HANDLE s_hStopWait = NULL;
 
@@ -604,3 +608,18 @@ bool ServerStop_Request(DWORD dwProcessID)
     CloseHandle(hEvent);
     return bResult;
 }
+#else
+// SIGTERM, which the console handler gets like Ctrl+C.
+void ServerStop_Listen()
+{
+}
+
+void ServerStop_EndListen()
+{
+}
+
+bool ServerStop_Request(DWORD dwProcessID)
+{
+    return kill((pid_t)dwProcessID, SIGTERM) == 0;
+}
+#endif

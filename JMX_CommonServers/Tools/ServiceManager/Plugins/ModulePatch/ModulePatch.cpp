@@ -1,5 +1,7 @@
 #include "ModulePatch.h"
 
+#include "Tools/ServiceManager/Plugins/Common/PluginWirePtr.h"
+
 // 0x10001060, 0x100010E0
 static CModulePatch s_plugin;
 
@@ -52,6 +54,7 @@ __declspec(dllexport) bool __cdecl CreatePlugin(sPluginCreateInfo* info)
 {
     if (info->dwReserved == 1)
         return false;
+    PluginWirePtr_Init(info);
     g_pBSNet = info->pNet->GetNetEngine();
     g_pfnSMLog = info->pfnLog;
     return s_plugin.Create(info);

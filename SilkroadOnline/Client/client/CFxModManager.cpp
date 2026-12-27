@@ -55,14 +55,6 @@ CMemPool<0x5330303032310000ui64, CRTModPalette, 1000, 1> g_modPalettePool;   // 
 // Name of the implicit "program modifier" set (12 chars; same constant CRTModDriver uses).
 static const char PROG_MODSET_NAME[] = "!prog_modset";
 
-// The program-modifier descriptor passed by the caller (CRTModDriver::ActivateProgramModSet). Only its
-// +0x04 primitive id is read here (by CRTModSet::FindRuntimeModByPrimitive).
-struct SProgramModifierDesc
-{
-    DWORD field00;        // +0x00
-    DWORD m_primitiveId;  // +0x04
-};
-
 // --------------------------------------------------------------------------------------------------
 // Lifecycle
 // --------------------------------------------------------------------------------------------------
@@ -202,8 +194,8 @@ CRTModSet* CFxModManager::CreateProgramModifier(DWORD id, DWORD_PTR param)
         {
             // The program set already exists: if it already carries a modifier for this primitive keep
             // it as is; otherwise fall through and attach a new modifier to it.
-            const SProgramModifierDesc* pModDesc = reinterpret_cast<const SProgramModifierDesc*>(param);
-            if (pSet->FindModifier(pModDesc->m_primitiveId))
+            // param: the source record (CRTModDriver::ActivateProgramModSet), its m_header the kind.
+            if (pSet->FindModifier(reinterpret_cast<const IModData*>(param)->m_header))
                 return pSet;
         }
     }
@@ -217,7 +209,7 @@ CRTModSet* CFxModManager::CreateProgramModifier(DWORD id, DWORD_PTR param)
 
     CRTMod* pModifier = static_cast<CRTMod*>(
         pSet->CreateAndAttachModifier(reinterpret_cast<INT_PTR>(m_pOwner),
-                                      static_cast<int>(id), static_cast<int>(param)));
+                                      static_cast<int>(id), param));
     if (pModifier)
     {
         // The original dispatches these two modifier virtuals (slots 7 and 6).

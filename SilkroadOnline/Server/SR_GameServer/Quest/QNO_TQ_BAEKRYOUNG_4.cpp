@@ -55,7 +55,7 @@ int CQNO_EU_EASTEU_5::RespawnCatchCOS(CBasicQuest* pQuest, IGObj* pPlayer)
                                                 pQuest->m_pCatchMonster->m_dwAI, place, 0, 5.0f, pPlayer, 0);
     if (!nCOS)
         return 0;
-    int nResult = pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, pQuest->m_pCatchMonster->m_byArg);
+    int nResult = pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, pQuest->m_pCatchMonster->m_byArg);
     if (!nResult)
         return 0;
     return pPlayer->UpdateQuestTimeLimit(pQuest->m_dwID, pData->m_byRemainTime / 60,

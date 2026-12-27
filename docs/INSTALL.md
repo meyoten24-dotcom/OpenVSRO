@@ -85,8 +85,9 @@ python -I toolchain\fetch_d3dx.py
 
 It is the last D3DX 9 of Microsoft's NuGet package `Microsoft.DXSDK.D3DX`, pinned by its SHA-256, in
 `toolchain\d3dx`. The other DirectX headers and libraries are in the Windows SDK, so no DirectX SDK
-has to be installed. The client needs `toolchain\d3dx\bin\x64\D3DX9_43.dll` next to it (the
-*DirectX End-User Runtimes* of June 2010 install it too).
+has to be installed. The client needs `D3DX9_43.dll` and `D3DCompiler_43.dll` of
+`toolchain\d3dx\bin\x64` next to it (the *DirectX End-User Runtimes* of June 2010 install both too).
+Without the second one it ends at the start: D3DX assembles the shaders with it.
 
 ---
 

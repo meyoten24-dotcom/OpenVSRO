@@ -912,7 +912,7 @@ BYTE sDataStream::GetStatusKind() const
 __int64 CPackageItem::GetCurrencyCost(int nCurrency, WORD wCount) const
 {
     __int64 nCount = (short)wCount;
-    if (m_pRef->Price.aCost[nCurrency] * nCount == 0x7FFFFFFFFFFFFFFFi64)
+    if (m_pRef->Price.aCost[nCurrency] * nCount == 0x7FFFFFFFFFFFFFFFLL)
         BSAssertFail();
     return m_pRef->Price.aCost[nCurrency] * nCount;
 }

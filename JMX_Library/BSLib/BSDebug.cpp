@@ -203,11 +203,12 @@ static DWORD WriteMiniDumpToFile(HANDLE hProcess, DWORD dwProcessId, HANDLE hFil
 // Runs from the library initialisers below, before the module's own start-up, and never returns.
 static void RunMiniDumpHelper(const char* pszArgs)
 {
-    DWORD dwProcessId = 0, dwThreadId = 0, dwPointers = 0;
+    DWORD dwProcessId = 0, dwThreadId = 0;
+    unsigned __int64 qwPointers = 0;
     const char* pszFile = strchr(pszArgs, '"');
     const char* pszEnd = pszFile ? strchr(pszFile + 1, '"') : NULL;
     char szDumpFile[260];
-    if (sscanf_s(pszArgs, "%lu %lu %lx", &dwProcessId, &dwThreadId, &dwPointers) != 3 || !pszEnd
+    if (sscanf_s(pszArgs, "%lu %lu %llx", &dwProcessId, &dwThreadId, &qwPointers) != 3 || !pszEnd
         || pszEnd - pszFile - 1 >= 260)
         ExitProcess(MINIDUMP_EXIT_NO_FILE);
     memcpy(szDumpFile, pszFile + 1, pszEnd - pszFile - 1);
@@ -228,7 +229,7 @@ static void RunMiniDumpHelper(const char* pszArgs)
         ExitProcess(MINIDUMP_EXIT_NO_FILE);
     MINIDUMP_EXCEPTION_INFORMATION mei;
     mei.ThreadId = dwThreadId;
-    mei.ExceptionPointers = (EXCEPTION_POINTERS*)(DWORD_PTR)dwPointers;
+    mei.ExceptionPointers = (EXCEPTION_POINTERS*)(DWORD_PTR)qwPointers;
     mei.ClientPointers = TRUE;   // the pointers are addresses in the dumped process
     DWORD dwExit = WriteMiniDumpToFile(hProcess, dwProcessId, hFile, &mei);
     CloseHandle(hFile);
@@ -241,9 +242,9 @@ static BOOL WriteMiniDumpWithHelper(const char* pszModule, const char* pszDumpFi
                                     EXCEPTION_POINTERS* pExceptionInfo, DWORD* pdwExit)
 {
     char szCommand[1024];
-    if (FAILED(StringCchPrintfA(szCommand, 1024, "\"%s\" %s %lu %lu %lx \"%s\"", pszModule,
+    if (FAILED(StringCchPrintfA(szCommand, 1024, "\"%s\" %s %lu %lu %llx \"%s\"", pszModule,
                                 s_szMiniDumpSwitch, GetCurrentProcessId(), GetCurrentThreadId(),
-                                (DWORD)(DWORD_PTR)pExceptionInfo, pszDumpFile)))
+                                (unsigned __int64)(DWORD_PTR)pExceptionInfo, pszDumpFile)))
         return FALSE;
     STARTUPINFOA si;
     PROCESS_INFORMATION pi;

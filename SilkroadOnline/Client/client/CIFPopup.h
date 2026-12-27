@@ -50,9 +50,9 @@ public:
     // with CGWnd::GetWindowById when the popup reports (CIFPopupListCtrl::CommitSelection).
     void SetOwnerId(DWORD dwOwnerId) { m_dwOwnerId = dwOwnerId; }
 
-    // 0x64C6E0 (message-map handler): scroll the list child (control 4) to the message's position
-    // (lParam).
-    int OnListScrollMessage(const MSG* pMsg, int nParam);
+    // 0x64C6E0 (message-map handler): scroll the list child (control 4) to the position of the
+    // scroll bar's notice (pInfo[3]).
+    int OnListScrollMessage(const int* pInfo, int nParam);
 
     enum { CONTROL_LIST = 4 };
 

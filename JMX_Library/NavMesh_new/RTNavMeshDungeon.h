@@ -116,7 +116,7 @@ struct _SDunBlock
 };
 
 // 0xD67F00 (static constructor 0x9AC950)
-extern CMemPool<0x4E564D3030340000ui64, _SDunBlock, 1000, 1> g_poolDunBlock;
+extern CMemPool<0x4E564D3030340000ULL, _SDunBlock, 1000, 1> g_poolDunBlock;
 
 // The grid of a dungeon mesh (0x38 bytes, CRTNavMeshDungeon +0x44; constructor sub_99E6F0, the
 // implicit destructor sub_998BB0): cells of 200 units by their packed coordinates, each the

@@ -95,7 +95,7 @@ public:
     // sub_4129F0 (from the destructor): removes every object, saves the players' data and
     // clears the map.
     void Shutdown();
-    // sub_4117E0: adds the object with the ID (players also to m_vecPC); FALSE when the ID is
+    // sub_4117E0: adds the object with the ID (NPCs also to m_vecPC); FALSE when the ID is
     // taken.
     BOOL AddObject(CGObj* pObj, DWORD dwID);
     // sub_41CCF0 (GS4, inline here): the object with the ID, NULL when there is none.

@@ -228,6 +228,9 @@ public:
     DWORD   m_nCapacity;    // +24  size of m_pBuffer
     DWORD   m_nFieldCount;  // +28  fields read
     DWORD   m_dw2C;         // +2C  not initialised
+    // The columns of the derived records start at sizeof(CDBRecStream). GCC would put them into
+    // the padding at the end of this class; there must be none (SR_IMPLEMENT_RECORD checks it).
+    DWORD   m_dwPadding;
 
     // SR_ShardManager 0x61a590: a buffer of nRowSize bytes (kept when it is large enough),
     // then InitData.

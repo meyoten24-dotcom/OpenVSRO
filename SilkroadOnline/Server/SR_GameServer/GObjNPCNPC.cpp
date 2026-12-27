@@ -520,10 +520,9 @@ void CGObjNPCNPC::LoadQuotations()
             BSAssertFail();
         if (!g_pGameReferenceData)
             BSAssertFail();
-        // A missing reference item is not checked (the original reads +0x9C of NULL).
+        // A missing reference item is not checked (the original reads the price of NULL).
         DWORD dwRefPrice =
-            *(const DWORD*)((const BYTE*)((CReferenceData*)(g_pGameReferenceData))->FindRefObj(pRecord->RefItemID)
-                            + 0x9C);
+            (DWORD)((CReferenceData*)(g_pGameReferenceData))->FindRefObj(pRecord->RefItemID)->Price;
 
         NPC_ITEM_QUOTATION quot;
         quot.pRecord = pRecord;
@@ -560,7 +559,7 @@ void CGObjNPCNPC::LoadQuotations()
     // Every item of the reference set +0x22C needs a quotation unless the shop lists it.
     if (!g_pGameReferenceData)
         BSAssertFail();
-    const std::set<DWORD>& setItem = g_pGameReferenceData->m_set22C;
+    const std::set<DWORD>& setItem = g_pGameReferenceData->m_setSpecialtyShopItemIDs;
     std::set<DWORD>::const_iterator itItem = setItem.begin();
     if (!g_pGameReferenceData)
         BSAssertFail();

@@ -301,7 +301,7 @@ void* CPSCharacterSelect::GetSharedDispatchMetadata()
 }
 
 // CAnimationCallback slot 0 (0x8548A0)
-int CPSCharacterSelect::OnAnimationEvent(int /*nParam1*/, INT_PTR /*nParam2*/, int /*nParam3*/)
+int CPSCharacterSelect::OnAnimationEvent(int /*nParam1*/, INT_PTR /*nParam2*/, INT_PTR /*nParam3*/)
 {
     return 0;
 }

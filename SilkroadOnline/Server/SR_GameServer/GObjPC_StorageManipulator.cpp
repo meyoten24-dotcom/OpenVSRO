@@ -99,7 +99,7 @@ const WORD TYPEID_AVATAR_ATTACHMENT = 0x1EAC;
 // 0x7FFFFFFFFFFFFFFF or more is asserted, a second silk price is asserted and not set).
 void StorageUpdate_SetGold(STORAGE_UPDATE* pUpdate, __int64 nGold)
 {
-    if (nGold >= 0x7FFFFFFFFFFFFFFFi64)
+    if (nGold >= 0x7FFFFFFFFFFFFFFFLL)
         BSAssertFail();
     if (RefPrice::GetCurrencyTypeTable()[0] == 3 &&
         ((const RefPrice*)&pUpdate->m_List)->GetSilkCost())
@@ -1678,7 +1678,7 @@ WORD CGObjPC::StorageOp_DropGold(STORAGE_UPDATE* pUpdate)
     if (m_pLifeState[6])
         return 0x1834;
     __int64 nAmount = pUpdate->m_List.anValue[0];
-    if (nAmount > 0xFFFFFFFFi64)
+    if (nAmount > 0xFFFFFFFFLL)
         return 2;
     if (nAmount <= 0)
         return 0x1829;

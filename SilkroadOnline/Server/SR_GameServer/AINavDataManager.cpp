@@ -212,7 +212,7 @@ BYTE CAINavDataManager::LoadSimpleDungeonData(std::vector<WORD>& vecRegionID)
             LogPrintf(2, "SimpleDungeonData[%s] offset is Invalid!!", szFileName);
             return 0;
         }
-        file.Seek((long)dwOffset);
+        file.Seek((LONG)dwOffset);
 
         WORD wRegionID = 0;
         DWORD dwRowCount = 0;

@@ -5,6 +5,7 @@
 #include <asio/ip/udp.hpp>
 #include <asio/executor_work_guard.hpp>
 #include <asio/post.hpp>
+#include <asio/steady_timer.hpp>
 
 #include <memory>
 #include <mutex>
@@ -22,6 +23,8 @@ namespace
 // The sockets know their executor's type: no type erased executor (the default) in every operation.
 typedef asio::io_context::executor_type                             IoExecutor;
 typedef asio::basic_stream_socket<tcp, IoExecutor>                  TcpSocket;
+typedef asio::basic_waitable_timer<std::chrono::steady_clock,
+    asio::wait_traits<std::chrono::steady_clock>, IoExecutor>       IoTimer;
 typedef asio::basic_socket_acceptor<tcp, IoExecutor>                TcpAcceptor;
 typedef asio::basic_datagram_socket<udp, IoExecutor>                UdpSocket;
 
@@ -355,9 +358,20 @@ bool CNetTcpListener::AsyncAccept(CNetTcpSocket& sock, sockaddr_in* pPeer, INetI
     if (!sock.m_pImpl)
         sock.m_pImpl = new NET_TCP_SOCKET_IMPL(m_pImpl->io);
     CNetTcpSocket* pSock = &sock;
+    asio::io_context* pIo = &m_pImpl->io.io;
     m_pImpl->acceptor.async_accept(sock.m_pImpl->sock,
-        [pSock, pPeer, pHandler](const asio::error_code& ec)
+        [pSock, pPeer, pHandler, pIo](const asio::error_code& ec)
         {
+            // Not in the original (fix): without a free descriptor the connection stays in the
+            // queue, and the next accept fails at once. The failure is reported 0.1 s later, so
+            // that the accepts do not take a whole CPU until a connection closes.
+            if (ec == asio::error::no_descriptors || ec == asio::error::no_buffer_space)
+            {
+                auto pTimer = std::make_shared<IoTimer>(*pIo, std::chrono::milliseconds(100));
+                pTimer->async_wait([pTimer, pHandler](const asio::error_code&)
+                                   { pHandler->OnNetIo(NET_IO_ACCEPT, nullptr, false, 0); });
+                return;
+            }
             asio::error_code ecPeer;
             if (!ec)
             {

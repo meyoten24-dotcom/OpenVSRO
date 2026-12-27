@@ -48,6 +48,13 @@ struct DBRecordColumnDef
     int         nSize;
 };
 
+// Larger than its base only when the members of a derived class start behind the base.
+template <class T>
+struct DBRecordBaseProbe : public T
+{
+    char c;
+};
+
 // What SR_IMPLEMENT_RECORD says about a record class: constant data, one per class.
 struct DBRecordDef
 {
@@ -212,6 +219,8 @@ public:                                                                         
 // The same for a base without a runtime class of its own (pBaseClass: the next one up).
 #define SR_IMPLEMENT_RECORD_RTC(class_name, base_name, pBaseClass, table_name, flags, columns, \
                                 column_count)                                               \
+    static_assert(sizeof(DBRecordBaseProbe<base_name>) > sizeof(base_name),                 \
+                  #base_name " ends with padding: see CDBRecStream");                       \
     CRuntimeClass class_name::class##class_name =                                           \
         { #class_name, sizeof(class_name), NULL, DBRecord_DeleteObject, pBaseClass };       \
     constinit const DBRecordDef class_name::s_RecordDef =                                   \

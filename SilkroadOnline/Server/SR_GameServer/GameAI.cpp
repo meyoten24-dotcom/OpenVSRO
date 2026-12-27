@@ -148,8 +148,8 @@ static DWORD GameAI_ReadCount(const char* pszName, DWORD dwDefault, DWORD dwMin,
     const char* pszValue = GameConfig_GetValue(pszName);
     if (!pszValue)
         return dwDefault;
-    long nValue = atol(pszValue);
-    if (nValue < (long)dwMin)
+    LONG nValue = atol(pszValue);
+    if (nValue < (LONG)dwMin)
         return dwMin;
     if ((DWORD)nValue > dwMax)
         return dwMax;

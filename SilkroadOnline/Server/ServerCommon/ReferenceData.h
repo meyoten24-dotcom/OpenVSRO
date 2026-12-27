@@ -704,7 +704,7 @@ typedef RefShopTabGroup RefShopTabGroupRow;
 // 0x4d1c80, reader 0x494730).
 struct RefShopSlot36Row
 {
-    DWORD            dw00;                       // +0   TODO(type)
+    DWORD            ID;                         // +0   the row key (the reader returns it)
     std::string      str04;                      // +4
 };
 
@@ -1563,7 +1563,7 @@ public:
     RefObjCommonRow* PickTrapMonster(const std::string& strKey);
     // SR_GameServer 0x6BC3B0 (reference data in eax; key, kind pushed; the quest server's
     // random rows by kind): a random item of the BuildEventItemList lists. Kind 0 takes
-    // m_map9CC[key] (NULL when empty); kinds 1 .. 3 take m_map9D8 / m_map9E4 / m_map9F0 and
+    // m_mapEventItemPoolKind0[key] (NULL when empty); kinds 1 .. 3 take the other pools and
     // count the key down to the first non-empty list (NULL below key 0); another kind asserts
     // (NULL). The binary's operator[] adds the keys it looks at and asserts on every step for
     // another kind; here the keys are only looked up.
@@ -1687,14 +1687,14 @@ public:
     RefPackageItemByCodeNameMap m_mapPackageItemByCodeName;         // +208
     RefShopTabByCodeNameMap     m_mapShopTabByCodeName;             // +214
     RefShopTabGroupByCodeNameMap m_mapShopTabGroupByCodeName;       // +220
-    std::set<DWORD>             m_set22C;                           // +22C  TODO(type)
+    std::set<DWORD>             m_setSpecialtyShopItemIDs;          // +22C  shop items flagged specialty (RefShop_IsSpecialty)
     RefTacticsMap               m_mapTactics;                       // +238  slot 0x3A
     RefNestMap                  m_mapNest;                          // +244  slot 0x3B
     RefHiveMap                  m_mapHive;                          // +250  slot 0x38
     RefAISkillMap               m_mmapAISkill;                      // +25C  slot 0x39
     RefMagicOptTables           m_MagicOpt;                         // +268  slots 7, 8, 0x29..0x34
-    std::vector<DWORD>          m_vec834;                           // +834  TODO(type)
-    std::vector<DWORD>          m_vec844;                           // +844  TODO(type)
+    std::vector<DWORD>          m_vec834;                           // +834  not read by the ported code
+    std::vector<DWORD>          m_vec844;                           // +844  not read by the ported code
     RefMonsterAssignedItemRndDropVector m_vecMonsterAssignedItemRndDrop; // +854  slot 0x36
     RefDropItemGroupMap         m_mapDropItemGroup;                 // +864  slot 0x35
     RefMagicOptGroupMap         m_mapMagicOptGroup;                 // +870  slot 9, by group key
@@ -1715,10 +1715,10 @@ public:
     RefRankingPackets           m_RankingPackets;                   // +990  slots 0x40..0x45
     RefObjListVector            m_vecMonsterByLevel;                // +9B0  140 levels
     RefObjListByCodeNameMap     m_mapTrapMonster;                   // +9C0
-    RefObjListByIDMap           m_map9CC;                           // +9CC  TODO(type)
-    RefObjListByIDMap           m_map9D8;                           // +9D8  TODO(type)
-    RefObjListByIDMap           m_map9E4;                           // +9E4  TODO(type)
-    RefObjListByIDMap           m_map9F0;                           // +9F0  TODO(type)
+    RefObjListByIDMap           m_mapEventItemPoolKind0;            // +9CC  event items, rarity 0, by ITEMCLASS band
+    RefObjListByIDMap           m_mapEventItemPoolKind1;            // +9D8  event items, rarity 2, (ITEMCLASS-1) % 3 == 0
+    RefObjListByIDMap           m_mapEventItemPoolKind2;            // +9E4  event items, rarity 2, (ITEMCLASS-1) % 3 == 1
+    RefObjListByIDMap           m_mapEventItemPoolKind3;            // +9F0  event items, rarity 2, (ITEMCLASS-1) % 3 == 2
     RefSiegeFortressVector      m_vecSiegeFortress;                 // +9FC  slot 0x48
     RefSiegeFortressGuardMap    m_mmapSiegeFortressGuard;           // +A0C  by FortressID
     RefSiegeFortressItemForgeMap m_mmapSiegeFortressItemForge;      // +A18  by FortressID

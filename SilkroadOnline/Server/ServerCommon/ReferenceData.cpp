@@ -1995,8 +1995,11 @@ CDBRecStream* CReferenceData::FindRowInTable(unsigned int nSlot, DWORD dwKey)
         switch (nSlot)
         {
         case 3:
+            if (static_cast<CRefRegion*>(pRow)->m_adw30[0] == dwKey)
+                return pRow;
+            break;
         case 17:
-            if (*(const DWORD*)(pRow + 1) == dwKey)
+            if (static_cast<CRefAbilityByItemOptLevel*>(pRow)->m_adw30[0] == dwKey)
                 return pRow;
             break;
         case 12:
@@ -2208,7 +2211,7 @@ CReferenceData::~CReferenceData()
     RefData_DeleteValues(m_mapPackageItemByCodeName);
     RefData_DeleteValues(m_mapShopTabByCodeName);
     RefData_DeleteValues(m_mapShopTabGroupByCodeName);
-    m_set22C.clear();
+    m_setSpecialtyShopItemIDs.clear();
     RefData_DeleteElements(m_vecSiegeFortress);
     RefData_DeleteValues(m_mmapSiegeFortressGuard);
     RefData_DeleteValues(m_mmapSiegeFortressItemForge);

@@ -121,10 +121,3 @@ class CManager_D6A9B0;
 // 0x975530; sub_4E4680)
 
 // sub_4114D0 CTimedJobManager::FindEntry: GItemExpendable.h (Game.cpp).
-// The date-time object of the game server (0x28 bytes on the stack of sub_4E4680; its owner
-// replaces this view).
-struct GS_DATETIME
-{
-    BYTE    ab[0x28];
-    void GetCurrent();  // 0x4B51D0
-};

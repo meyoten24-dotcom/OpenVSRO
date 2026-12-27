@@ -56,7 +56,7 @@ public:
 
     // 0xA55BD0 (CAnimationCallback slot 1): the animation event ANIMATION_EVENT_END removes the object.
     // Returns 0.
-    virtual int OnAnimationEvent(int nEvent, INT_PTR nParam2, int nParam3);
+    virtual int OnAnimationEvent(int nEvent, INT_PTR nParam2, INT_PTR nParam3);
 
 public:
     // 0xA556B0: the CIObject base, the vptrs, axis Y, the start sound pending without delay, an opaque effect

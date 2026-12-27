@@ -210,7 +210,7 @@ void STORAGE_UPDATE::Write(CMsg* pMsg, int nMode)
         break;
 
     case 0x0A:
-        if (m_List.anValue[0] >= 0xFFFFFFFFi64)
+        if (m_List.anValue[0] >= 0xFFFFFFFFLL)
             BSAssertFail();
         *pMsg << m_List.anValue[0];
         break;
@@ -220,7 +220,7 @@ void STORAGE_UPDATE::Write(CMsg* pMsg, int nMode)
     case 0x0D:
     case 0x20:
     case 0x21:
-        if (m_List.anValue[0] == 0x7FFFFFFFFFFFFFFFi64)
+        if (m_List.anValue[0] == 0x7FFFFFFFFFFFFFFFLL)
             BSAssertFail();
         *pMsg << m_List.anValue[0];
         break;
@@ -242,7 +242,7 @@ void STORAGE_UPDATE::Write(CMsg* pMsg, int nMode)
     case 0x18:
         if (nMode != STORAGE_MSG_MODE_ANSWER)
         {
-            if (m_List.anValue[4] >= 0xFFFFFFFFi64)
+            if (m_List.anValue[4] >= 0xFFFFFFFFLL)
                 BSAssertFail();
             *pMsg << m_w12;
             *pMsg << m_by14;

@@ -679,18 +679,15 @@ void CServerProcessMain::OnMsg_6303(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMas
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, pReply);
 }
 
-// Keep SEH outside the function holding the map iterator. DispatchProtected
-// handles a fault after the detached message has been released.
+// The message goes back on every way out, a fault included.
 static void DispatchReceivedMassive(CServerProcessMain* pProcess, CMassiveMsg* pMassive)
 {
-    __try
+    struct GUARD
     {
-        pProcess->Dispatch(NULL, 0, 0, pMassive);
-    }
-    __finally
-    {
-        pMassive->Free();
-    }
+        CMassiveMsg* pMassive;
+        ~GUARD() { pMassive->Free(); }
+    } guard = { pMassive };
+    pProcess->Dispatch(NULL, 0, 0, pMassive);
 }
 
 void CServerProcessMain::OnMsg_600D(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)

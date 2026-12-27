@@ -880,9 +880,20 @@ public:
             PushColumn(*it, pData);
     }
 
-    va_list Args()
+    // The format with the values from the top of the stack.
+    HRESULT Print(char* pszDest, const char* pszFormat)
     {
-        return (va_list)&m_vec[m_nTop];
+#ifdef _WIN32
+        va_list args = (va_list)&m_vec[m_nTop];
+#else
+        // x64 Linux: the arguments in registers are used up, all come from the stack.
+        struct { unsigned nGeneral, nFloat; void* pStack; void* pRegisters; } list =
+            { 6 * 8, 6 * 8 + 8 * 16, &m_vec[m_nTop], NULL };
+        va_list args;
+        static_assert(sizeof(args) == sizeof(list), "va_list of the x86-64 ABI");
+        memcpy(&args, &list, sizeof(args));
+#endif
+        return StringCchVPrintfA(pszDest, DB_STATEMENT_SIZE, pszFormat, args);
     }
 
 private:
@@ -900,11 +911,6 @@ static size_t ArgStackSize(CDBTableInfo* pInfo)
         n += it->second.vecColumns.size();
     }
     return (n * 2 + 1) * 6;
-}
-
-static HRESULT PrintfArgs(char* pszDest, const char* pszFormat, va_list args)
-{
-    return StringCchVPrintfA(pszDest, DB_STATEMENT_SIZE, pszFormat, args);
 }
 
 int CDBRecord::BuildUpdate(std::string& strOut, int nGroup)
@@ -931,7 +937,7 @@ int CDBRecord::BuildUpdate(std::string& strOut, int nGroup)
             args.PushColumns(pKey->vecColumns, pData);
             DB_FIELD_GROUP& group = pInfo->m_mapGroups.find(nGroup)->second;
             args.PushColumns(group.vecColumns, pData);
-            if (PrintfArgs(szText, group.strUpdate.c_str(), args.Args()))
+            if (args.Print(szText, group.strUpdate.c_str()))
                 return 0;
             strOut.assign(szText);
         }
@@ -950,7 +956,7 @@ int CDBRecord::BuildUpdate(std::string& strOut, int nGroup)
     }
 
     args.PushColumns(pKey->vecColumns, pData);
-    if (PrintfArgs(szText, pInfo->m_strKeyWhere.c_str(), args.Args()))
+    if (args.Print(szText, pInfo->m_strKeyWhere.c_str()))
         return 0;
     std::string strWhere(szText);
     szText[0] = 0;
@@ -968,7 +974,7 @@ int CDBRecord::BuildUpdate(std::string& strOut, int nGroup)
         DB_FIELD_GROUP& group = it->second;
         // The values of the earlier groups stay below on the stack.
         args.PushColumns(group.vecColumns, pData);
-        if (PrintfArgs(szText, group.strSet.c_str(), args.Args()))
+        if (args.Print(szText, group.strSet.c_str()))
             return 0;
         strOut.append(szText);
         strOut.append(",");

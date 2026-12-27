@@ -119,7 +119,7 @@ CRTNavCellQuad* CRTNavMeshTerrain::GetCell(WORD wIndex)
 // sub_9C0BD0: a jump to slot 3 of the edge part +0x10 (the argument passes through).
 int CRTNavEdge::ReadNavEdge(CJArchiveFm* pArchive)
 {
-    NavEdge* pEdge = &m_NavEdge;
+    NavEdge* pEdge = EdgePart();
     return pEdge->Read(pArchive);
 }
 

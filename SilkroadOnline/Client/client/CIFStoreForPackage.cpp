@@ -362,7 +362,7 @@ char CIFStoreForPackage::OnCreate(int nParam)
             CGWnd::CreateWnd(this, &g_CIFSelectableAreaRuntimeClass, &rcTab, CONTROL_TAB + i, 0));
         RECT rcMargins = { 4, 4, 7, 4 };
         m_apTabs[i]->SetClientMargins(&rcMargins);
-        m_apTabs[i]->SetFontHandle((int)m_fontContextHandle);
+        m_apTabs[i]->SetFontHandle(m_fontContextHandle);
         m_apTabs[i]->SetLayoutValue1(1);
         m_apTabs[i]->SetLayoutValue2(1);
         m_apTabs[i]->SetStateTextures(LString(s_szTabOn), LString(s_szTabOff), LString());

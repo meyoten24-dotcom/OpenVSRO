@@ -13,7 +13,7 @@ public:
     CAnimationCallback();
 
     // 0xBBD9E0 (vslot 0): ignore the three arguments and return 0. `xor eax,eax; retn 0Ch`.
-    virtual int OnAnimationEvent(int, INT_PTR, int);
+    virtual int OnAnimationEvent(int, INT_PTR, INT_PTR);
     // 0xBBD9F0 (vslot 1): return 0 with no arguments. `xor eax,eax; retn`.
     virtual int OnAnimationState();
 };

@@ -1662,7 +1662,6 @@ public:
     void CreateItemByCodeName(int nArg1, const char* pszCodeName, int nCount, DWORD* pdwResult,
                               int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, int nArg10,
                               int nArg11, int nArg12);
-    DWORD Field1CF0();                                      // SM address at the definition
     DWORD GetC0C();                                         // SM address at the definition
     DWORD GetCharID();                                      // SM address at the definition
     __int64 GetCharID64();                                  // SM address at the definition

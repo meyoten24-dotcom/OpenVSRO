@@ -88,7 +88,7 @@ struct IAttachmentCallback
 
 struct IMixerCallback
 {
-    virtual int Invoke(int event, int reserved1, int reserved2) = 0; // +0x00
+    virtual int Invoke(int event, INT_PTR reserved1, INT_PTR reserved2) = 0; // +0x00
 };
 
 // --------------------------------------------------------------------------------------------------

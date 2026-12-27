@@ -137,7 +137,7 @@ public:
     // run HandleFunctionKeyMacro.
     int   OnSpecialKeyDown(DWORD dwKey, DWORD dwParam2, DWORD dwParam3);
     // 0x551250 (a completion row picked): the edit text becomes prefix + the row's name + suffix.
-    void  OnCompletionRowSelected(const MSG* pMsg, int nParam);
+    void  OnCompletionRowSelected(const int* pInfo, int nParam);
 
     // --- command handlers (RegisterCommands order) ---
     int   CmdHwanMode(LVector<LWString>::Type& vecArgs);            // 0x5470F0 Hwanmode

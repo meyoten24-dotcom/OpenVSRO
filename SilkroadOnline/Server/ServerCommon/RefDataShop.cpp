@@ -281,7 +281,7 @@ void RefPrice::SetCost(int nCurrency, __int64 nCost)
     RefPrice& price = *this;
     if (nCurrency >= REF_PRICE_CURRENCY_COUNT)
         BSAssertFail();
-    if (nCost == 0x7FFFFFFFFFFFFFFFi64)
+    if (nCost == 0x7FFFFFFFFFFFFFFFLL)
         BSAssertFail();
     const int* pTable = RefPrice::GetCurrencyTypeTable();
     if (nCurrency >= REF_PRICE_CURRENCY_COUNT)
@@ -726,7 +726,7 @@ DWORD CRefRow::Read(RefShopGoods& r)
             pTab->CodeName128.find("MALL_", 0, 5) == std::string::npos)
             ::BSAssertFail();
         if (RefShop_IsSpecialty(pRefItem->TypeID))
-            RefShop_GetReferenceData()->m_set22C.insert((DWORD)pRefItem->ID);
+            RefShop_GetReferenceData()->m_setSpecialtyShopItemIDs.insert((DWORD)pRefItem->ID);
     }
     return dwTabID;
 }

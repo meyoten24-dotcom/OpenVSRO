@@ -31,7 +31,9 @@ DWORD CMultifarmBillingServerActivatedChecker::Run(volatile LONG* pbStop, INT_PT
             *(volatile BYTE*)0 = 0x7B;
             break;
         }
-        Sleep(60000);
+        // Not in the original (fix): one Sleep of a minute, which the stop of the server waited for.
+        for (int i = 0; i < 600 && !*pbStop; ++i)
+            Sleep(100);
         if (*pbStop)
             break;
     }

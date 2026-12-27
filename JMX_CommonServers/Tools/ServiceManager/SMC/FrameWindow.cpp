@@ -158,6 +158,8 @@ bool CFrameWindow::LoadPlugins()
         info.hConsole = GetModuleHandleA(NULL);
         info.hPlugin = hModule;
         info.dwReserved = 0;
+        info.pfnWireHandleFromPtr = BSWireHandle_FromPtr;
+        info.pfnWireHandleToPtr = BSWireHandle_ToPtr;
         if (!pfnCreatePlugin(&info))
         {
             FreeLibrary(hModule);

@@ -9,6 +9,9 @@ SR_GameServer and SR_ShardManager as possible, not to judge the game rules.
 step prints the first bytes of the answer; --results writes them to a file, so the runs of two
 builds can be compared. A step that gets no answer at all or a
 lost connection is a failure; a refusal ("02 ..") is an answer.
+
+The server drops the requests of a player while a database job of that player runs. With a slow
+database --pace waits that many seconds after each answer.
 """
 import struct, sys, threading, time
 
@@ -100,6 +103,8 @@ class Player(wc.Client):
             self.on_message(*m)
             if m[0] in answers:
                 self.result(name, '%04X %s' % (m[0], m[1][:show].hex(' ')))
+                if self.args.pace:
+                    self.pump(self.args.pace)
                 return m[1]
         self.result(name, 'no answer')
         if need:
@@ -282,7 +287,7 @@ class Player(wc.Client):
     def teleport(self, name, command, data=b''):
         self.entered = False
         self.gm(name, command, data, show=3)
-        if self.wait(lambda: self.entered, 4):
+        if self.wait(lambda: self.entered, 15):
             self.pump(1.5)
             self.result(name, 'in the new place')
         self.pump(1)
@@ -396,6 +401,7 @@ def together(a, b):
 def main():
     p = wc.parser()
     p.add_argument('--results')
+    p.add_argument('--pace', type=float, default=0)
     a = p.parse_args()
     log = open(a.log, 'w') if a.log else None
     players = [Player(a, 0, log), Player(a, 1, log)]

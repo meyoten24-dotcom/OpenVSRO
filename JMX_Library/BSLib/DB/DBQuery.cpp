@@ -64,226 +64,239 @@ int CDBQuery::ExecuteSingleSelect()
     return ExecuteInternal(true);
 }
 
+namespace
+{
+
+// Frees the statement on every way out of ExecuteInternal, a fault included (a __finally block in
+// the original).
+class CStatementGuard
+{
+public:
+    explicit CStatementGuard(SQLHSTMT& hStmt) : m_hStmt(hStmt) {}
+    ~CStatementGuard()
+    {
+        if (m_hStmt)
+        {
+            SQLFreeStmt(m_hStmt, SQL_CLOSE);
+            SQLFreeHandle(SQL_HANDLE_STMT, m_hStmt);
+        }
+    }
+
+private:
+    SQLHSTMT& m_hStmt;
+};
+
+} // namespace
+
 int CDBQuery::ExecuteInternal(bool bSingleSelect)
 {
     int nResult = -1;
     SQLHSTMT hStmt = NULL;
+    CStatementGuard guard(hStmt);
 
-    __try
+    SQLHDBC hDbc = CDBSessionMgr::GetConnection(m_pSession, m_nSession);
+    if (hDbc == NULL)
     {
-        SQLHDBC hDbc = CDBSessionMgr::GetConnection(m_pSession, m_nSession);
-        if (hDbc == NULL)
-        {
-            LogPrintf(0x2000000, "cannot occupy db session : %s", m_szQuery);
-            return -1;
-        }
-        SQLRETURN nLastRet = SQLAllocHandle(SQL_HANDLE_STMT, hDbc, &hStmt);
-        if (!SQL_SUCCEEDED(nLastRet))
-        {
-            LogPrintf(0x2000000, "failed : SQLAllocHandle : %s", m_szQuery);
-            return -1;
-        }
+        LogPrintf(0x2000000, "cannot occupy db session : %s", m_szQuery);
+        return -1;
+    }
+    SQLRETURN nLastRet = SQLAllocHandle(SQL_HANDLE_STMT, hDbc, &hStmt);
+    if (!SQL_SUCCEEDED(nLastRet))
+    {
+        LogPrintf(0x2000000, "failed : SQLAllocHandle : %s", m_szQuery);
+        return -1;
+    }
 
-        SQLULEN nRowsFetched = 0;
-        nLastRet = SQLSetStmtAttr(hStmt, SQL_ATTR_ROWS_FETCHED_PTR, &nRowsFetched, 0);
-        SQLRETURN nRet = SQLExecDirect(hStmt, (SQLCHAR*)m_szQuery, SQL_NTS);
-        nLastRet = nRet;
-        if (!SQL_SUCCEEDED(nRet) && nRet != SQL_NO_DATA)
-        {
-            LogPrintf(0x2000000, "execute query error : %s", m_szQuery);
-            CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-            nResult = -2;
-            __leave;
-        }
+    SQLULEN nRowsFetched = 0;
+    nLastRet = SQLSetStmtAttr(hStmt, SQL_ATTR_ROWS_FETCHED_PTR, &nRowsFetched, 0);
+    SQLRETURN nRet = SQLExecDirect(hStmt, (SQLCHAR*)m_szQuery, SQL_NTS);
+    nLastRet = nRet;
+    if (!SQL_SUCCEEDED(nRet) && nRet != SQL_NO_DATA)
+    {
+        LogPrintf(0x2000000, "execute query error : %s", m_szQuery);
+        CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
+        nResult = -2;
+        return nResult;
+    }
 
-        SQLSMALLINT nColumns = 0;
+    SQLSMALLINT nColumns = 0;
+    nRet = SQLFetch(hStmt);
+    nLastRet = nRet;
+    if (!SQL_SUCCEEDED(nRet))
+    {
+        if (bSingleSelect)
+        {
+            if (nRet != SQL_NO_DATA)
+                CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
+            nResult = nRet == SQL_NO_DATA ? 1 : -2;
+            return nResult;
+        }
+        // no row: look for a later result set with columns
+        for (;;)
+        {
+            nRet = SQLMoreResults(hStmt);
+            nLastRet = nRet;
+            if (!SQL_SUCCEEDED(nRet))
+            {
+                if (nRet != SQL_NO_DATA)
+                {
+                    CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
+                    nResult = -2;
+                    return nResult;
+                }
+                nResult = 1;
+                return nResult;
+            }
+            nRet = SQLNumResultCols(hStmt, &nColumns);
+            nLastRet = nRet;
+            if (nColumns != 0)
+                break;
+        }
+        if (!SQL_SUCCEEDED(nRet))
+        {
+            nResult = 1;
+            return nResult;
+        }
         nRet = SQLFetch(hStmt);
         nLastRet = nRet;
         if (!SQL_SUCCEEDED(nRet))
         {
-            if (bSingleSelect)
+            CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
+            nResult = 1;
+            return nResult;
+        }
+    }
+
+    nResult = 0;
+    nRet = SQLNumResultCols(hStmt, &nColumns);
+    nLastRet = nRet;
+    if (!SQL_SUCCEEDED(nRet) || nColumns == 0)
+    {
+        CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
+        nResult = -2;
+        return nResult;
+    }
+
+    SQLULEN nColumnSize = 0;
+    SQLSMALLINT nDataType = 0;
+    SQLSMALLINT nNullable = 0;
+    SQLLEN nIndicator = 0;
+    int nRow = 0;
+    for (;;)
+    {
+        BYTE* p;
+        if (m_pTrigger)
+        {
+            m_bRowFetched = 0;
+            if (!m_pTrigger->OnTrigger2((DWORD_PTR)this, 0))
             {
-                if (nRet != SQL_NO_DATA)
-                    CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-                nResult = nRet == SQL_NO_DATA ? 1 : -2;
-                __leave;
-            }
-            // no row: look for a later result set with columns
-            for (;;)
-            {
-                nRet = SQLMoreResults(hStmt);
-                nLastRet = nRet;
-                if (!SQL_SUCCEEDED(nRet))
-                {
-                    if (nRet != SQL_NO_DATA)
-                    {
-                        CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-                        nResult = -2;
-                        __leave;
-                    }
-                    nResult = 1;
-                    __leave;
-                }
-                nRet = SQLNumResultCols(hStmt, &nColumns);
-                nLastRet = nRet;
-                if (nColumns != 0)
-                    break;
-            }
-            if (!SQL_SUCCEEDED(nRet))
-            {
+                CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
                 nResult = 1;
-                __leave;
+                return nResult;
             }
-            nRet = SQLFetch(hStmt);
+            p = m_pBuffer;
+        }
+        else
+        {
+            if (nRow >= m_nBufferSize / m_nRowSize)
+            {
+                CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
+                nResult = 1;
+                return nResult;
+            }
+            p = m_pBuffer + nRow * m_nRowSize;
+        }
+
+        int nUsed = 0;
+        for (int nColumn = 1; nColumn <= nColumns; ++nColumn)
+        {
+            nRet = SQLDescribeCol(hStmt, (SQLUSMALLINT)nColumn, NULL, 0, NULL, &nDataType,
+                                  &nColumnSize, NULL, &nNullable);
             nLastRet = nRet;
             if (!SQL_SUCCEEDED(nRet))
             {
                 CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-                nResult = 1;
-                __leave;
+                nResult = -5;
+                return nResult;
             }
-        }
-
-        nResult = 0;
-        nRet = SQLNumResultCols(hStmt, &nColumns);
-        nLastRet = nRet;
-        if (!SQL_SUCCEEDED(nRet) || nColumns == 0)
-        {
-            CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-            nResult = -2;
-            __leave;
-        }
-
-        SQLULEN nColumnSize = 0;
-        SQLSMALLINT nDataType = 0;
-        SQLSMALLINT nNullable = 0;
-        SQLLEN nIndicator = 0;
-        int nRow = 0;
-        for (;;)
-        {
-            BYTE* p;
-            if (m_pTrigger)
+            nRet = SQLGetData(hStmt, (SQLUSMALLINT)nColumn,
+                              nDataType != SQL_TYPE_TIMESTAMP ? SQL_C_BINARY : SQL_TIMESTAMP,
+                              p, m_nRowSize - nUsed, &nIndicator);
+            nLastRet = nRet;
+            if (!SQL_SUCCEEDED(nRet))
             {
-                m_bRowFetched = 0;
-                if (!m_pTrigger->OnTrigger2((DWORD_PTR)this, 0))
-                {
-                    CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
-                    nResult = 1;
-                    __leave;
-                }
-                p = m_pBuffer;
-            }
-            else
-            {
-                if (nRow >= m_nBufferSize / m_nRowSize)
-                {
-                    CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
-                    nResult = 1;
-                    __leave;
-                }
-                p = m_pBuffer + nRow * m_nRowSize;
+                CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
+                nResult = -3;
+                return nResult;
             }
 
-            int nUsed = 0;
-            for (int nColumn = 1; nColumn <= nColumns; ++nColumn)
+            if (nIndicator == SQL_NULL_DATA && nNullable == SQL_NULLABLE)
             {
-                nRet = SQLDescribeCol(hStmt, (SQLUSMALLINT)nColumn, NULL, 0, NULL, &nDataType,
-                                      &nColumnSize, NULL, &nNullable);
-                nLastRet = nRet;
-                if (!SQL_SUCCEEDED(nRet))
+                int nSize = DB_SqlTypeToByteSize(nDataType);
+                nIndicator = nSize;
+                if (IsWideCharType(nDataType))
                 {
-                    CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-                    nResult = -5;
-                    __leave;
-                }
-                nRet = SQLGetData(hStmt, (SQLUSMALLINT)nColumn,
-                                  nDataType != SQL_TYPE_TIMESTAMP ? SQL_C_BINARY : SQL_TIMESTAMP,
-                                  p, m_nRowSize - nUsed, &nIndicator);
-                nLastRet = nRet;
-                if (!SQL_SUCCEEDED(nRet))
-                {
-                    CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-                    nResult = -3;
-                    __leave;
-                }
-
-                if (nIndicator == SQL_NULL_DATA && nNullable == SQL_NULLABLE)
-                {
-                    int nSize = DB_SqlTypeToByteSize(nDataType);
-                    nIndicator = nSize;
-                    if (IsWideCharType(nDataType))
-                    {
-                        *(WORD*)p = 0;
-                        nIndicator = 2 * nColumnSize;
-                    }
-                    else if (IsCharType(nDataType))
-                    {
-                        *p = 0;
-                        nIndicator = nColumnSize;
-                    }
-                    else
-                    {
-                        memset(p, 0, nSize);
-                    }
-                }
-                else if (IsWideCharType(nDataType))
-                {
+                    *(WORD*)p = 0;
                     nIndicator = 2 * nColumnSize;
                 }
                 else if (IsCharType(nDataType))
                 {
-                    // At most the bytes written: a truncated value reports its full length
-                    // (or SQL_NO_TOTAL).
-                    int nWritten = (int)nIndicator;
-                    if (nWritten < 0 || nWritten > m_nRowSize - nUsed - 1)
-                        nWritten = m_nRowSize - nUsed - 1;
-                    if (nWritten > 0)
-                        DB_TrimRightSpaces((char*)p, nWritten);
+                    *p = 0;
                     nIndicator = nColumnSize;
                 }
-                nUsed += (int)nIndicator;
-                p += nIndicator;
-                if (nColumn + 1 <= nColumns && nUsed > m_nRowSize - 1)
+                else
                 {
-                    BSAssertFail();
-                    CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
-                    nResult = -4;
-                    __leave;
+                    memset(p, 0, nSize);
                 }
             }
+            else if (IsWideCharType(nDataType))
+            {
+                nIndicator = 2 * nColumnSize;
+            }
+            else if (IsCharType(nDataType))
+            {
+                // At most the bytes written: a truncated value reports its full length
+                // (or SQL_NO_TOTAL).
+                int nWritten = (int)nIndicator;
+                if (nWritten < 0 || nWritten > m_nRowSize - nUsed - 1)
+                    nWritten = m_nRowSize - nUsed - 1;
+                if (nWritten > 0)
+                    DB_TrimRightSpaces((char*)p, nWritten);
+                nIndicator = nColumnSize;
+            }
+            nUsed += (int)nIndicator;
+            p += nIndicator;
+            if (nColumn + 1 <= nColumns && nUsed > m_nRowSize - 1)
+            {
+                BSAssertFail();
+                CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
+                nResult = -4;
+                return nResult;
+            }
+        }
 
-            ++nRow;
-            if (m_pTrigger)
-            {
-                m_bRowFetched = 1;
-                if (!m_pTrigger->OnTrigger2((DWORD_PTR)this, 0))
-                {
-                    CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
-                    nResult = 1;
-                    __leave;
-                }
-            }
-            nRet = SQLFetch(hStmt);
-            if (!SQL_SUCCEEDED(nRet))
-            {
-                if (bSingleSelect && nRet != SQL_NO_DATA)
-                {
-                    CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
-                    nResult = -2;
-                }
-                __leave;
-            }
-        }
-    }
-    __finally
-    {
-        if (hStmt)
+        ++nRow;
+        if (m_pTrigger)
         {
-            SQLFreeStmt(hStmt, SQL_CLOSE);
-            SQLFreeHandle(SQL_HANDLE_STMT, hStmt);
+            m_bRowFetched = 1;
+            if (!m_pTrigger->OnTrigger2((DWORD_PTR)this, 0))
+            {
+                CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
+                nResult = 1;
+                return nResult;
+            }
+        }
+        nRet = SQLFetch(hStmt);
+        if (!SQL_SUCCEEDED(nRet))
+        {
+            if (bSingleSelect && nRet != SQL_NO_DATA)
+            {
+                CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
+                nResult = -2;
+            }
+            return nResult;
         }
     }
-    return nResult;
 }
 
 int CDBQuery::ExecuteFormat(const char* pszFormat, ...)

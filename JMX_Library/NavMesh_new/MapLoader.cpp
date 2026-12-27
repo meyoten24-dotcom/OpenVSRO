@@ -1020,17 +1020,17 @@ void CMapLoader::UnloadMesh(CRTNavMesh* pMesh)
 // type, items per block and flag are the template arguments of their RTTI names.
 
 // 0x9AC3F0
-CInstPool<0x4E564D3030310000ui64, CRTNavMeshTerrain, 10, 1> g_poolNavMeshTerrain;
+CInstPool<0x4E564D3030310000ULL, CRTNavMeshTerrain, 10, 1> g_poolNavMeshTerrain;
 // 0x9AC5C0
-CInstPool<0x4E564D3030320000ui64, CRTNavMeshObj, 1000, 1> g_poolNavMeshObj;
+CInstPool<0x4E564D3030320000ULL, CRTNavMeshObj, 1000, 1> g_poolNavMeshObj;
 // 0x9AC7A0
-CMemPool<0x4E564D3030330000ui64, SNavMeshInst, 1000, 1> g_poolNavMeshInst;
+CMemPool<0x4E564D3030330000ULL, SNavMeshInst, 1000, 1> g_poolNavMeshInst;
 // 0x9AC950
-CMemPool<0x4E564D3030340000ui64, _SDunBlock, 1000, 1> g_poolDunBlock;
+CMemPool<0x4E564D3030340000ULL, _SDunBlock, 1000, 1> g_poolDunBlock;
 // 0x9ACA30
-CMemPool<0x4E564D3030350000ui64, SNavCallBack2, 1000, 1> g_poolNavCallBack2;
+CMemPool<0x4E564D3030350000ULL, SNavCallBack2, 1000, 1> g_poolNavCallBack2;
 // 0x9ACB00
-CMemPool<0x4E564D3030360000ui64, SNavCallBack, 1000, 1> g_poolNavCallBack;
+CMemPool<0x4E564D3030360000ULL, SNavCallBack, 1000, 1> g_poolNavCallBack;
 
 // sub_9ACE50. The stores follow the binary (the vector is the member's constructor).
 SNavMeshInst::SNavMeshInst()

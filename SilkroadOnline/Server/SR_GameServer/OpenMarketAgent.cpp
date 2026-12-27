@@ -75,7 +75,7 @@ const LONG OPEN_MARKET_KEEP_SECONDS = 28 * 24 * 60 * 60;
 // The ID64 and serial of a goods taken out: 0 < value < 0x7FFFFFFFFFFFFFFF.
 inline BOOL IsValidDBValue(__int64 nValue)
 {
-    return nValue > 0 && nValue < 0x7FFFFFFFFFFFFFFFi64;
+    return nValue > 0 && nValue < 0x7FFFFFFFFFFFFFFFLL;
 }
 
 // The predicate of the find_if of PutoutItemWithDBIDX (sub_47E7F0).

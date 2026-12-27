@@ -1,5 +1,5 @@
 # The build configurations of docs/MODERNIZE.md, with the tests that need no database: on every
-# push to the branch modernize and on demand. Nothing is published (build.yml does that, for
+# push to the branches modernize and release and on demand. Nothing is published (build.yml does that, for
 # master).
 #
 #   build          every program, with the tests and the game math
@@ -13,7 +13,7 @@ name: Modernize
 
 on:
   push:
-    branches: [modernize]
+    branches: [modernize, release]
   workflow_dispatch:
 
 concurrency:

@@ -3117,9 +3117,10 @@ void CGame::OnTimer_10min()
     int nCount = (int)m_vecPC.size();
     for (int i = 0; i < nCount; ++i)
     {
-        CGObjPC* pPC = m_vecPC[i];
-        if (pPC->Field1CF0())
-            ((CGObjNPCNPC*)pPC)->UpdateQuotationStock();
+        // The entries are NPCs (AddObject); the original tests the count of the map (+0x1CF0).
+        CGObjNPCNPC* pNPC = (CGObjNPCNPC*)m_vecPC[i];
+        if (!pNPC->m_mapQuotation.empty())
+            pNPC->UpdateQuotationStock();
     }
 
     SYSTEMTIME stPrevious = m_LocalTime;

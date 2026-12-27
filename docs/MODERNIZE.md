@@ -135,8 +135,8 @@ A loop over such a container visits the elements in another order than before. T
   indices of a mesh.
 - With `set CL=/w34263 /w34264` before the build the compiler names a virtual function that no longer
   overrides its base because only one of the two was widened.
-- The client uses the last D3DX 9 (`toolchain\fetch_d3dx.py`). `D3DX9_43.dll` and the
-  `GFXFileManager.dll` of the build go next to it. The pk2 files are those of the original.
+- The client uses the last D3DX 9 (`toolchain\fetch_d3dx.py`). `D3DX9_43.dll`,
+  `D3DCompiler_43.dll` and the `GFXFileManager.dll` of the build go next to it. The pk2 files are those of the original.
 
 ### Packets
 

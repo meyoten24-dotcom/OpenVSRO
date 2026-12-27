@@ -4898,14 +4898,6 @@ WORD CGObjPC::CheckCreateCamp(DWORD* pdwOut)
     return 0x681C;
 }
 
-// Rewrite helper (LINKGAP pass 3; GObjPCProvidedB.h): CDateTime::GetCurrent (0x4B51D0) into the
-// GS_DATETIME view of the quest code.
-void GS_DATETIME::GetCurrent()
-{
-    static_assert(sizeof(GS_DATETIME) == sizeof(CDateTime), "one is read as the other");
-    *(CDateTime*)this = CDateTime::GetCurrent();
-}
-
 // sub_4E4780 (player in esi, out pushed; sub_519120): busy / not alive, no camp (3), not its
 // leader (0x6816); *pdwOut gets sub_5DD350 of the camp, 0x681D when it is set, else 1.
 WORD CGObjPC::CheckCampLeaderRequest(DWORD* pdwOut)
@@ -8523,7 +8515,7 @@ WORD CGObjPC::GetQuestAchievementCount(DWORD dwArg1)
 INT_PTR CGObjPC::GetQuestEndDate(DWORD_PTR dwArg1, DWORD dwArg2)
 {
     m_QuestManager.GetQuestEndDate(dwArg2, (void*)dwArg1);
-    return (int)dwArg1;
+    return (INT_PTR)dwArg1;
 }
 
 // 107 (0x4ECFE0)
@@ -11744,13 +11736,6 @@ void CGObjPC::CreateItemByCodeName(int nArg1, const char* pszCodeName, int nCoun
 DWORD CGObjPC::GetC0C()
 {
     return m_SkillBlock.m_pShieldBuff != NULL;
-}
-
-// (moved from GameExtern.h: the class is incomplete there)
-// +0x1CF0 of a player and sub_4C8B90 (__stdcall): the 10 minute job of the player.
-DWORD CGObjPC::Field1CF0()
-{
-    return (DWORD)this->m_COSManager.m_Positioner.m_nCount;
 }
 
 // (moved from GameServerExtern.h: the class is incomplete there)

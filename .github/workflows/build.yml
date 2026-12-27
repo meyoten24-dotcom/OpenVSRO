@@ -259,8 +259,8 @@ jobs:
             echo
             echo "Everything is 64-bit and needs a 64-bit Windows. The DLLs next to a program have to be"
             echo "64-bit too: the original 32-bit XTrap4Server.dll and billing DLLs cannot be loaded, the"
-            echo "servers run without them. The client needs D3DX9_43.dll (64-bit), which the DirectX"
-            echo "End-User Runtimes of June 2010 install. See docs/MODERNIZE.md."
+            echo "servers run without them. The client needs D3DX9_43.dll and D3DCompiler_43.dll (64-bit), which"
+            echo "the DirectX End-User Runtimes of June 2010 install. See docs/MODERNIZE.md."
             echo
             echo "No key is compiled in. Before starting the servers, put the keys of your setup into"
             echo "Server.cfg: \`SilkDataHashKey\` in the \`SR_GameServer\` block and \`CertifyUserKey\` in the"

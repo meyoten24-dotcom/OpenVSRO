@@ -120,14 +120,14 @@ BOOL CRTNavEdge::IsBorder()
 // sub_9A7820: through the vftable of the edge part (a NavEdgeGlobal in CRTNavEdgeGlobal).
 int CRTNavEdge::IsGlobal()
 {
-    NavEdge* pEdge = &m_NavEdge;
+    NavEdge* pEdge = EdgePart();
     return pEdge->IsGlobal();
 }
 
 // sub_9A7890
 int CRTNavEdge::IsInternal()
 {
-    NavEdge* pEdge = &m_NavEdge;
+    NavEdge* pEdge = EdgePart();
     return pEdge->IsInternal();
 }
 

@@ -24,14 +24,14 @@ public:
     size_t Read(void* pBuffer, size_t cb);
     // 0x976390 (_fseek_wrap): seeks to the offset from the start position; -1 without a file,
     // else 1 when fseek succeeded.
-    int Seek(long lOffset);
+    int Seek(LONG lOffset);
 
 public:
     FILE*   m_pFile;            // +4
     char    m_szFileName[256];  // +8
-    long    m_lStart;           // +108 position after opening
-    long    m_lEnd;             // +10C file size
-    long    m_lSize;            // +110 m_lEnd - m_lStart
+    LONG    m_lStart;           // +108 position after opening
+    LONG    m_lEnd;             // +10C file size
+    LONG    m_lSize;            // +110 m_lEnd - m_lStart
     size_t  m_nReadPos;         // +114 bytes read so far
     size_t  m_nWritePos;        // +118
 };

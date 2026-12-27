@@ -2950,6 +2950,7 @@ SMC_SERVERCONTROL = files(r"""
     JMX_CommonServers\Tools\ServiceManager\Plugins\ServerControl\ArchitectureView.cpp
     JMX_CommonServers\Tools\ServiceManager\Plugins\ServerControl\AlarmWindow.cpp
     JMX_CommonServers\Tools\ServiceManager\Plugins\ServerControl\ChangeShardDataWindow.cpp
+    JMX_CommonServers\Tools\ServiceManager\Plugins\Common\PluginWirePtr.cpp
     JMX_CommonServers\Tools\ServiceManager\Framework\SMLog.cpp
 """)
 SMC_NOTICE = files(r"""
@@ -3129,6 +3130,7 @@ SMC_MODULEPATCH = files(r"""
     JMX_CommonServers\Tools\ServiceManager\Plugins\ModulePatch\ModuleVersionFileGroupListWindow.cpp
     JMX_CommonServers\Tools\ServiceManager\Plugins\ModulePatch\ModuleVersionFileDirectoryWindow.cpp
     JMX_CommonServers\Tools\ServiceManager\Plugins\ModulePatch\VersionCheck.cpp
+    JMX_CommonServers\Tools\ServiceManager\Plugins\Common\PluginWirePtr.cpp
     JMX_CommonServers\Tools\ServiceManager\Framework\WindowClass.cpp
     JMX_CommonServers\Tools\ServiceManager\Framework\SMLog.cpp
     JMX_ServerFramework\ServerFramework\Win32Control.cpp

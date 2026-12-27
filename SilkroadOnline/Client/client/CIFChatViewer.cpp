@@ -371,7 +371,7 @@ char CIFChatViewer::OnCreate(int /*nParam*/)
             CGWnd::CreateWnd(this, &g_CIFSelectableAreaRuntimeClass, &rcTab, CONTROL_TAB_BUTTON_BASE + i, 0));
         m_ppTabButtons[i] = pTab;
         pTab->SetClientMargins(&rcMargins);
-        pTab->SetFontHandle((int)m_fontContextHandle);
+        pTab->SetFontHandle(m_fontContextHandle);
         pTab->SetStateTextures(LString(s_szTabPicture), LString(s_szTabPicture), LString(""));
         pTab->SetText(Text(s_aszTabNames[i]));
         pTab->SetSelected(i == 0 ? 1 : 0);

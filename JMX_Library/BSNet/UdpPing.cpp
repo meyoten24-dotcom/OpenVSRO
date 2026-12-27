@@ -116,8 +116,11 @@ void CUdpPingServer::Stop()
         return;
     if (m_bSuspended)
         Resume();
-    closesocket(m_hSocket);
+    // Not in the original (fix): the thread must not find the number of the closed socket, which
+    // the next socket or file may have.
+    SOCKET hSocket = m_hSocket;
     m_hSocket = INVALID_SOCKET;
+    closesocket(hSocket);
     WaitForSingleObject(m_hThread, INFINITE);
     CloseHandle(m_hThread);
     m_hThread = NULL;

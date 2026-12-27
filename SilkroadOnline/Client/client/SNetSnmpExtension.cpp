@@ -8,6 +8,14 @@
 // The SNMP extension state CSysInfo keeps at +0x380 (inetmib1.dll) and the adapter enumeration
 // of the same source file as CSysInfo (0xB41900..0xB41EF0, the value helpers 0xB41CA0..0xB41D70).
 
+// The layout of snmp.h in 64 bits (AsnObjectIdentifier, AsnAny, SnmpVarBind, SnmpVarBindList), which
+// inetmib1.dll reads and writes.
+static_assert(sizeof(SSnmpObjectId) == 12 && offsetof(SSnmpObjectId, ids) == 4, "AsnObjectIdentifier");
+static_assert(sizeof(SSnmpValue) == 20 && offsetof(SSnmpValue, value) == 4
+              && offsetof(SSnmpValue, dwFlags) == 16, "AsnAny");
+static_assert(sizeof(SSnmpVarBind) == 32 && offsetof(SSnmpVarBind, value) == 12, "SnmpVarBind");
+static_assert(sizeof(SSnmpVarBindList) == 12 && offsetof(SSnmpVarBindList, count) == 8, "SnmpVarBindList");
+
 namespace
 {
     typedef BOOL (WINAPI *PFN_SnmpExtensionInit)(DWORD dwTimeZeroReference, HANDLE* phPollForTrapEvent,

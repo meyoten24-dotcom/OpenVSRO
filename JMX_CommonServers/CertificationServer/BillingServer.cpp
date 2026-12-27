@@ -144,7 +144,7 @@ void SendHttpResponse(SOCKET sock, int nStatus, const char* pszReason, const cha
 
 unsigned __stdcall BillingConnectionThread(void* pParam)
 {
-    SOCKET sock = (SOCKET)pParam;
+    SOCKET sock = (SOCKET)(UINT_PTR)pParam;
     char szBuffer[16384];
     int nLength = 0;
     // Request head only (the pages are GET requests without a body).
@@ -315,7 +315,7 @@ unsigned __stdcall BillingAcceptThread(void*)
         const SOCKET sock = accept(g_sockBillingListener, NULL, NULL);
         if (sock == INVALID_SOCKET)
             break;
-        _beginthreadex(NULL, 0, BillingConnectionThread, (void*)sock, 0, NULL);
+        _beginthreadex(NULL, 0, BillingConnectionThread, (void*)(UINT_PTR)sock, 0, NULL);
     }
     return 0;
 }

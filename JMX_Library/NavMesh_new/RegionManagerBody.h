@@ -131,8 +131,8 @@ struct SNavMoveContext
 };
 
 // The pools of the objects (static constructors in chunk 106; 0xD67F50 / 0xD67FA0).
-extern CMemPool<0x4E564D3030350000ui64, SNavCallBack2, 1000, 1> g_poolNavCallBack2;
-extern CMemPool<0x4E564D3030360000ui64, SNavCallBack, 1000, 1> g_poolNavCallBack;
+extern CMemPool<0x4E564D3030350000ULL, SNavCallBack2, 1000, 1> g_poolNavCallBack2;
+extern CMemPool<0x4E564D3030360000ULL, SNavCallBack, 1000, 1> g_poolNavCallBack;
 
 // ---------------------------------------------------------------------------------------------
 // The meshes of the regions (CRegionManagerBody +0x08, 0x28 bytes; the source calls the map

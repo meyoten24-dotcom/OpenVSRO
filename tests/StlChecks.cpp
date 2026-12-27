@@ -12,6 +12,7 @@
 #include <exception>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <deque>
 #include <list>
@@ -177,11 +178,17 @@ int main(int argc, char** argv)
     int nCase = 0;
     for (; Run(nCase, true); ++nCase)
     {
+#ifndef _WIN32
+        // GCC's deque iterators do not know their container (Platform/Linux/gen_stl.py).
+        if (strcmp(Run(nCase, true), "*deque.end()") == 0)
+            continue;
+#endif
         char szCmd[MAX_PATH + 32];
         sprintf_s(szCmd, sizeof(szCmd), "\"%s\" %d", szExe, nCase);
+        DWORD dwExit = (DWORD)-1;
+#ifdef _WIN32
         STARTUPINFOA si = { sizeof(si) };
         PROCESS_INFORMATION pi;
-        DWORD dwExit = (DWORD)-1;
         if (CreateProcessA(NULL, szCmd, NULL, NULL, TRUE, 0, NULL, NULL, &si, &pi))
         {
             WaitForSingleObject(pi.hProcess, INFINITE);
@@ -189,6 +196,12 @@ int main(int argc, char** argv)
             CloseHandle(pi.hThread);
             CloseHandle(pi.hProcess);
         }
+#else
+        for (char* p = szCmd; *p; ++p)
+            if (*p == '\\')
+                *p = '/';
+        dwExit = (DWORD)system(szCmd);
+#endif
         if (dwExit)
         {
             printf("FAILED  %-40s exit code %08lX\n", Run(nCase, true), dwExit);

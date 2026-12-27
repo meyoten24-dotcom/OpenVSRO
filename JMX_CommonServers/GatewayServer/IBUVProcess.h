@@ -31,11 +31,11 @@ enum
 
 // ?fnImageTransToMemW@@YAHPAEJJJPA_WJJJJJJJ@Z: draws pszText into pBuffer; the size of the
 // image, 0 on errors. The seven trailing values are the distortion parameters.
-typedef int (__cdecl* PFN_IMAGETRANS_TO_MEM_W)(BYTE* pBuffer, long cbBuffer, long nWidth,
-                                               long nHeight, wchar_t* pszText, long n5, long n6,
-                                               long n7, long n8, long n9, long n10, long n11);
+typedef int (__cdecl* PFN_IMAGETRANS_TO_MEM_W)(BYTE* pBuffer, LONG cbBuffer, LONG nWidth,
+                                               LONG nHeight, wchar_t* pszText, LONG n5, LONG n6,
+                                               LONG n7, LONG n8, LONG n9, LONG n10, LONG n11);
 // ?fnImageTransSetCodePage@@YAHK@Z
-typedef int (__cdecl* PFN_IMAGETRANS_SET_CODE_PAGE)(unsigned long dwCodePage);
+typedef int (__cdecl* PFN_IMAGETRANS_SET_CODE_PAGE)(DWORD dwCodePage);
 
 // One prepared image (0x844 bytes), pooled in g_IBUVDataPool.
 struct IBUVData

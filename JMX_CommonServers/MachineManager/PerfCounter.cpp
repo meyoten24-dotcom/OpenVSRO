@@ -71,14 +71,14 @@ bool PerfCounter_Add(int nIndex)
 }
 
 // Not in the original (fix, MM-006): the values are read as 64-bit (PDH_FMT_LARGE) and limited to
-// LONG_MAX for the LONG fields of 0x6304. The original read them as PDH_FMT_LONG: above 2 GB of
+// INT_MAX for the LONG fields of 0x6304. The original read them as PDH_FMT_LONG: above 2 GB of
 // committed memory the value does not fit and comes back as -2147483648.
 static LONG PerfCounter_ToLong(LONGLONG llValue)
 {
-    if (llValue > LONG_MAX)
-        return LONG_MAX;
-    if (llValue < LONG_MIN)
-        return LONG_MIN;
+    if (llValue > INT_MAX)
+        return INT_MAX;
+    if (llValue < INT_MIN)
+        return INT_MIN;
     return (LONG)llValue;
 }
 

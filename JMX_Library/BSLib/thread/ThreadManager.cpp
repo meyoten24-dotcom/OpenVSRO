@@ -88,6 +88,9 @@ BOOL CThreadControl::Stop()
 
 BOOL OSIsWindowsNT()
 {
+#ifndef _WIN32
+    return TRUE;    // what only Windows 95 did differently is nowhere needed
+#else
     OSVERSIONINFOEXA vi;
     memset(&vi, 0, sizeof(vi));
     vi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEXA);
@@ -98,12 +101,14 @@ BOOL OSIsWindowsNT()
             return FALSE;
     }
     return vi.dwPlatformId == VER_PLATFORM_WIN32_NT;
+#endif
 }
 
 CThreadManager::CThreadManager()
 {
     m_dwLastKey = 0;
     m_pfnSetThreadIdealProcessor = NULL;
+#ifdef _WIN32
     if (OSIsWindowsNT() == TRUE)
     {
         HMODULE hKernel = LoadLibraryA("kernel32.dll");
@@ -114,6 +119,7 @@ CThreadManager::CThreadManager()
             FreeLibrary(hKernel);
         }
     }
+#endif
 }
 
 CThreadManager::~CThreadManager()

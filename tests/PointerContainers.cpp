@@ -8,6 +8,8 @@
 #include <string>
 #include <type_traits>
 
+#include <algorithm>
+
 #include "BSLib/PointerList.h"
 #include "BSLib/PointerMap.h"
 #include "BSLib/StdextHash.h"

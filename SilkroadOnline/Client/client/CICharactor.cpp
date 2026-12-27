@@ -1075,7 +1075,7 @@ void CICharactor::OnPendingStateLeft(DWORD dwStateBit)
 }
 
 // 0x9CB980 (CAnimationCallback slot 0)
-int CICharactor::OnAnimationEvent(int nKind, INT_PTR nParam, int nExtra)
+int CICharactor::OnAnimationEvent(int nKind, INT_PTR nParam, INT_PTR nExtra)
 {
     enum { EVENT_SOUND = 0, EVENT_LIGHT_ON = 5, EVENT_LIGHT_OFF = 6 };
 

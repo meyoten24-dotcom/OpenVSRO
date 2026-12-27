@@ -354,7 +354,7 @@ int CQNO_TQ_FINDTHIEF_2::CheckRaise(DWORD_PTR dwPlayer, DWORD_PTR dwItem)
                                                     place, 0, 0.0f, pPlayer, 0);
         if (!nCOS)
             return 0;
-        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, m_pCatchMonster->m_byArg))
+        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, m_pCatchMonster->m_byArg))
             return 0;
         pData->m_byRemainTime = THIEF2_CATCH_SECONDS;
         pData->m_w0A = 10;

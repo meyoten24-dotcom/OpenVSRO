@@ -570,7 +570,7 @@ int CPSTitle::ReturnZeroForArgument(void* pArg)
                             s_font.CreateFaces(2, 10, WideToLString(GetUiText(L"UIC_STT_FONTNAME")).c_str(), 0, 0, 0);
                             s_bFontCreated = true;
                         }
-                        m_pBlockDetailWnd->SetFontHandle((int)(INT_PTR)&s_font);
+                        m_pBlockDetailWnd->SetFontHandle((INT_PTR)&s_font);
                         m_pBlockDetailWnd->SetLayoutValue1(0);
                         m_pBlockDetailWnd->SetText(L"[Block Detail]");
                     }

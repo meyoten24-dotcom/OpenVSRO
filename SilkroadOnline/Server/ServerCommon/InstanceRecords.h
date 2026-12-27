@@ -101,6 +101,7 @@ public:
 public:
     RefObjCommonRow*    m_pRefObj;      // +18
     DWORD               m_dw1C;         // +1C
+    DWORD               m_dwPadding;    // see CDBRecStream
 
 public:
     // Former free functions (R4b, CInstanceObj placeholders): the address of each body,

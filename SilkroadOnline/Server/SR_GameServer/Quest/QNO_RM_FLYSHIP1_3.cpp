@@ -370,7 +370,7 @@ int CQNO_RM_FLYSHIP1_3::CheckRaise(DWORD_PTR dwPlayer, DWORD_PTR dwItem)
                                                     place, 0, 0.0f, pPlayer, 0);
         if (!nCOS)
             return 0;
-        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, m_pCatchMonster->m_byArg))
+        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, m_pCatchMonster->m_byArg))
             return 0;
         pData->m_byRemainTime = FLYSHIP_CATCH_SECONDS;
         pData->m_w0A = 10;
@@ -419,7 +419,7 @@ INT_PTR CQNO_RM_FLYSHIP1_3::OnEvent30(IGObj* pPlayer, int nEvent, int nKind, IGO
                                                 m_pCatchMonster->m_dwAI, place, 0, 5.0f, pPlayer, 0);
     if (!nCOS)
         return 0;
-    return pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, m_pCatchMonster->m_byArg);
+    return pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, m_pCatchMonster->m_byArg);
 }
 
 // sub_89C4A0 (the dynamic initializer; template Q001): CBasicQuest::ctor with "QNO_RM_FLYSHIP1_3", then

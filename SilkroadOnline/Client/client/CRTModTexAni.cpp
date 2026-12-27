@@ -39,7 +39,7 @@ struct TexAniMeshView
 
 // The event sink reached through m_context08 when a one-shot animation finishes (m_context08+0xF8), keyed
 // by m_field0C: its vtable slot 0 receives the finished notification.
-struct TexAniEventVtbl { int (__thiscall* Notify)(void* self, int code, INT_PTR param, int flag); };
+struct TexAniEventVtbl { int (__thiscall* Notify)(void* self, int code, INT_PTR param, INT_PTR flag); };
 struct TexAniEventSink { TexAniEventVtbl* vtbl; };
 
 // 0xC82A00

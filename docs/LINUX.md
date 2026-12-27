@@ -1,98 +1,123 @@
-# What still ties the servers to Windows
+# The servers on Linux
 
-Nothing here runs on Linux yet. This is the inventory for a port, taken from the build without
-window code:
+The server programs build for x86-64 Linux from the same sources as on Windows. They run as console
+programs; there is no window code (`OPENVSRO_NO_UI`, as in a Windows `NO_UI=1` build). The client,
+the launcher and the tools are Windows programs.
+
+This is work in progress: see [State](#state).
+
+## Build
+
+GCC 14 or later, Python 3, Ninja and the headers of unixODBC (Debian and Ubuntu: `g++-14 ninja-build
+python3 unixodbc-dev`). clang does not work: the servers need `-fnon-call-exceptions`.
 
 ```
-build.cmd NO_UI=1 servers gameserver gfxfilemanager
+python3 Platform/Linux/build.py
+ninja -f build/linux/build.ninja servers        # build/linux/bin
+ninja -f build/linux/build.ninja tests          # builds and runs tests/
+python3 Platform/Linux/check_layouts.py         # needs gdb
 ```
 
-That build (`build\noui\bin`) is the starting point. It has no window, dialog, GDI, shell or
-common control code; its imports are KERNEL32, WS2_32, IPHLPAPI, ole32 and, where the module needs
-them, ODBC32, WININET, SHLWAPI, ADVAPI32 and pdh. The lists below come from the undefined symbols
-of its object files.
+`CXX` chooses the compiler (default `g++-14`). `build.py` takes the source lists from `targets.py`,
+so a new source file needs no second entry.
 
-Wine may run these exes as they are. That was not tried.
+## Run
 
-## What NO_UI already removed
+The configuration and the data are those of Windows: `Server.cfg`, `Data`, `Script` and the rest next
+to the program. Differences:
 
-| Removed | Replaced by |
+- The programs have no `.exe`, the libraries are `lib<name>.so` next to the program
+  (`libGFXFileManager.so`). MachineManager finds the servers under their module names.
+- Paths may keep `\` and any case; `BSPath` (`Win32File.cpp`) finds the file.
+- Ctrl+C and `SIGTERM` stop a server in order, as `quit` does in its console. A server started without
+  a terminal does not read commands.
+- `OPENVSRO_CODEPAGE` is the ANSI code page of the texts (default 1252). On Windows it is a setting of
+  the system.
+- The connection strings (`Server.cfg` and the certification database) name the ODBC driver as
+  `/etc/odbcinst.ini` has it. With an entry `[SQL Server]` for FreeTDS (`tdsodbc`) those of Windows
+  work as they are:
+
+  ```
+  [SQL Server]
+  Driver=/usr/lib/x86_64-linux-gnu/odbc/libtdsodbc.so
+  ```
+
+  A failed connection prints the text of the driver to the standard error output.
+
+  `Platform/Linux/Odbc.cpp` gives the results of the Windows driver where FreeTDS answers in another
+  way. One difference stays: a procedure whose first statement changes no row (without `SET NOCOUNT
+  ON`) gives `SQL_NO_DATA` and no return value on Windows, and its return value here.
+- `IBUVEnabled "0"` in the GatewayServer block: there is no `ImageTrans` library yet.
+- An uncaught fault writes `<module>_[time].txt` with the call stack next to the program, instead of a
+  minidump. There is no crash report to a server.
+
+## How it works
+
+`Platform/Linux` has the part of the Windows API and of the Microsoft C library the servers use, in
+`include/windows.h` and the headers next to it. The sources of the servers do not know about Linux
+apart from a few `#ifdef _WIN32`.
+
+| Part | On Linux |
 |---|---|
-| Server window, log list, monitor and architecture view, menus | `ServerFramework\ServerConsole.cpp`: log on standard output, the commands `status`, `servers`, `dump`, `log`, `suspected`, `reload`, `quit` |
-| `ServerFrameworkRes.dll` | not loaded |
-| Message boxes and assertion dialogs | `BSMessageBox` (`BSLib\BSDebug.cpp`) writes them to the log |
-| `WM_CLOSE` / `FindWindow` to stop a server | a named event, `ServerStop_Request` |
-| NT service commands (`NTService.cpp`, never called by the originals) | left out |
-| The game server's map view (`DisplayWindow.cpp`) | left out |
-| The file dialog of `GFXFileManager.dll` | left out, `ShowFileDialog` answers FALSE |
+| Sockets of the network engine | Asio, `epoll` |
+| Handles, events, semaphores, threads, queues, timers | `Win32.cpp`, `Win32Process.cpp`: mutexes and condition variables. A semaphore with a name takes an abstract Unix socket, for the check that a module runs once |
+| Files, folders, `.ini` files, file mappings | `Win32File.cpp` |
+| Formatted text, `*_s` functions, code pages | `Crt.cpp`; `iconv` |
+| Processes, console, libraries | `Win32Process.cpp` |
+| Performance counters | `Win32Pdh.cpp`: `/proc/stat`, `/proc/meminfo` |
+| WinINet (web login, billing pages, crest upload) | `Win32Inet.cpp`: HTTP and FTP. No HTTPS |
+| Assertions, crash dumps | `BSDebugLinux.cpp`, `CrashDumpLinux.cpp` |
 
-## The large items
+**Types.** `DWORD` and `LONG` have 4 bytes, `wchar_t` has 2 (`-fshort-wchar`). `long` has 8 bytes on
+Linux: use `LONG` or `int`. `check_layouts.py` compares every field of the structures that go over the
+network or into a file with `tests/expected/PacketLayouts.txt`, which comes from the Windows build.
 
-1. **The network engine** (`JMX_Library\BSNet`). Done: its sockets go through Asio
-   (`NetSocket.cpp`, `ThirdParty\asio-1.40.0`), which uses completion ports on Windows and `epoll`
-   on Linux. `NetSocket.cpp` still reports errors with `WSASetLastError`; `SockSystem.cpp`
-   (`WSAStartup`) and `UdpPing.cpp` (plain sockets) are left.
-2. **The completion port as a message queue.** The framework and the game server post `CMsg`
-   pointers to a port as their main loop (`ServerApp.cpp`, `LogQueue.cpp`, `ServerFramework.cpp`,
-   `ServerConsole.cpp`, `GlobalManager\IOCP.cpp`). A queue with a mutex and a condition variable
-   does the same.
-3. **Structured exceptions.** The servers survive a bad packet handler because `catch (...)`
-   also takes access violations (`/EHa`, `_set_se_translator` in `BSDebug.cpp`, `__try` in
-   `BSLib`, `BSNet`, the framework and the game server). Linux has no equivalent: a signal
-   handler may not throw safely. A port needs either `-fnon-call-exceptions` with a
-   `SIGSEGV` handler that throws (GCC, works in practice, not guaranteed), or the faults have to
-   be fixed and the process restarts on one. This decides how stable a port is, so it comes first.
-4. **The compiler.** The code builds with MSVC only: `__declspec`, MSVC
-   container layouts (`BSLib\Toolset.h`, `tools\gen_stl.py`), `#pragma pack`, `__thiscall`
-   function pointers, `<windows.h>` types in the packet structures (`DWORD` must stay 4 bytes,
-   `long` is 8 on 64-bit Linux). clang with a small `windows.h` replacement is the shortest way.
-5. **The database.** `BSLib\DB\Database.cpp` and `DBQuery.cpp` use plain ODBC, which unixODBC
-   offers with the same functions. The driver is the Microsoft ODBC Driver for SQL Server or
-   FreeTDS; the connection strings name the driver (`DRIVER={SQL Server}`) and have to change.
-   `SQLWCHAR` is 2 bytes there and `wchar_t` is 4.
+`rand()` gives 0 to 32767 with the sequence of the Microsoft library, `atoi` and `strtol` stop at the
+largest 32-bit number, and each thread has its own `strtok` and `rand` state (`crt_win.h`).
 
-## Per module
+**Faults.** On Windows `catch (...)` also takes an access violation (`/EHa`), and the servers depend on
+it: a bad packet ends in the handler of its message and not with the process. On Linux the signal
+handler throws the C++ exception (`Fault.cpp`). For that
 
-| Module | Windows dependency | Replacement |
-|---|---|---|
-| **BSLib** `thread\SynchObject`, `SimpleThread`, `ThreadManager` | critical sections, semaphores, `CreateThread`, `SuspendThread`, thread priorities, the thread thunk (code made at run time) | `pthread` mutexes (recursive), `sem_t`, `pthread_create` with a context pointer instead of the thunk; the suspended start becomes a wait on a condition |
-| BSLib `file\FileLegacy`, `FileMM`, `FileSystem`, `Util\StringCheck` | `CreateFileA`, `CreateFileMappingA`, `MapViewOfFile` | `open`, `mmap`; paths need `/` and the right case |
-| BSLib `Util\DateTimeUtil`, `TimeSpan` | `GetLocalTime`, `FILETIME`, `GetDateFormatA` | `clock_gettime`, `localtime_r`, `strftime` |
-| BSLib `Util\StringUtil`, `lstrcmpiA`, `IsDBCSLeadByte` in many files | the ANSI code page of the system | `iconv` with a code page from `Server.cfg`; `strcasecmp` |
-| BSLib `Util\Registry` | registry | no server needs it; leave it out |
-| BSLib `BSDebug`, `CrashReport`; framework `CrashDump` | `dbghelp.dll` (minidumps, stack walk), `SetUnhandledExceptionFilter`, `wininet.dll` for the upload | core dumps or Breakpad, `backtrace()`, libcurl |
-| **BSNet** | see above; `GetAdaptersInfo`, `CoCreateGuid` (random numbers for the key exchange), `GlobalMemoryStatus` | `getifaddrs`, `getrandom`, `sysconf` |
-| BSNet `UdpPing` | a receive thread that is suspended and resumed | a flag |
-| **ServerFramework** `ServerApp`, `ServerProcess` | named semaphore (one instance), `GetIpAddrTable`, timer queue | lock file, `getifaddrs`, a timer thread or `timerfd` |
-| ServerFramework `ServerConsole` | console functions, named event, `RegisterWaitForSingleObject` | standard input and output, `SIGINT` and `SIGTERM` |
-| ServerFramework `ServerConfig` | `CreateFileA`, module path | `open`, `/proc/self/exe` |
-| ServerFramework `SimpleFTP` | WinINet FTP (crests) | libcurl |
-| **GatewayServer** `CertifyDB` | WinINet and `UrlEscapeA` (web login) | libcurl |
-| GatewayServer `IBUVProcess` | `ImageTrans.dll` (image code at the login; its source is in `GatewayServer\ImageTrans`) | its own drawing code, or the server without image code (`IBUVEnabled "0"`) |
-| **AgentServer** `XTrap` | `XTrap4Server.dll`, closed 32-bit DLL | none; the server runs without it |
-| **GlobalManager** `Billing\BaseBillingMgr` | billing DLLs, closed | the built-in dummy billing |
-| GlobalManager `GlobalManagerMainProcess` | `GetPrivateProfileStringA` (ini file) | a small ini reader |
-| GlobalManager `IOCP`, `ThreadEx` | a second completion port, `TerminateThread` | the queue above, a stop flag |
-| **MachineManager** | `CreateProcessA`, process list, `TerminateProcess` | `fork` / `exec`, `SIGTERM`, then `SIGKILL` |
-| MachineManager `PerfCounter` | PDH performance counters (CPU, memory, network) | `/proc/stat`, `/proc/meminfo`, `/proc/net/dev` |
-| **DownloadServer**, **FarmManager** | nothing beyond BSLib, BSNet and the framework | |
-| **SR_ShardManager** `MainProcessServer`, **SR_GameServer** `Game` | `SetLocalTime`: the farm sets the clock of the machine | leave it to NTP |
-| SR_ShardManager and ServerCommon `CgiCallForMuiltiFarmMgr` | WinINet | libcurl |
-| SR_GameServer `GameServer` | `CreateThread`, `userdump.exe` of the endless loop check | `pthread`, `gcore` |
-| SR_GameServer `AINavDataManager`, `Quest\NormalEvent`, `Quest\QuestBase`, NavMesh_new `MapLoader` | `FindFirstFileA` with patterns, the current directory | `opendir` with `fnmatch`, paths below a data folder |
-| GFXFileManager.dll and `AutoFileManager` | a DLL with COM like interfaces, shared memory between processes (`FMInfo.cpp`) | linked in statically; only the plain file manager is needed by the servers |
-| Lua 5.1.4 | `loadlib.c` for DLLs | the POSIX part of the same file |
+- the code is compiled with `-fnon-call-exceptions -fasynchronous-unwind-tables`,
+- `gen_stl.py` copies the headers of the C++ library without `noexcept`, and with checks of indexes and
+  iterators that throw, as `BSLib/Toolset.h` has them on Windows,
+- frames of functions that do not expect an exception are passed over (`__wrap___gxx_personality_v0`).
 
-`DebugBreak` after a failed assertion (NavMesh_new, EngineCommon, ServerCommon) becomes
-`raise(SIGTRAP)`.
+`tests/StlChecks.cpp` has the cases. The one gap: `*end()` of a `std::deque` is not caught.
 
-## A sensible order
+**What the sources may take for granted.** The Microsoft compiler and library allow more than the
+standard does, and the sources use it. `Platform/Linux` and the compiler flags give the same for
 
-1. Compile BSLib with clang on Linux, with the tests in `tests\`.
-2. BSNet on `io_uring` or `epoll`; check it against `tests\world_client.py` with DownloadServer
-   and FarmManager, which need no database.
-3. GlobalManager and GatewayServer (ODBC), then MachineManager, AgentServer, SR_ShardManager and
-   last SR_GameServer.
+- a target that is also a source: `sprintf(sz, "%s,%s", sz, ...)`, `strcpy(sz, sz + 1)`, `memcpy` of
+  overlapping memory,
+- values written into memory before an object is made in it or after its end (`-fno-lifetime-dse`),
+- signed overflow, casts between pointers of any type.
 
-Linux and Windows servers can work in one farm meanwhile: the packets between them do not change
-between builds, which `tools\check_packets.py` checks.
+Two things they cannot give, so the sources have to avoid them:
+
+- The members of a derived class start at `sizeof(base)` only when the base does not end with padding.
+  The table records depend on it; `SR_IMPLEMENT_RECORD` checks their bases.
+- A virtual call through a member goes to the declared class of the member, also when another object
+  was made in its place: use `std::launder` (`CRTNavEdge::EdgePart`).
+
+`tests/GameMath.cpp` runs the formulas, positions and navigation meshes of the game server
+(`ninja -f build/linux/build.ninja gamemath`); `tools/compare_math.py` compares its output with that of
+the Windows build.
+
+**Not the same as on Windows.** `printf` rounds a number halfway between two others to the even one.
+A thread cannot be ended from outside (`TerminateThread` fails). Without `CAP_SYS_TIME` the message
+that sets the clock of the machine is refused.
+
+## State
+
+| | |
+|---|---|
+| Build | all nine servers and GFXFileManager; the packet structures are those of Windows |
+| BSLib, BSNet | tests pass |
+| Run | the nine servers run as a farm; a client logs in, makes a character, walks, talks and uses items (`tests/world_client.py`, part of `tests/world_play.py`) |
+| ODBC | unixODBC 2.3.12 and FreeTDS 1.3.17 with the vSRO databases |
+| Game rules | `GameMath`: equal to Windows line by line |
+| `ImageTrans`, `XTrap4Server` | missing; the servers run without them |
+
+Linux and Windows servers can work in one farm: the packets between them are the same.

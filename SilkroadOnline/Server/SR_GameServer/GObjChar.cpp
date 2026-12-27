@@ -49,6 +49,7 @@
 #include "ServerCommon/ByteStream.h"
 #include "ServerCommon/InstanceRecords.h"
 #include "ServerCommon/RefDataObj.h"
+#include "ServerCommon/RefDataTeleport.h"       // RefTeleportLinkedEvent
 #include "ServerCommon/ShardDB.h"
 
 #include <winsock2.h>
@@ -1697,7 +1698,7 @@ int CGObjChar::UseTeleport(const DWORD* pTarget, int nFlag)
         return 1;
     }
     // The kind of the target (+0x3C).
-    int nKind = (int)pTarget[15];
+    int nKind = (int)((const RefTeleportLinkedEvent*)pTarget)->adwParam[0];
     if (nKind == 1)
     {
         if (nFlag != 1)

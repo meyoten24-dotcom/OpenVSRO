@@ -346,7 +346,7 @@ int CQNO_EU_EASTEU_11_1::CheckRaise(DWORD_PTR dwPlayer, DWORD_PTR dwItem)
                                                     place, 0, 0.0f, pPlayer, 0);
         if (!nCOS)
             return 0;
-        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, m_pCatchMonster->m_byArg))
+        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, m_pCatchMonster->m_byArg))
             return 0;
         pData->m_byRemainTime = EASTEU11_CATCH_SECONDS;
         pData->m_w0A = 10;
@@ -395,7 +395,7 @@ INT_PTR CQNO_EU_EASTEU_11_1::OnEvent30(IGObj* pPlayer, int /*nEvent*/, int /*nKi
                                                 m_pCatchMonster->m_dwAI, place, 0, 5.0f, pPlayer, 0);
     if (!nCOS)
         return 0;
-    int nResult = pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, m_pCatchMonster->m_byArg);
+    int nResult = pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, m_pCatchMonster->m_byArg);
     if (!nResult)
         return 0;
     return pPlayer->UpdateQuestTimeLimit(m_dwID, pData->m_byRemainTime / 60,

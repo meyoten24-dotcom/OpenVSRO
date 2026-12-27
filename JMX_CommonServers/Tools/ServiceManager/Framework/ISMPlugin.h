@@ -11,7 +11,7 @@
 // exports and what the console passes to it.
 //
 // A plugin (SMPlugins\<name>.dll) exports only
-//     bool __cdecl CreatePlugin(sPluginCreateInfo* pInfo)    ?CreatePlugin@@YA_NPAUsPluginCreateInfo@@@Z
+//     bool __cdecl CreatePlugin(sPluginCreateInfo* pInfo)    ?CreatePlugin@@YA_NPEAUsPluginCreateInfo@@@Z
 // The console (CFrameWindow::LoadPlugins, 0x4014C0) loads every DLL of SMPlugins whose security
 // description "SMC_Plugin_<file name without extension>" the logged-in user has, calls
 // CreatePlugin and, when it returns true, takes pInfo->pPlugin, keeps the module and puts the
@@ -47,7 +47,8 @@ struct __declspec(novtable) ISMPlugin
     virtual ~ISMPlugin() {}                                                 // 4
 };
 
-// Argument of CreatePlugin (0x28 bytes; built on the stack of CFrameWindow::LoadPlugins).
+// Argument of CreatePlugin (0x28 bytes in the original; built on the stack of
+// CFrameWindow::LoadPlugins).
 struct sPluginCreateInfo
 {
     HWND                    hParent;        // +0   the tab window (CTabWindow, frame +0xA4)
@@ -61,9 +62,13 @@ struct sPluginCreateInfo
     char*                   pszName;        // +20  in: the file name without extension, out:
                                             //      the tab name (buffer of MAX_PATH)
     PFN_SM_LOG              pfnLog;         // +24  log line to the console's log window
+    // Not in the original: the console's BS_WIRE_PTR table (BSLib\WirePtr.h). The records of
+    // ISMServerArchitecture hold its handles, a plugin's own table does not know them.
+    DWORD                   (*pfnWireHandleFromPtr)(const void* p);
+    void*                   (*pfnWireHandleToPtr)(DWORD dwHandle);
 };
 
 typedef bool (__cdecl* PFN_CREATE_PLUGIN)(sPluginCreateInfo* pInfo);
 
 // Decorated name the console looks up with GetProcAddress.
-#define SM_CREATE_PLUGIN_EXPORT "?CreatePlugin@@YA_NPAUsPluginCreateInfo@@@Z"
+#define SM_CREATE_PLUGIN_EXPORT "?CreatePlugin@@YA_NPEAUsPluginCreateInfo@@@Z"

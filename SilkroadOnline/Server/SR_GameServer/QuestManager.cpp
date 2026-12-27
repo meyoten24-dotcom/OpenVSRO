@@ -77,7 +77,7 @@ INT_PTR IGObj::GetQuestEndDate(DWORD_PTR dwArg1, DWORD dwArg2)
 {
     IGOBJ_LOG(IGOBJ_E("GetQuestEndDate"));
     BSAssertFail();
-    return (int)dwArg1;
+    return (INT_PTR)dwArg1;
 }
 
 // IGObj::vf150 (0x57D5D0)

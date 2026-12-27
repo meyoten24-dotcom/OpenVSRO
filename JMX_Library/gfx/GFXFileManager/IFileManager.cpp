@@ -5,13 +5,15 @@
 
 #include "GFXFileManager/GFXFileManager.h"
 #include "FMMessageBox.h"
-#include "CFMFile.h"
 #include "FM_FILE_DIALOG.h"
 #include "FM_FIND_DATA.h"
 #include "FM_FIND_HANDLE.h"
 #include "FileDialog.h"
 #include "SPackObj.h"
 #include "resource.h"
+#ifndef OPENVSRO_NO_UI
+#include "CFMFile.h"
+#endif
 
 // IFileManager.cpp: the four IFileManager slots with a body in the interface itself (47, 48, 51,
 // 52; the same functions in the CPFileManager and CWFileManager vtables). The interface is declared

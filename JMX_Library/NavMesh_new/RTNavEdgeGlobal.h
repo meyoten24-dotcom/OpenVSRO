@@ -141,6 +141,13 @@ public:
     // other side: m_pCellB when pCell is m_pCellA, else m_pCellA.
     CRTNavCellQuad* GetOtherCell(CRTNavCellQuad* pCell);                    // 0x9C0A30
 
+    // The edge part for a virtual call. A compiler may take a member for exactly its declared class
+    // and call NavEdge directly (GCC does); std::launder says that another object is there.
+    NavEdge* EdgePart()
+    {
+        return std::launder(&m_NavEdge);
+    }
+
 public:
     CRTNavMeshTerrain*  m_pMesh;        // +04 the owner mesh (its cells +0x48)
     CRTNavCellQuad*     m_pCellA;       // +08 the first cell (LinkCells)

@@ -26,7 +26,7 @@ static int SoundParam(const SoundMeshView* pMesh)
 // The 3D-sound manager reached through context -> device(+0xF8) -> manager(+0x14); slot 0 primes a track.
 struct SoundManagerVtbl
 {
-    int (__thiscall* PrepareTrack)(void* self, int a, INT_PTR pDesc, int b);   // slot 0
+    int (__thiscall* PrepareTrack)(void* self, int a, INT_PTR pDesc, INT_PTR b);   // slot 0
 };
 struct SoundManager { SoundManagerVtbl* vtbl; };
 

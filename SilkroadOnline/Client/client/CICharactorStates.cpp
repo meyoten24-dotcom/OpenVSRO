@@ -339,10 +339,10 @@ void CICharactor::State2_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR
         return;
     if (nKind == EVENT_HIT)
     {
-        if ((DWORD)nParam == pDeco->m_dwAnimHandle)
+        if ((DWORD_PTR)nParam == pDeco->m_dwAnimHandle)
             pDeco->ExecuteNextEffectGroup();
     }
-    else if (nKind == EVENT_END && (DWORD)nParam == pDeco->m_dwAnimHandle)
+    else if (nKind == EVENT_END && (DWORD_PTR)nParam == pDeco->m_dwAnimHandle)
     {
         if (pDeco->AdvanceSkillPhase() != 1)
             ClearState(STATE_CAST);

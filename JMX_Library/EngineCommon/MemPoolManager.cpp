@@ -28,7 +28,7 @@ void* CMemPoolManager::Alloc(size_t nSize)
     if (it == m_mapPool.end())
     {
         // "CMEMPMGR"
-        pPool = new CAllocPool(0x434D454D504D4752ui64, nItemSize, -1, m_nFlag, FALSE);
+        pPool = new CAllocPool(0x434D454D504D4752ULL, nItemSize, -1, m_nFlag, FALSE);
         pPool->m_nObjOffset = sizeof(CAllocPool*);
         pPool->m_nObjSize2 = nSize;
         m_mapPool[nItemSize] = pPool;

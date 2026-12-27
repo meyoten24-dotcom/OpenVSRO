@@ -422,7 +422,7 @@ int CIFListCtrl::AddItem(int nIndex, LWString strText, DWORD_PTR dwData, DWORD d
     SIFListItem item;
     item.dwData = dwData;
     item.dwColor = dwColor;
-    item.pFont = new CGFontTexture((int)m_fontContextHandle);
+    item.pFont = new CGFontTexture(m_fontContextHandle);
     item.pFont->SetBackColor(0);
     item.pFont->SetAllColorSlots(dwColor);
     item.pFont->SetText(&strText);

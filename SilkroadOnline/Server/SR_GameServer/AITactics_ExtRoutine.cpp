@@ -52,7 +52,7 @@
 // places it moves to (the free steps, the home and the pursuit range).
 
 // ---------------------------------------------------------------------------------------------
-// CLineUpper<float, unsigned long>
+// CLineUpper<float, DWORD>
 
 // AITacticsTarget.cpp: the targets of AI::CTactics, its squad, the scans of the cells around
 // the owner and the AI messages between the monsters.
@@ -493,7 +493,7 @@ TValue CLineUpper<TKey, TValue>::Pop()
     return dwResult;
 }
 
-template class CLineUpper<float, unsigned long>;
+template class CLineUpper<float, DWORD>;
 
 // sub_545550: the fields of the source target (not +0E).
 AI::AI_TARGET* AI::AI_TARGET::CopyFrom(const AI::AI_TARGET* pSrc)

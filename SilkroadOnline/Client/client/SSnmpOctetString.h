@@ -4,8 +4,10 @@
 
 // A byte string: the stream comes FIRST, the length second (recovered from 0xB41AA0 / 0xB41EF0,
 // which read the ifDescr stream at varbind+0x0C and its length at varbind+0x10).
+#pragma pack(push, 4)
 struct SSnmpOctetString
 {
     BYTE* stream;            // +0x00
     ULONG length;            // +0x04
 };
+#pragma pack(pop)

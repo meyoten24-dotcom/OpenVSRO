@@ -627,9 +627,14 @@ char CGame::OnGraphicsMessage(SGFXMessage* pMsg)
 
     if ( m_pProcess )
     {
-        // The process gets the graphics message through its input hook (slot 17); the 16-byte
-        // message record has the layout of the MSG fields the hooks read (message, wParam, lParam).
-        m_pProcess->DispatchInputTree(reinterpret_cast<MSG*>(pMsg));
+        // The process gets the graphics message through its input hook (slot 17), as a MSG with the
+        // three fields the hooks read (the original passes the 16-byte record itself: with 32-bit
+        // pointers it had the layout of a MSG).
+        MSG msg = {};
+        msg.message = pMsg->nMsg;
+        msg.wParam = pMsg->wParam;
+        msg.lParam = pMsg->lParam;
+        m_pProcess->DispatchInputTree(&msg);
         if ( pMsg->nMsg == 0x803 )
         {
             g_GlobalObj.ReleaseRendererResources();   // 0xBBDB90

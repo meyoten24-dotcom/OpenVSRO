@@ -103,47 +103,35 @@ BOOL CSimpleFTP::UploadBuffer(const char* pszFile, const void* pData)
 {
     const BYTE* pbyData = (const BYTE*)pData;
     DWORD dwLeft = UPLOAD_SIZE;
-    HINTERNET hFile = NULL;
-    BOOL bResult = FALSE;
-    __try
+    if (!m_hConnect)
+        return FALSE;
+    HINTERNET hFile = FtpOpenFileA(m_hConnect, pszFile, GENERIC_WRITE,
+                                   INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE |
+                                   FTP_TRANSFER_TYPE_BINARY, 0);
+    if (!hFile)
     {
-        if (!m_hConnect)
-            __leave;
-        hFile = FtpOpenFileA(m_hConnect, pszFile, GENERIC_WRITE,
-                             INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE |
-                             FTP_TRANSFER_TYPE_BINARY, 0);
-        if (!hFile)
-        {
-            NetEngineLog(0x2000000, "FtpOpenFile[file: %s] Failed (%d)\n", pszFile,
-                         GetLastError());
-            __leave;
-        }
-        DWORD dwWritten = 0;
-        char szResponse[256];
-        memset(szResponse, 0, sizeof(szResponse));
-        DWORD dwLength = 256;
-        for (;;)
-        {
-            if (!InternetWriteFile(hFile, pbyData, dwLeft, &dwWritten))
-            {
-                DWORD dwError = GetLastError();
-                if (dwError == ERROR_INTERNET_EXTENDED_ERROR)
-                    InternetGetLastResponseInfoA(&dwError, szResponse, &dwLength);
-                NetEngineLog(0x2000000, "InternetWriteFile[file: %s] Failed (%d, %s)\n", pszFile,
-                             dwError, szResponse);
-                __leave;
-            }
-            pbyData += dwWritten;
-            dwLeft -= dwWritten;
-            if (dwLeft == 0)
-                break;
-        }
-        bResult = TRUE;
+        NetEngineLog(0x2000000, "FtpOpenFile[file: %s] Failed (%d)\n", pszFile, GetLastError());
+        return FALSE;
     }
-    __finally
+    DWORD dwWritten = 0;
+    char szResponse[256];
+    memset(szResponse, 0, sizeof(szResponse));
+    DWORD dwLength = 256;
+    while (dwLeft)
     {
-        if (hFile)
+        if (!InternetWriteFile(hFile, pbyData, dwLeft, &dwWritten))
+        {
+            DWORD dwError = GetLastError();
+            if (dwError == ERROR_INTERNET_EXTENDED_ERROR)
+                InternetGetLastResponseInfoA(&dwError, szResponse, &dwLength);
+            NetEngineLog(0x2000000, "InternetWriteFile[file: %s] Failed (%d, %s)\n", pszFile,
+                         dwError, szResponse);
             InternetCloseHandle(hFile);
+            return FALSE;
+        }
+        pbyData += dwWritten;
+        dwLeft -= dwWritten;
     }
-    return bResult;
+    InternetCloseHandle(hFile);
+    return TRUE;
 }

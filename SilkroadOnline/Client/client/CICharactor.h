@@ -160,7 +160,7 @@ public:
 
     // CAnimationCallback slot 0 (0x9CB980, this = the callback base at +0x54): kind 0 plays the event
     // sound, 5 / 6 switch the point light, 1 / 2 / 100 go to the active state handlers.
-    virtual int OnAnimationEvent(int nKind, INT_PTR nParam, int nExtra);
+    virtual int OnAnimationEvent(int nKind, INT_PTR nParam, INT_PTR nExtra);
 
 public:
     // 0x9D2AD0

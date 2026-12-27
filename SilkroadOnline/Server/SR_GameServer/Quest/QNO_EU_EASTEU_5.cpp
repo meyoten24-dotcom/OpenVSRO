@@ -372,7 +372,7 @@ int CQNO_EU_EASTEU_5::CheckRaise(DWORD_PTR dwPlayer, DWORD_PTR dwItem)
                                                     place, 0, 0.0f, pPlayer, 0);
         if (!nCOS)
             return 0;
-        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, m_pCatchMonster->m_byArg))
+        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, m_pCatchMonster->m_byArg))
             return 0;
         pData->m_byRemainTime = EASTEU5_CATCH_SECONDS;
         pData->m_w0A = 10;

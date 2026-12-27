@@ -270,7 +270,7 @@ void CIDecoStopObj::FinishEffect()
 }
 
 // 0xA55BD0 (CAnimationCallback slot 1)
-int CIDecoStopObj::OnAnimationEvent(int nEvent, INT_PTR /*nParam2*/, int /*nParam3*/)
+int CIDecoStopObj::OnAnimationEvent(int nEvent, INT_PTR /*nParam2*/, INT_PTR /*nParam3*/)
 {
     if (nEvent != ANIMATION_EVENT_END)
         return 0;

@@ -48,6 +48,7 @@ BOOL HeapCodeFaults()
 
 int main()
 {
+#ifdef _WIN32
     typedef BOOL (WINAPI* PFN_SET)(DWORD);
     typedef BOOL (WINAPI* PFN_GET)(HANDLE, DWORD*, BOOL*);
     HMODULE hKernel = GetModuleHandleA("kernel32.dll");
@@ -59,6 +60,7 @@ int main()
         printf("ThreadDep: DEP at the start %lu, permanent %d\n", dwFlags, bPermanent);
     if (pfnSet)
         pfnSet(1);          // fails when it is on for good already
+#endif
     if (!HeapCodeFaults())
     {
         printf("ThreadDep: FAILED, code in heap memory runs: DEP is off\n");

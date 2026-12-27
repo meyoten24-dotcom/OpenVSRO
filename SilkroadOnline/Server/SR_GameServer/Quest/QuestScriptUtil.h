@@ -1194,7 +1194,7 @@ inline int CatchRaiseOnce(CBasicQuest* pQuest, DWORD_PTR dwPlayer, DWORD_PTR dwI
                                                     place, 0, 0.0f, pPlayer, 0);
         if (!nCOS)
             return 0;
-        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, pQuest->m_pCatchMonster->m_byArg))
+        if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, pQuest->m_pCatchMonster->m_byArg))
             return 0;
         pData->m_byRemainTime = bySeconds;
         pData->m_w0A = 10;
@@ -2153,7 +2153,7 @@ inline INT_PTR InstanceCatchRespawn(CBasicQuest* pQuest, IGObj* pPlayer)
                                                 pPlayer, 0);
     if (!nCOS)
         return 0;
-    if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD)nCOS, pQuest->m_pCatchMonster->m_byArg))
+    if (!pPlayer->SpawnCatchCOSForCatchQuest((DWORD_PTR)nCOS, pQuest->m_pCatchMonster->m_byArg))
         return 0;
     return pPlayer->UpdateQuestTimeLimit(dwID, pData->m_byRemainTime / 60,
                                          pData->m_byRemainTime % 60, 0);

@@ -858,9 +858,9 @@ int CIFConsole::OnKeyDown(DWORD dwKey, DWORD dwParam2, DWORD dwParam3)
 }
 
 // 0x551250
-void CIFConsole::OnCompletionRowSelected(const MSG* pMsg, int nParam)
+void CIFConsole::OnCompletionRowSelected(const int* pInfo, int nParam)
 {
-    LMap<int, LWString>::Type::iterator it = m_mapCompletionRows.find((int)pMsg->lParam);
+    LMap<int, LWString>::Type::iterator it = m_mapCompletionRows.find(pInfo[3]);   // the row (CIFPopupListCtrl::CommitSelection)
     if ( it == m_mapCompletionRows.end() )
         return;
     it->second = m_strCompletionPrefix + it->second + m_strCompletionSuffix;

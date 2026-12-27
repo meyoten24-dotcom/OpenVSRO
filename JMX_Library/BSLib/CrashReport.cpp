@@ -671,7 +671,7 @@ void FormatCodeAddress(char* pszOut, size_t cchOut, void* pAddress)
     }
     else
     {
-        StringCchPrintfA(pszOut, cchOut, "0x%08lX", (DWORD_PTR)pAddress);
+        StringCchPrintfA(pszOut, cchOut, "0x%016llX", (unsigned __int64)(DWORD_PTR)pAddress);
     }
 }
 

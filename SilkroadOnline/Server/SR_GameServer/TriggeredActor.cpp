@@ -2731,8 +2731,8 @@ void CFlagWorldManager::OnPlayerLeave(CGObj* pObj)
 }
 
 // sub_646860. The team object getter / setter are CFlagWorldMatch::GetTeamObject /
-// SetTeamObject (sub_644580 / sub_644590); the spot is a local FlagWorldTeamSpot used as the
-// place (the same 0x18 byte layout as GOBJ_PLACE).
+// SetTeamObject (sub_644580 / sub_644590); the place is filled from a local FlagWorldTeamSpot
+// (the original uses the spot itself: with 32-bit pointers both had the same layout).
 void CFlagWorldManager::ResetFlagPoles(const DWORD* pdwWorldLayer, int nTeam, int nKind)
 {
     MatchMap::iterator it = m_mapMatch.find(*pdwWorldLayer);
@@ -2754,8 +2754,14 @@ void CFlagWorldManager::ResetFlagPoles(const DWORD* pdwWorldLayer, int nTeam, in
         if (pMatch->GetTeamObject(i))
             continue;
         FlagWorldTeamSpot spot;
-        GOBJ_PLACE* pPlace = reinterpret_cast<GOBJ_PLACE*>(spot.SetForTeam(i));
-        CGObj* pPole = SpawnMonsterAt(GetFlagPoleCodeName(i, nPoleKind), pPlace,
+        spot.SetForTeam(i);
+        GOBJ_PLACE place;
+        place.dw00 = 0;
+        place.dw04 = 0;
+        place.wRegionID = spot.m_w08;
+        place.w0A = 0;
+        place.pos = spot.m_vPos;
+        CGObj* pPole = SpawnMonsterAt(GetFlagPoleCodeName(i, nPoleKind), &place,
                                       (const WORD*)pdwWorldLayer, 0.0f);
         if (!pPole)
             BSAssertFail();

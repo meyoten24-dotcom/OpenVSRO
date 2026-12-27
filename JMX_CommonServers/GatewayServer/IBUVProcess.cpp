@@ -290,11 +290,11 @@ BOOL CIBUVProcess::CreateImage(IBUVData* pData)
 {
     if (!m_pfnImageTransToMemW)
         return FALSE;
-    long n7 = rand() % 21 - 10;
-    long n8 = rand() % 21 + 100;
-    long n9 = rand() % 41 + 20;
-    long n10 = rand() % 601 - 300;
-    long n11 = rand() % 2 + 2;
+    LONG n7 = rand() % 21 - 10;
+    LONG n8 = rand() % 21 + 100;
+    LONG n9 = rand() % 41 + 20;
+    LONG n10 = rand() % 601 - 300;
+    LONG n11 = rand() % 2 + 2;
     int nSize = m_pfnImageTransToMemW(pData->m_abImage, IBUV_IMAGE_SIZE, IBUV_IMAGE_WIDTH,
                                       IBUV_IMAGE_HEIGHT, (wchar_t*)pData->m_wstrCode.c_str(), 0, 0,
                                       n7, n8, n9, 100 * n10, n11);

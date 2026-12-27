@@ -403,7 +403,7 @@ public:
 };
 
 // 0xD67E50 ("NVM002", 1000 items per block; static constructor 0x9AC5C0, MapLoader.cpp).
-extern CInstPool<0x4E564D3030320000ui64, CRTNavMeshObj, 1000, 1> g_poolNavMeshObj;
+extern CInstPool<0x4E564D3030320000ULL, CRTNavMeshObj, 1000, 1> g_poolNavMeshObj;
 
 // 0xD67DDC: the crossing point of FindEdgeCross (x and z; y from the first cell's plane); also
 // read by CRTNavMeshObj::vf02 (chunk 123).

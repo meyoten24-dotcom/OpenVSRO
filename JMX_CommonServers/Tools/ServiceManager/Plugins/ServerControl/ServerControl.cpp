@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "BSNet/Msg.h"
+#include "Tools/ServiceManager/Plugins/Common/PluginWirePtr.h"
 
 ISMServerArchitecture*  g_pSMArch = NULL;       // 0x1005B470
 ISMNet*                 g_pSMNet = NULL;        // 0x1005B474
@@ -16,6 +17,7 @@ __declspec(dllexport) bool __cdecl CreatePlugin(sPluginCreateInfo* pInfo)
 {
     if (pInfo->dwReserved == 1)
         return false;
+    PluginWirePtr_Init(pInfo);
     g_pSMArch = pInfo->pArch;
     g_pfnSMLog = pInfo->pfnLog;
     g_pSMNet = pInfo->pNet;

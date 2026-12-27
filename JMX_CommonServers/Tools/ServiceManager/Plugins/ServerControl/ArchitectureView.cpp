@@ -37,7 +37,7 @@ enum
     ARCH_LAYOUT_VERSION         = 2,
 };
 
-// Commands of the view's own menu (the "Show : <figure>" items use the figure pointer).
+// Commands of the view's own menu.
 enum
 {
     ARCH_CMD_RESET_SCROLL           = 1,
@@ -51,6 +51,7 @@ enum
     ARCH_CMD_START_ALL_SERVICE      = 9,
     ARCH_CMD_REGISTER_SUSPECTED     = 13,
     ARCH_CMD_UNREGISTER_SUSPECTED   = 14,
+    ARCH_CMD_SHOW_FIGURE            = 0x1000,   // + the number of the hidden figure ("Show : <figure>")
 };
 
 // Commands of the figure menus.
@@ -863,7 +864,9 @@ LRESULT CArchitectureView::OnRButtonDown(WPARAM /*wParam*/, LPARAM lParam)
     AppendMenuA(hMenu, MF_SEPARATOR, 0, NULL);
     AppendMenuA(hMenu, MF_STRING, ARCH_CMD_REGISTER_SUSPECTED, "Register Suspected User");
     AppendMenuA(hMenu, MF_STRING, ARCH_CMD_UNREGISTER_SUSPECTED, "Unregister Suspected User");
-    // The hidden figures, the figure pointer as the command.
+    // The hidden figures, a number of their own as the command (the original uses the figure pointer; a
+    // menu command has 32 bits).
+    std::vector<ARCH_FIGURE*> vecHidden;
     bool bSeparator = false;
     char szItem[MAX_PATH];
     for (ArchFigureList::iterator it = m_listFigure.begin(); it != m_listFigure.end(); ++it)
@@ -877,7 +880,8 @@ LRESULT CArchitectureView::OnRButtonDown(WPARAM /*wParam*/, LPARAM lParam)
             bSeparator = true;
         }
         sprintf_s(szItem, sizeof(szItem), "Show : %s", pHidden->strName.c_str());
-        AppendMenuA(hMenu, MF_STRING, (UINT_PTR)pHidden, szItem);
+        AppendMenuA(hMenu, MF_STRING, ARCH_CMD_SHOW_FIGURE + vecHidden.size(), szItem);
+        vecHidden.push_back(pHidden);
     }
     int nCommand = TrackPopupMenu(hMenu, TPM_RETURNCMD, ptCursor.x, ptCursor.y, 0, m_hWnd,
                                   NULL);
@@ -927,9 +931,9 @@ LRESULT CArchitectureView::OnRButtonDown(WPARAM /*wParam*/, LPARAM lParam)
         SuspectedUser(0, SC_SUSPECTED_USER_UNREGISTER);
         break;
     default:
-        if (!nCommand)
+        if (nCommand < ARCH_CMD_SHOW_FIGURE)
             return 0;
-        ((ARCH_FIGURE*)(UINT_PTR)nCommand)->bVisible = TRUE;
+        vecHidden[nCommand - ARCH_CMD_SHOW_FIGURE]->bVisible = TRUE;
         break;
     }
     Redraw(RDW_INVALIDATE);

@@ -195,7 +195,7 @@ const __int64 STORAGE_REQUEST_GOLD_LIMIT = 1000000000;
 // gone): a second silk price is asserted and nothing is set.
 void StorageRequest_SetCost(STORAGE_UPDATE* pUpdate, int nCurrency, __int64 nCost)
 {
-    if (nCost >= 0x7FFFFFFFFFFFFFFFi64)
+    if (nCost >= 0x7FFFFFFFFFFFFFFFLL)
         BSAssertFail();
     if (RefPrice::GetCurrencyTypeTable()[nCurrency] == 3 &&
         ((const RefPrice*)&pUpdate->m_List)->GetSilkCost())

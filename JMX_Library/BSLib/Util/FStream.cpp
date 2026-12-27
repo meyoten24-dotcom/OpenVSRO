@@ -71,7 +71,7 @@ int CFStream::Open(const char* pszFileName)
 }
 
 // _fseek_wrap (0x976390)
-int CFStream::Seek(long lOffset)
+int CFStream::Seek(LONG lOffset)
 {
     if (!m_pFile)
         return -1;

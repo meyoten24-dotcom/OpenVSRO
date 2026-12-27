@@ -493,14 +493,15 @@ CGObjPC* Quest::CGameServer::FindPCByJID(DWORD dwJID)
 
 BOOL Quest::CGameServer::CreateInstanceWorld(const DWORD* pdwData)
 {
-    CGObjPC* pPC = MapFindValue(GetSingleton_CGame()->m_mapPCByJID, pdwData[1]);
+    // The callers pass a GAMEWORLD_CREATE_REQUEST: the world key, then the parameters.
+    GAMEWORLD_CREATE_REQUEST* pRequest = (GAMEWORLD_CREATE_REQUEST*)pdwData;
+    CGObjPC* pPC = MapFindValue(GetSingleton_CGame()->m_mapPCByJID, pRequest->Param.m_dw0);
     if (!pPC)
     {
         BSAssertFail();
         return 0;
     }
-    return GetSingleton_CGameWorldMgr()->CreateInstanceWorld(
-               pPC, pdwData, (sGameWorldCreateParam*)(pdwData + 1)) == 1;
+    return GetSingleton_CGameWorldMgr()->CreateInstanceWorld(pPC, pdwData, &pRequest->Param) == 1;
 }
 
 BYTE Quest::CGameServer::GameWorldMgrSub5F75F0(const WORD* pwKey)

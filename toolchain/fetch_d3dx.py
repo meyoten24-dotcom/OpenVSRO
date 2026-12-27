@@ -9,7 +9,8 @@ here by its version and SHA-256. The other DirectX headers and libraries are in 
 
     toolchain\d3dx\Include       d3dx9*.h
     toolchain\d3dx\Lib\x64       d3dx9.lib
-    toolchain\d3dx\bin\x64       D3DX9_43.dll, which the client needs next to it
+    toolchain\d3dx\bin\x64       D3DX9_43.dll and D3DCompiler_43.dll, both next to the client: the first
+                                loads the second to assemble the shaders
 """
 import hashlib
 import io
@@ -36,7 +37,7 @@ def main():
         for member in z.namelist():
             folder, name = member.rsplit('/', 1) if '/' in member else ('', member)
             target = FOLDERS.get(folder + '/')
-            if not target or not name.lower().startswith(('d3dx9', 'rmxf')):
+            if not target or not name.lower().startswith(('d3dx9', 'rmxf', 'd3dcompiler_43.dll')):
                 continue
             os.makedirs(os.path.join(DST, target), exist_ok=True)
             with open(os.path.join(DST, target, name), 'wb') as f:

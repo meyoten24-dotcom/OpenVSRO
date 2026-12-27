@@ -94,7 +94,7 @@ struct SNavMeshInst
 #pragma pack(pop)
 
 // 0xD67EB0 ("NVM003", static ctor 0x9AC7A0)
-extern CMemPool<0x4E564D3030330000ui64, SNavMeshInst, 1000, 1> g_poolNavMeshInst;
+extern CMemPool<0x4E564D3030330000ULL, SNavMeshInst, 1000, 1> g_poolNavMeshInst;
 
 // An event area of an object instance (the value of CRTNavMeshTerrain::EventAreaMap, 0x18
 // bytes): the centre and the edges bordering the area (the side values of its cells: edges
@@ -247,4 +247,4 @@ public:
 };
 
 // 0xD67DF0 ("NVM001", 10 items per block; static constructor 0x9AC3F0, MapLoader.cpp).
-extern CInstPool<0x4E564D3030310000ui64, CRTNavMeshTerrain, 10, 1> g_poolNavMeshTerrain;
+extern CInstPool<0x4E564D3030310000ULL, CRTNavMeshTerrain, 10, 1> g_poolNavMeshTerrain;
