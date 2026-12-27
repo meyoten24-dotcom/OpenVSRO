@@ -47,9 +47,13 @@
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\LoginDlg.cpp" />
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\LogWindow.cpp" />
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\ServerArchitecture.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMAuditLog.cpp" />
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMCSetting.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMDashboardView.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNavSidebar.cpp" />
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNet.cpp" />
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMProcess.cpp" />
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMTheme.cpp" />
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\WinMain.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -66,8 +70,12 @@
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\LogWindow.h" />
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\resource.h" />
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\ServerArchitecture.h" />
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMAuditLog.h" />
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMDashboardView.h" />
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNavSidebar.h" />
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNet.h" />
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMProcess.h" />
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMTheme.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMC.rc" />

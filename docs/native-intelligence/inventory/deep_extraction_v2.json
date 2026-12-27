@@ -1,0 +1,1461 @@
+{
+ "ref_records_count": 0,
+ "ref_records": [],
+ "shard_ref_calls_count": 1,
+ "shard_ref_calls": [
+  "T"
+ ],
+ "client_data_readers_count": 53,
+ "client_data_readers": [
+  {
+   "file": "ActionWndData.h",
+   "classes": [
+    "SActionWndRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CActionWndData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CCharacterData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SCharacterRecord",
+    "CCharacterData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CItemData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SItemReferenceEntry",
+    "SItemRecord",
+    "CItemData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefAccessPermissionOfShop.h",
+   "classes": [
+    "SRefAccessPermissionOfShop",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefAccessPermissionOfShop"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefConditionToBuyScrapItem.h",
+   "classes": [
+    "SRefConditionToBuyScrapItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefConditionToBuyScrapItem"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefConditionToSellPackageItem.h",
+   "classes": [
+    "SRefConditionToSellPackageItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefConditionToSellPackageItem"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefConditionToSellScrapItem.h",
+   "classes": [
+    "SRefConditionToSellScrapItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefConditionToSellScrapItem"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefMappingShopGroup.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefMappingShopGroup"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefMappingShopWithTabData.h",
+   "classes": [
+    "SRefMappingShopWithTabData",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefMappingShopWithTabData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefPackageItemData.h",
+   "classes": [
+    "CRefScrapOfPackageItemData",
+    "CRefPricePolicyOfItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SRefPackageItemData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefPricePolicyOfItem.h",
+   "classes": [
+    "SRefPricePolicyOfItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefPricePolicyOfItem"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefRewardPolicyToBuyScrapItem.h",
+   "classes": [
+    "SRefRewardPolicyToBuyScrapItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefRewardPolicyToBuyScrapItem"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefRewardPolicyToSellPackageItem.h",
+   "classes": [
+    "SRefRewardPolicyToSellPackageItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefRewardPolicyToSellPackageItem"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefRewardPolicyToSellScrapItem.h",
+   "classes": [
+    "SRefRewardPolicyToSellScrapItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefRewardPolicyToSellScrapItem"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefScrapOfPackageItemData.h",
+   "classes": [
+    "SRefScrapOfPackageItemData",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefScrapOfPackageItemData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefShopGoodsData.h",
+   "classes": [
+    "CSOPackageItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SRefShopGoodsData",
+    "CRefShopGoodsData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefShopGroupData.h",
+   "classes": [
+    "CRefShopdata",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefShopGroupData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefShopTabData.h",
+   "classes": [
+    "CSOPackageItem",
+    "SRefShopTabData",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefPackageItemData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefShopTabGroupData.h",
+   "classes": [
+    "CRefShopTabData",
+    "SRefShopTabGroupData",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefShopTabGroupData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefShopdata.h",
+   "classes": [
+    "CRefShopTabGroupData",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SRefShopData",
+    "CRefShopdata"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CRefTreatItemOfShop.h",
+   "classes": [
+    "SRefTreatItemOfShop",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CRefTreatItemOfShop"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CShopItemData.h",
+   "classes": [
+    "CSOItem",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SShopItemData",
+    "CShopItemData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CShopItemStockPeriod.h",
+   "classes": [
+    "SShopItemStockPeriod",
+    "tm",
+    "tm",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CShopItemStockQuantity.h",
+   "classes": [
+    "SShopItemStockQuantity",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CShopItemStockQuantity"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CSkillData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SSkillTooltipInfo",
+    "SSkillRecord",
+    "SSkillParamPointers"
+   ],
+   "resources": []
+  },
+  {
+   "file": "CTeleportBuilding.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "STeleportBuildingRecord",
+    "CTeleportBuilding"
+   ],
+   "resources": []
+  },
+  {
+   "file": "DropGoldData.h",
+   "classes": [
+    "SDropGoldRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CDropGoldData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "EventData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SEventData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "GameGuideData.h",
+   "classes": [
+    "SGameGuideRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CGameGuideData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "GameWorldConfigData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SGameWorldConfigData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "GameWorldData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SGameWorldData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "GhachaNpcData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CGhachaNpcData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "LevelData.h",
+   "classes": [
+    "SLevelRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CLevelData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "LevelGoldData.h",
+   "classes": [
+    "SLevelGoldRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CLevelGoldData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "MagicOptionData.h",
+   "classes": [
+    "SMagicOptionRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CMagicOptionData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "MallItemMenuListData.h",
+   "classes": [
+    "SMallItemMenuListRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CMallItemMenuListData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "MasteryData.h",
+   "classes": [
+    "SMasteryRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CMasteryData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "MessageTipData.h",
+   "classes": [
+    "SMessageTipRecord",
+    "CStringProcess",
+    "STRING_SEPARATORS",
+    "CMessageTipData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "NPCChatData.h",
+   "classes": [
+    "SNPCChatRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CNPCChatData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "NPCPosData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CNPCPosData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "RefShopLookups.h",
+   "classes": [
+    "CQuestData",
+    "CWorldMapGuideDataManager",
+    "STeleportBuildingRecord",
+    "STypeID",
+    "SEventZoneRecord"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SItemExtraData.h",
+   "classes": [
+    "SItemExtraData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SNpcCustomizationRecord.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SNpcCustomizationRecord"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SObjectDefinition.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "SObjectDefinition"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SPackagePaymentData.h",
+   "classes": [
+    "SPackagePaymentData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SSkillTooltipInfo.h",
+   "classes": [
+    "SSkillTooltipInfo"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SSkillTooltipRow.h",
+   "classes": [
+    "SSkillTooltipRow"
+   ],
+   "resources": []
+  },
+  {
+   "file": "ShopGroupData.h",
+   "classes": [
+    "SShopGroupRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CShopGroupData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "ShopTabData.h",
+   "classes": [
+    "SShopTabRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CShopTabData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SkillGroupData.h",
+   "classes": [
+    "SSkillGroupRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CSkillGroupData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "SpecialItemSet.h",
+   "classes": [],
+   "resources": []
+  },
+  {
+   "file": "StallNetworkData.h",
+   "classes": [
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CStallNetworkData"
+   ],
+   "resources": []
+  },
+  {
+   "file": "TeleportData.h",
+   "classes": [
+    "STeleportRecord",
+    "CStringProcessW",
+    "STRING_SEPARATORS_W",
+    "CTeleportData"
+   ],
+   "resources": []
+  }
+ ],
+ "sql_by_module": {
+  "GatewayServer": {
+   "SP:_CertifyTB_User": [
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:141",
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:162",
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:167",
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:172"
+   ],
+   "SP:_CertifyTB_User_Portal": [
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:510"
+   ],
+   "SP:_CertifyUser": [
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:18",
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:25",
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:421"
+   ],
+   "SP:_CertifyUser_SU": [
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:391"
+   ],
+   "SP:_GetArticleData": [
+    "JMX_CommonServers/GatewayServer/ArticleManager.cpp:85"
+   ],
+   "SP:_GetUserSecurityGroup": [
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:457"
+   ],
+   "SP:_QueryBlockGuide": [
+    "JMX_CommonServers/GatewayServer/CertifyDB.cpp:104"
+   ],
+   "TBL:_ModuleVersion": [
+    "JMX_CommonServers/GatewayServer/GatewayServer.cpp:332"
+   ],
+   "TBL:_ModuleVersionFile": [
+    "JMX_CommonServers/GatewayServer/GatewayServer.cpp:345"
+   ],
+   "TBL:_PrivilegedIP": [
+    "JMX_CommonServers/GatewayServer/GatewayServer.cpp:372"
+   ],
+   "TBL:_ShardService": [
+    "JMX_CommonServers/GatewayServer/ShardConditionManager.cpp:220",
+    "JMX_CommonServers/GatewayServer/ShardConditionManager.cpp:222"
+   ]
+  },
+  "GlobalManager": {
+   "SP:_AddArticleData": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1623"
+   ],
+   "SP:_AddCurrentUserCount": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:535",
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.h:207"
+   ],
+   "SP:_AddLoginHistory": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:695",
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.h:300"
+   ],
+   "SP:_AddUser": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:594"
+   ],
+   "SP:_CertifyUser": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:150"
+   ],
+   "SP:_CertifyUser_For_SMC": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:143"
+   ],
+   "SP:_CheckCharName": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:156",
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.h:31"
+   ],
+   "SP:_DeleteArticleData": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1628"
+   ],
+   "SP:_DeleteUser": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:610"
+   ],
+   "SP:_EditUser": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:626"
+   ],
+   "SP:_GetConcurrentUserLog": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1724"
+   ],
+   "SP:_GetSMLog": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1080"
+   ],
+   "SP:_GetSilkHistory": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerSlave.cpp:454",
+    "JMX_CommonServers/GlobalManager/GlobalManagerSlave.h:20"
+   ],
+   "SP:_GetUserInfo": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1185"
+   ],
+   "SP:_GetUserJID": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1174"
+   ],
+   "SP:_IPStatistics": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerSlave.cpp:368"
+   ],
+   "SP:_ManageShardCharName": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:443",
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.h:167"
+   ],
+   "SP:_QueryActivePunishmet": [
+    "JMX_CommonServers/GlobalManager/PunishmentMgr.cpp:146",
+    "JMX_CommonServers/GlobalManager/PunishmentMgr.h:15"
+   ],
+   "SP:_QueryCharOwnedUser": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1410"
+   ],
+   "SP:_QueryUser": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1005"
+   ],
+   "SP:_QueryUserByUserID": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1452"
+   ],
+   "SP:_RegisterAutomatedPunishment": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1353"
+   ],
+   "SP:_RegisterPunishment": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1260"
+   ],
+   "SP:_UpdateArticleData": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1631"
+   ],
+   "SP:_UpdatePunishment": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1285"
+   ],
+   "SP:_ViewContentUser": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1128"
+   ],
+   "TBL:SK_SilkChange_BY_Web": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:250",
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.h:111"
+   ],
+   "TBL:SK_gamebang_ip": [
+    "JMX_CommonServers/GlobalManager/ContentUser.cpp:618",
+    "JMX_CommonServers/GlobalManager/ContentUser.h:227"
+   ],
+   "TBL:TB_USER": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:587"
+   ],
+   "TBL:TB_User": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:800"
+   ],
+   "TBL:_ModuleVersion": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:544",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:610",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:772",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1513"
+   ],
+   "TBL:_ModuleVersionFile": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:557",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:657",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:732",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1539"
+   ],
+   "TBL:_Notice": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1619"
+   ],
+   "TBL:_Punishment": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1210"
+   ],
+   "TBL:_SecurityDescription": [
+    "JMX_CommonServers/GlobalManager/GlobalManager.cpp:261",
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:538",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:930"
+   ],
+   "TBL:_SecurityDescriptionGroup": [
+    "JMX_CommonServers/GlobalManager/GlobalManager.cpp:271",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:934"
+   ],
+   "TBL:_SecurityDescriptionGroupAssign": [
+    "JMX_CommonServers/GlobalManager/GlobalManager.cpp:281",
+    "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:941"
+   ],
+   "TBL:_Shard": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:373"
+   ],
+   "TBL:_ShardService": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:575",
+    "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:616"
+   ],
+   "TBL:_User": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:795"
+   ],
+   "TBL:_WriteOutResetPlayTime": [
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:629",
+    "JMX_CommonServers/GlobalManager/GlobalManagerJobs.cpp:635"
+   ],
+   "TBL:sr_member1": [
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:785",
+    "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:790"
+   ]
+  },
+  "JMX_Library/BSLib": {
+   "SP:_SomeProc": [
+    "JMX_Library/BSLib/DB/DBQuery.h:17"
+   ]
+  },
+  "SMC/SR_UserEdit": {
+   "TBL:_Char": [
+    "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharAttrWindow.cpp:165"
+   ],
+   "TBL:_DeletedChar": [
+    "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharAttrWindow.cpp:163"
+   ],
+   "TBL:_User": [
+    "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharAttrWindow.cpp:164"
+   ]
+  },
+  "Server/SR_GameServer": {
+   "SP:_ADDLOGCHAR": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_LogWriter.cpp:135"
+   ],
+   "SP:_ADDLOGITEM": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_LogWriter.cpp:173"
+   ],
+   "SP:_ADDLOGSIEGEFORTRESS": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_LogWriter.cpp:229"
+   ],
+   "SP:_AddCollectionBook_Item": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CollectionBook.cpp:54"
+   ],
+   "SP:_AddFlagEventParticipant": [
+    "SilkroadOnline/Server/SR_GameServer/TriggeredActor.cpp:2547"
+   ],
+   "SP:_AddLogSchedule": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_LogWriter.cpp:272"
+   ],
+   "SP:_AddLogServerEvent": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_LogWriter.cpp:251"
+   ],
+   "SP:_AddTimedJob": [
+    "SilkroadOnline/Server/SR_GameServer/CoolTime.cpp:196"
+   ],
+   "SP:_AddTrijobReward": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Trijob.cpp:198"
+   ],
+   "SP:_DeleteOldTrijobData": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Trijob.cpp:211"
+   ],
+   "SP:_GET_GUILD_GOLD": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:1043"
+   ],
+   "SP:_GET_USER_GOLD": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:1000"
+   ],
+   "SP:_GetNPCPosByCodename": [
+    "SilkroadOnline/Server/SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp:449"
+   ],
+   "SP:_GetOldTrijobData": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Trijob.cpp:225"
+   ],
+   "SP:_InsertEndQuestinCharByName": [
+    "SilkroadOnline/Server/SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp:503"
+   ],
+   "SP:_InsertQuestinCharByName": [
+    "SilkroadOnline/Server/SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp:501"
+   ],
+   "SP:_Memo_Delete": [
+    "SilkroadOnline/Server/SR_GameServer/MessengerMgr.cpp:385",
+    "SilkroadOnline/Server/SR_GameServer/MessengerMgr.h:106"
+   ],
+   "SP:_QueryOldTrijobInfo": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Trijob.cpp:143"
+   ],
+   "SP:_RemoveQuestByCharName": [
+    "SilkroadOnline/Server/SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp:504"
+   ],
+   "SP:_ResetQuestByCharName": [
+    "SilkroadOnline/Server/SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp:502"
+   ],
+   "SP:_STRG_ADD_ALCHEMYSTONE": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:906"
+   ],
+   "SP:_STRG_ADD_EQUIP_NORMAL": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:937"
+   ],
+   "SP:_STRG_ADD_EXPENDABLE": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:920"
+   ],
+   "SP:_STRG_ADD_ITEM_MAGIC": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:980"
+   ],
+   "SP:_STRG_ADD_LINKED_STORAGE": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:632"
+   ],
+   "SP:_STRG_ADD_PACKAGEITEM": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:2127"
+   ],
+   "SP:_STRG_ADD_PACKAGEITEM_WITH_STOCKQUANTITY": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:2117"
+   ],
+   "SP:_STRG_ADD_SPECIALTY": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:898"
+   ],
+   "SP:_STRG_BUY_CASHITEM_EQUIP_NORMAL": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:1382"
+   ],
+   "SP:_STRG_BUY_CASHITEM_EXP": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:1362"
+   ],
+   "SP:_STRG_RESTORE_SOLDITEM_ALCHEMYSTONE": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:1230"
+   ],
+   "SP:_STRG_RESTORE_SOLDITEM_EQUIP_NORMAL": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:1265"
+   ],
+   "SP:_STRG_RESTORE_SOLDITEM_EXPENDABLE": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:1245"
+   ],
+   "SP:_STRG_RESTORE_SOLDITEM_ITEM_MAGIC": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:1319"
+   ],
+   "SP:_STRG_RESTORE_SOLDITEM_SPECIALTY": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:1221"
+   ],
+   "SP:_STRG_SPLIT_ITEM": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Storage.cpp:736"
+   ],
+   "SP:_SiegeFortressCollectForgedItem": [
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1452"
+   ],
+   "SP:_quest_manage": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_QuestDataManager.cpp:29"
+   ],
+   "SP:_skill_manage": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_SkillManager.cpp:27",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_SkillManager.h:33"
+   ],
+   "TBL:_Binding": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:62"
+   ],
+   "TBL:_BindingOpt": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:92",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:109"
+   ],
+   "TBL:_BindingOptionWi": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:77"
+   ],
+   "TBL:_CHAR": [
+    "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp:10110"
+   ],
+   "TBL:_CHARCOS": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:832"
+   ],
+   "TBL:_CHEST": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:72"
+   ],
+   "TBL:_Char": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_ItemXChanger.cpp:295",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_OpenMarket.cpp:749"
+   ],
+   "TBL:_CharCOS": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_OpenMarket.cpp:143"
+   ],
+   "TBL:_CharCollectionBook": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:655"
+   ],
+   "TBL:_Chest": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:74",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:77",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:80"
+   ],
+   "TBL:_GPHistory": [
+    "SilkroadOnline/Server/SR_GameServer/Guild.cpp:4169"
+   ],
+   "TBL:_GUILDCHEST": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:104"
+   ],
+   "TBL:_GuildChest": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:106",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:109",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:112"
+   ],
+   "TBL:_INVCOS": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery.cpp:904",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:87"
+   ],
+   "TBL:_INVENTORY": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:59"
+   ],
+   "TBL:_INVENTORYFORAVATAR": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:119"
+   ],
+   "TBL:_INVENTORYFORLINKEDSTORAGE": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:619",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:633"
+   ],
+   "TBL:_ITEMS": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery.cpp:926",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery.cpp:931",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery.cpp:937",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:60",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:62"
+   ],
+   "TBL:_InvCOS": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery.cpp:926",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery.cpp:931",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery.cpp:937",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:89",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:92"
+   ],
+   "TBL:_Inventory": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:60",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:62",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:65",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_OpenMarket.cpp:725",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_OpenMarket.cpp:729"
+   ],
+   "TBL:_InventoryForAvatar": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:120",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:123",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:126"
+   ],
+   "TBL:_OpenMarket": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_OpenMarket.cpp:700",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_OpenMarket.cpp:704"
+   ],
+   "TBL:_RentItemIn": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:65"
+   ],
+   "TBL:_RentItemInfo": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:80",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:95",
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_CharDataLoader.cpp:112"
+   ],
+   "TBL:_SiegeFortress": [
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1140",
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1159",
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1167",
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1183",
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1196"
+   ],
+   "TBL:_SiegeFortressBattleRecord": [
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1484"
+   ],
+   "TBL:_SiegeFortressItemForge": [
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1425"
+   ],
+   "TBL:_SiegeFortressObject": [
+    "SilkroadOnline/Server/SR_GameServer/GObjSiegeObject.cpp:239"
+   ],
+   "TBL:_SiegeFortressStoneState": [
+    "SilkroadOnline/Server/SR_GameServer/SiegeFortressCommon.cpp:1522"
+   ],
+   "TBL:_SiegeFortressStruct": [
+    "SilkroadOnline/Server/SR_GameServer/AsyncQuery_Siege.cpp:223",
+    "SilkroadOnline/Server/SR_GameServer/GObjSiegeStruct.cpp:363"
+   ]
+  },
+  "Server/SR_ShardManager": {
+   "SP:_ADDLOGCHAR": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:1073"
+   ],
+   "SP:_ADDLOGITEM": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:1078"
+   ],
+   "SP:_AddGPHistory": [
+    "SilkroadOnline/Server/SR_ShardManager/Guild.cpp:2136"
+   ],
+   "SP:_AddLogChar": [
+    "SilkroadOnline/Server/SR_ShardManager/ShardDBQueries.cpp:140",
+    "SilkroadOnline/Server/SR_ShardManager/ShardDBQueries.cpp:143"
+   ],
+   "SP:_CASHITEM_STATISTIC": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:98"
+   ],
+   "SP:_EditCharPK": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:611"
+   ],
+   "SP:_EditCharStat": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:561"
+   ],
+   "SP:_EditGuildStat": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:585"
+   ],
+   "SP:_ForceDeleteCharacter": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:541"
+   ],
+   "SP:_GET_GUILD_GOLD": [
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:88"
+   ],
+   "SP:_GET_USER_GOLD": [
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:83"
+   ],
+   "SP:_GUILD_REFRESHMEMBERSTATUS": [
+    "SilkroadOnline/Server/SR_ShardManager/Guild.cpp:260"
+   ],
+   "SP:_GameWorldInitialize": [
+    "SilkroadOnline/Server/SR_ShardManager/GameWorld.cpp:433"
+   ],
+   "SP:_GetAvatarInventoryItem": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:130"
+   ],
+   "SP:_GetAvatarInventoryItemBySerial": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:132"
+   ],
+   "SP:_GetChestItem": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:98"
+   ],
+   "SP:_GetChestItemBySerial": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:100"
+   ],
+   "SP:_GetGuildChestItem": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:103"
+   ],
+   "SP:_GetGuildChestItemBySerial": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:105"
+   ],
+   "SP:_GetInventoryItem": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:93"
+   ],
+   "SP:_GetInventoryItemBySerial": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:95"
+   ],
+   "SP:_InsertSchedule": [
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:185"
+   ],
+   "SP:_InsertSchedule_AllShard": [
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:498"
+   ],
+   "SP:_ModifyCharPos": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:501"
+   ],
+   "SP:_OPEN_MARKET_STATISTIC": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:142"
+   ],
+   "SP:_QueryCharName": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:70"
+   ],
+   "SP:_QueryStatics_CharLastLogout": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:71"
+   ],
+   "SP:_QueryStatics_GoldAmount": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:62"
+   ],
+   "SP:_QueryStatics_GoldAmount_Level": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:83"
+   ],
+   "SP:_QueryStatics_Guild": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:86"
+   ],
+   "SP:_QueryStatics_LevelDistribution": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:66"
+   ],
+   "SP:_QueryStatics_UserGoldRanking": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:110"
+   ],
+   "SP:_Query_Statistics_RentItem": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:136"
+   ],
+   "SP:_RenameCharNameByID": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:523"
+   ],
+   "SP:_RenameGuildName": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:593"
+   ],
+   "SP:_SMC_ADD_ITEM": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:666",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:674",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:684",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:694"
+   ],
+   "SP:_SMC_DEL_ITEM": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:662",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:670",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:680",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:690"
+   ],
+   "SP:_SMC_DEL_TRAINING_CAMP": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:863"
+   ],
+   "SP:_SMC_DEL_TRAINING_CAMP_MEMBER": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:896"
+   ],
+   "SP:_SMC_DEL_TimedJob": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:796"
+   ],
+   "SP:_SMC_EDIT_GUILDGOLD": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:686"
+   ],
+   "SP:_SMC_EDIT_GUILDNICK": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:818"
+   ],
+   "SP:_SMC_EDIT_ITEM": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:664",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:672",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:682",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:692"
+   ],
+   "SP:_SMC_EDIT_TRAINING_CAMP": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:849"
+   ],
+   "SP:_SMC_EDIT_TRAINING_CAMP_MEMBER": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:879"
+   ],
+   "SP:_SMC_EDIT_TRIJOB": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:628"
+   ],
+   "SP:_SMC_EDIT_TRIJOBNICK": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:835"
+   ],
+   "SP:_SMC_EDIT_USERGOLD": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:676"
+   ],
+   "SP:_SMC_GOLD_INCREMENT_BY_TRADE": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:121"
+   ],
+   "SP:_SMC_UPDATE_COLLECTION_BOOK": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:914"
+   ],
+   "SP:_SiegeFortressStatusUpdateForWeb": [
+    "SilkroadOnline/Server/SR_ShardManager/ShardDBQueries.cpp:59"
+   ],
+   "SP:_TRAINING_CAMP_REFRESHMEMBERSTATUS": [
+    "SilkroadOnline/Server/SR_ShardManager/TrainingCamp.cpp:290"
+   ],
+   "SP:_TrainingCampRanking": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:126"
+   ],
+   "SP:_UpdateAssociationReputation": [
+    "SilkroadOnline/Server/SR_ShardManager/AdminQueryJobs.cpp:149",
+    "SilkroadOnline/Server/SR_ShardManager/AdminQueryJobs.h:67"
+   ],
+   "TBL:_CHARCOS": [
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1197"
+   ],
+   "TBL:_Char": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:77",
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:91",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:67",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:85",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:90"
+   ],
+   "TBL:_CharCollectionBook": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:135"
+   ],
+   "TBL:_CharTrijob": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:89"
+   ],
+   "TBL:_Chest": [
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1232",
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:189"
+   ],
+   "TBL:_GPHistory": [
+    "SilkroadOnline/Server/SR_ShardManager/GuildCommonShard.cpp:111"
+   ],
+   "TBL:_Guild": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:81"
+   ],
+   "TBL:_GuildChest": [
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:201"
+   ],
+   "TBL:_INVCOS": [
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1139"
+   ],
+   "TBL:_INVENTORYFORLINKEDSTORAGE": [
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:214"
+   ],
+   "TBL:_ITEMS": [
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1157",
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1214",
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1232",
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:181",
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:189"
+   ],
+   "TBL:_InvCOS": [
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1157",
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:195"
+   ],
+   "TBL:_Inventory": [
+    "SilkroadOnline/Server/SR_ShardManager/AQCharDataQueries.cpp:1214",
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:181",
+    "SilkroadOnline/Server/SR_ShardManager/Character.cpp:165",
+    "SilkroadOnline/Server/SR_ShardManager/Character.cpp:183"
+   ],
+   "TBL:_InventoryForAvatar": [
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:207",
+    "SilkroadOnline/Server/SR_ShardManager/Character.cpp:232"
+   ],
+   "TBL:_LogSchedule": [
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:291",
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:373",
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.h:163"
+   ],
+   "TBL:_LogServerEvent": [
+    "SilkroadOnline/Server/SR_ShardManager/AQServerEvent.cpp:205"
+   ],
+   "TBL:_OpenMarket": [
+    "SilkroadOnline/Server/SR_ShardManager/AQDBLoaders.cpp:283"
+   ],
+   "TBL:_RefScheduleDefine": [
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:84",
+    "SilkroadOnline/Server/SR_ShardManager/ShardSchedule.cpp:158"
+   ],
+   "TBL:_Schedule": [
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:128",
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:203",
+    "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.cpp:471",
+    "SilkroadOnline/Server/SR_ShardManager/ShardSchedule.cpp:166"
+   ],
+   "TBL:_TrijobRewards": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:115"
+   ],
+   "TBL:_char": [
+    "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.cpp:104",
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:79"
+   ],
+   "TBL:_guild": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:78"
+   ],
+   "TBL:_guildmember": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:113"
+   ],
+   "TBL:_timedjob": [
+    "SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:109"
+   ]
+  }
+ },
+ "smc_opcodes": {
+  "0x2000": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:179",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:329"
+  ],
+  "0x2001": [
+   "JMX_CommonServers/Tools/ServiceManager/Framework/ISMNet.h:40",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.cpp:44",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.cpp:132",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.h:70",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.h:73"
+  ],
+  "0x2002": [
+   "JMX_CommonServers/Tools/ServiceManager/Framework/ISMNet.h:44",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMNet.h:17",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.cpp:182"
+  ],
+  "0x2005": [
+   "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h:38",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/FrameWindow.cpp:289",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/FrameWindow.cpp:327",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/ServerArchitecture.h:25",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/ServerArchitecture.h:83"
+  ],
+  "0x2007": [
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMNet.h:15",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.cpp:45",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.cpp:88",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.h:75",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.h:88"
+  ],
+  "0x2311": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:397",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:490"
+  ],
+  "0x2800": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1352",
+   "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:1353"
+  ],
+  "0x6004": [
+   "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/ModulePatchWindow.cpp:20"
+  ],
+  "0x6008": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.h:23"
+  ],
+  "0x600D": [
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.cpp:46",
+   "JMX_CommonServers/Tools/ServiceManager/SMC/SMProcess.h:77"
+  ],
+  "0x620D": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:259",
+   "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:275",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:265"
+  ],
+  "0x6300": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:54",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:64",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:272"
+  ],
+  "0x6301": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:90",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:130",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:278",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:282"
+  ],
+  "0x6302": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:90",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:135",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:279",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:282"
+  ],
+  "0x6303": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:208",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:232",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:288"
+  ],
+  "0x6304": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:266",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:282",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:300"
+  ],
+  "0x6305": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerPatch.cpp:5",
+   "JMX_CommonServers/GlobalManager/ServiceManagerPatch.cpp:168",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.h:78",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.h:152"
+  ],
+  "0x6307": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:324",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:334",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:308"
+  ],
+  "0x6308": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerPatch.cpp:2",
+   "JMX_CommonServers/GlobalManager/ServiceManagerPatch.cpp:250",
+   "JMX_CommonServers/GlobalManager/ServiceManagerPatch.cpp:293",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:92",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:314",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.h:248"
+  ],
+  "0x6310": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:396",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:428",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:448",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:502",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:318"
+  ],
+  "0x6312": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:589",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:315"
+  ],
+  "0x6313": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:3",
+   "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:339",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:130"
+  ],
+  "0x631D": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:91",
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:156",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:280",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.h:194"
+  ],
+  "0xA004": [
+   "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/ModulePatchWindow.cpp:20"
+  ],
+  "0xA008": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.h:24"
+  ],
+  "0xA20D": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:245",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:101"
+  ],
+  "0xA300": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:54",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:79"
+  ],
+  "0xA301": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:168",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:80"
+  ],
+  "0xA302": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:168",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:81"
+  ],
+  "0xA303": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:208",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:85"
+  ],
+  "0xA304": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:266",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:87"
+  ],
+  "0xA305": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:89"
+  ],
+  "0xA306": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerJobs.cpp:189",
+   "JMX_CommonServers/GlobalManager/ServiceManagerJobs.h:21"
+  ],
+  "0xA307": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:324",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:98"
+  ],
+  "0xA308": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:93"
+  ],
+  "0xA309": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerPatch.cpp:250",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:91",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:91",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:94"
+  ],
+  "0xA310": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:396",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:121"
+  ],
+  "0xA312": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:127"
+  ],
+  "0xA313": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:340",
+   "JMX_CommonServers/GlobalManager/ServiceManagerAccount.cpp:350"
+  ],
+  "0xA31D": [
+   "JMX_CommonServers/GlobalManager/ServiceManagerControl.cpp:168",
+   "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp:83"
+  ]
+ },
+ "gm_commands_sample_count": 3,
+ "gm_commands": [
+  {
+   "cmd": "/name",
+   "loc": "SilkroadOnline/Client/client/CIFConsole.cpp:1036"
+  },
+  {
+   "cmd": "/name",
+   "loc": "SilkroadOnline/Client/client/CIFConsole.cpp:1278"
+  },
+  {
+   "cmd": "/name",
+   "loc": "SilkroadOnline/Client/client/CIFConsole.h:44"
+  }
+ ],
+ "sql_scripts": [
+  "SQL-001_shard_ExistsServiceOffRentItem.sql",
+  "SQL-002_account_WriteOutResetPlayTime.sql",
+  "SQL-003_account_sr_member1.sql",
+  "SQL-005_shard_SMC_EDIT_TRIJOB.sql",
+  "SQL-007_shard_ClearCOSInvItems.sql",
+  "SQL-008_shard_DeleteGPHistory.sql"
+ ],
+ "test_scripts": [
+  "compare_packets.py",
+  "run_servers.py",
+  "service_manager.py",
+  "world_client.py",
+  "world_play.py",
+  "world_survey.py"
+ ]
+}

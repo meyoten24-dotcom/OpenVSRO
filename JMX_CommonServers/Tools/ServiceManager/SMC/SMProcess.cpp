@@ -266,6 +266,7 @@ void CSMProcess::OnMsg_B002(CMsg*, CMassiveMsg* pMassive)
     if (!g_ServerArchitecture.Build(pMassive))
         SMLog(SM_LOG_FATAL, "cannot build server architecture info");
     SMLog(SM_LOG_NOTIFY, "server manager login completed");
+    PostToWindow(WM_SM_ARCH_READY, 0);
     pMassive->Free();
 }
 

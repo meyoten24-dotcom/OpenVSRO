@@ -1,0 +1,266 @@
+[
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/overlay.ico",
+    "size": 3638,
+    "sha256": "a25e7adeb04b7c97347143957574dec9df9b9f974f6f619e59adc46b302f6e06",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state0.ico",
+    "size": 3638,
+    "sha256": "90728d7253afb8e80cb38935ca372a82517df745daa02584e5295d01b2bbd449",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state1.ico",
+    "size": 3638,
+    "sha256": "19dddc831bf794c72590ac78d57409f234648539957c0c9465572b3f786b9625",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state2.ico",
+    "size": 3638,
+    "sha256": "6b9fafde4534539803c569d10303de6e76afe06fde75101f2e45d70e26f573a5",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state3.ico",
+    "size": 3638,
+    "sha256": "03ddb8d9b4559e3f0c1ceca3b7c5d9e8e2e67fa97970a113259056c93b0fed7b",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state4.ico",
+    "size": 3638,
+    "sha256": "b66a875a3edd11afd2caf2ac1af858da673ccc717bd6cb957f46e786dd374da6",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state5.ico",
+    "size": 4398,
+    "sha256": "e9ebd3f2dc366b0252248bf4e00e3256ae69d468f93a014a9fd36ca8b9e5c573",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state6.ico",
+    "size": 3638,
+    "sha256": "4b394ead1a3ed320fcb6fafd9e2c442a05b7533eeadc15081d1a665feedba44f",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state7.ico",
+    "size": 3638,
+    "sha256": "fc36cef04d9ecffe055557465b16fa73fdb305dd487c5e428c8b05a9dc4fbc04",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/CertificationServer/res/state8.ico",
+    "size": 3638,
+    "sha256": "a210e48c3afa14a528d35ab33ac58a2c2e7fe131727e4478aff74be46cd5407f",
+    "magic": "Windows Icon (ICO)",
+    "component": "Server-CertificationServer",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/GatewayServer/ImageTrans/res/ImageTrans.tlb",
+    "size": 2480,
+    "sha256": "9ac554a8ab6782ebeda08f895824f9d566f5da7b9d5da8321ce0447e775f05ab",
+    "magic": "Binary (magic=4d53465402000100)",
+    "component": "Server-GatewayServer",
+    "ext": ".tlb"
+  },
+  {
+    "path": "JMX_CommonServers/GatewayServer/ImageTrans/res/glyphs.bin",
+    "size": 12058624,
+    "sha256": "8b157c54cfb761779a7790950570de97d6646158a7c45a960e85eecc8580cefe",
+    "magic": "Binary (magic=0000000001000000)",
+    "component": "Server-GatewayServer",
+    "ext": ".bin"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/CommonGuiControl/resources/102.wav",
+    "size": 92782,
+    "sha256": "9ba4f45ddef1542ba4f264a03e60142957a396b77d9cbfe8f36c20aed904f3d7",
+    "magic": "Binary (magic=52494646666a0100)",
+    "component": "SMC-CommonGuiControl",
+    "ext": ".wav"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/CommonGuiControl/resources/103.wav",
+    "size": 438392,
+    "sha256": "0d33440f3daf79f42f888a18e2eeaaeba4862b7968d734b58754e237020a9bf3",
+    "magic": "Binary (magic=5249464670b00600)",
+    "component": "SMC-CommonGuiControl",
+    "ext": ".wav"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/resources/101.ico",
+    "size": 1406,
+    "sha256": "d2fdea8b92fc908f4be6888f97ce8ab6a246dde8c099fcae31c88362aaf2f03f",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ModulePatch",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/resources/102.ico",
+    "size": 1406,
+    "sha256": "703384aea263ba32b7d603b1aec038bd8e14ef6f92955a6f5b0c1fee8e1f9aaf",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ModulePatch",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/resources/103.bmp",
+    "size": 1014,
+    "sha256": "9bdf3bc15000752eb8738f547c054daabea62f0867c7374c8178d0ee3116ad04",
+    "magic": "Windows Bitmap (BMP)",
+    "component": "SMC-Plugin-ModulePatch",
+    "ext": ".bmp"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/102.ico",
+    "size": 3638,
+    "sha256": "a25e7adeb04b7c97347143957574dec9df9b9f974f6f619e59adc46b302f6e06",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/103.ico",
+    "size": 3638,
+    "sha256": "90728d7253afb8e80cb38935ca372a82517df745daa02584e5295d01b2bbd449",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/104.ico",
+    "size": 3638,
+    "sha256": "03ddb8d9b4559e3f0c1ceca3b7c5d9e8e2e67fa97970a113259056c93b0fed7b",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/105.ico",
+    "size": 3638,
+    "sha256": "a210e48c3afa14a528d35ab33ac58a2c2e7fe131727e4478aff74be46cd5407f",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/106.ico",
+    "size": 3638,
+    "sha256": "4b394ead1a3ed320fcb6fafd9e2c442a05b7533eeadc15081d1a665feedba44f",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/107.ico",
+    "size": 3638,
+    "sha256": "19dddc831bf794c72590ac78d57409f234648539957c0c9465572b3f786b9625",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/108.ico",
+    "size": 4398,
+    "sha256": "e9ebd3f2dc366b0252248bf4e00e3256ae69d468f93a014a9fd36ca8b9e5c573",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/109.ico",
+    "size": 3638,
+    "sha256": "6b9fafde4534539803c569d10303de6e76afe06fde75101f2e45d70e26f573a5",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/110.ico",
+    "size": 3638,
+    "sha256": "b66a875a3edd11afd2caf2ac1af858da673ccc717bd6cb957f46e786dd374da6",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/114.ico",
+    "size": 1406,
+    "sha256": "a2bf675784c44814aa1aa639d4efe4fc735765a34d8a182777a74eba98dcf144",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/115.ico",
+    "size": 1406,
+    "sha256": "b090e268de48b6a2a2dba1c78438907ab726f4d209c3904a980194ce2757c273",
+    "magic": "Windows Icon (ICO)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".ico"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/122.wav",
+    "size": 92782,
+    "sha256": "9ba4f45ddef1542ba4f264a03e60142957a396b77d9cbfe8f36c20aed904f3d7",
+    "magic": "Binary (magic=52494646666a0100)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".wav"
+  },
+  {
+    "path": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res/123.wav",
+    "size": 438392,
+    "sha256": "0d33440f3daf79f42f888a18e2eeaaeba4862b7968d734b58754e237020a9bf3",
+    "magic": "Binary (magic=5249464670b00600)",
+    "component": "SMC-Plugin-ServerControl",
+    "ext": ".wav"
+  },
+  {
+    "path": "SilkroadOnline/Client/Launcher/res/Silkroad.res",
+    "size": 15616,
+    "sha256": "50d1caebe5d9cde4a35797400919c9401df098714e709cc4d97babed6a7769fd",
+    "magic": "Win32 Compiled Resource (.res)",
+    "component": "Client-Launcher",
+    "ext": ".res"
+  },
+  {
+    "path": "SilkroadOnline/Client/Replacer/Replacer.ico",
+    "size": 2238,
+    "sha256": "bfdda869305d3badb15a83bb422d719a03e2e1a81d64c7867cd383192a885dd6",
+    "magic": "Windows Icon (ICO)",
+    "component": "Client-Replacer",
+    "ext": ".ico"
+  },
+  {
+    "path": "SilkroadOnline/Client/client/res/sro_client.res",
+    "size": 45580,
+    "sha256": "3b3f52b5c9ca1a47f9754986c24c21dc8b70d5353334bc61eadc2d9366c8ec30",
+    "magic": "Win32 Compiled Resource (.res)",
+    "component": "Client-client",
+    "ext": ".res"
+  }
+]

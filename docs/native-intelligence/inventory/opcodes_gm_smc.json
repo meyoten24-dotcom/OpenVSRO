@@ -1,0 +1,5154 @@
+{
+ "enum_opcodes_count": 461,
+ "enum_opcodes": {
+  "0X0002": [
+   {
+    "name": "STRUCT_OPEN",
+    "file": "SilkroadOnline/Client/client/CICATStruct.h",
+    "comment": "spawns playing animation 61 instead of 0"
+   },
+   {
+    "name": "EDIT_STYLE_NOTIFY_KEYS",
+    "file": "SilkroadOnline/Client/client/CIFEdit.h",
+    "comment": "Tab / Esc / Enter go to the parent"
+   },
+   {
+    "name": "EDIT_STYLE_NOTIFY_KEYS",
+    "file": "SilkroadOnline/Client/client/CNIFEdit.h",
+    "comment": "Tab / Esc / Enter go to the parent"
+   }
+  ],
+  "0X0100": [
+   {
+    "name": "EDIT_STYLE_NOTIFY_ALL",
+    "file": "SilkroadOnline/Client/client/CIFEdit.h",
+    "comment": "every key message goes to the parent"
+   },
+   {
+    "name": "EDIT_STYLE_NOTIFY_ALL",
+    "file": "SilkroadOnline/Client/client/CNIFEdit.h",
+    "comment": "every key message goes to the parent"
+   }
+  ],
+  "0X0C05": [
+   {
+    "name": "GAME_NOTIFY_UNIQUE_APPEAR",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "a unique monster appeared (its ref ID)"
+   }
+  ],
+  "0X0C06": [
+   {
+    "name": "GAME_NOTIFY_UNIQUE_KILLED",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "a unique monster was killed (ref ID, killer name)"
+   }
+  ],
+  "0X0C07": [
+   {
+    "name": "GAME_NOTIFY_BADGE_GAIN",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the 2005 event badge (kind, name)"
+   }
+  ],
+  "0X0C0A": [
+   {
+    "name": "GAME_NOTIFY_SPECIALTY_CLOSE",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the trade goods store closes (then the default)"
+   }
+  ],
+  "0X0C10": [
+   {
+    "name": "GAME_NOTIFY_TELEPORT_OPEN",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the Qin-Shi tomb floor 4 teleport"
+   }
+  ],
+  "0X0C11": [
+   {
+    "name": "GAME_NOTIFY_TELEPORT_CLOSE",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": ""
+   }
+  ],
+  "0X0C12": [
+   {
+    "name": "GAME_NOTIFY_ROC_APPEAR",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the Roc quest"
+   }
+  ],
+  "0X0C13": [
+   {
+    "name": "GAME_NOTIFY_ROC_DISAPPEAR",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": ""
+   }
+  ],
+  "0X0C14": [
+   {
+    "name": "GAME_NOTIFY_ROC_BERSERKER",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "a count (0 start, 0xFF again)"
+   }
+  ],
+  "0X0C15": [
+   {
+    "name": "GAME_NOTIFY_ROC_BYEBYE",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "a count"
+   }
+  ],
+  "0X0C16": [
+   {
+    "name": "GAME_NOTIFY_TEXT_KEY",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "a text key (narrow)"
+   }
+  ],
+  "0X0C17": [
+   {
+    "name": "GAME_NOTIFY_SHRINE_ENTRANCE",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the Egypt shrine opens (shrine, count)"
+   }
+  ],
+  "0X0C18": [
+   {
+    "name": "GAME_NOTIFY_SHRINE_UNION",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the union of a shrine (shrine, union, schedules)"
+   }
+  ],
+  "0X0C19": [
+   {
+    "name": "GAME_NOTIFY_SHRINE_UNION_KIND",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "only the union kind of a shrine"
+   }
+  ],
+  "0X0C1A": [
+   {
+    "name": "GAME_NOTIFY_DUNGEON_DESTROY",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the Egypt dungeon closes (minutes)"
+   }
+  ],
+  "0X0C1B": [
+   {
+    "name": "GAME_NOTIFY_TOMB_CONDITION",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "the pharaoh tomb's entrance condition (game world)"
+   }
+  ],
+  "0X0C1C": [
+   {
+    "name": "GAME_NOTIFY_SERVER_TEXT",
+    "file": "SilkroadOnline/Client/client/NetProcessInInner.cpp",
+    "comment": "a text key for the notice (1) / system messages (2)"
+   }
+  ],
+  "0X0FF1": [
+   {
+    "name": "MSG_CONNECT_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": "gateway connection result: dword result, dword detail"
+   },
+   {
+    "name": "MSG_CONNECT_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSRestart.h",
+    "comment": "network-layer notifications: dword result, dword detail"
+   },
+   {
+    "name": "MSG_CONNECT_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSTitle.h",
+    "comment": "gateway connection result"
+   },
+   {
+    "name": "MSG_CONNECT_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSVersionCheck.h",
+    "comment": "network-layer notification: dword result, dword detail"
+   }
+  ],
+  "0X0FF2": [
+   {
+    "name": "MSG_SHARD_LIST",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": "the shard list arrived: two dwords"
+   },
+   {
+    "name": "MSG_NOTIFY_FF2",
+    "file": "SilkroadOnline/Client/client/CPSRestart.h",
+    "comment": "read and ignored"
+   },
+   {
+    "name": "MSG_SHARD_LIST",
+    "file": "SilkroadOnline/Client/client/CPSTitle.h",
+    "comment": "the shard list (0xA101) arrived"
+   }
+  ],
+  "0X0FF3": [
+   {
+    "name": "MSG_LOGIN_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": "login result: dword sub-result, dword result"
+   },
+   {
+    "name": "MSG_RECONNECT_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSRestart.h",
+    "comment": "detail 1: the agent server accepted the reconnect"
+   },
+   {
+    "name": "MSG_LOGIN_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSTitle.h",
+    "comment": "login result (second dword), sub-result (first dword)"
+   }
+  ],
+  "0X0FFC": [
+   {
+    "name": "MSG_SERVER_NOTICE",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": ""
+   },
+   {
+    "name": "MSG_SERVER_NOTICE",
+    "file": "SilkroadOnline/Client/client/CPSRestart.h",
+    "comment": "a server notice (HandleDisconnect)"
+   },
+   {
+    "name": "MSG_SERVER_NOTICE",
+    "file": "SilkroadOnline/Client/client/CPSTitle.h",
+    "comment": "a server notice (HandleDisconnect)"
+   }
+  ],
+  "0X1000": [
+   {
+    "name": "CMD_ADVANCE_MUSIC",
+    "file": "SilkroadOnline/Client/client/CGame.h",
+    "comment": "OnInputEvent: the queued command message"
+   }
+  ],
+  "0X1001": [
+   {
+    "name": "CLIENT_MSG_SESSION_CREATED",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "SESSION_EVENT_CONNECTED",
+    "file": "JMX_Library/BSNet/Session.h",
+    "comment": "parameter: socket role (0 accepted, 1 connected)"
+   },
+   {
+    "name": "SOCK_OP_FILE_DATA",
+    "file": "JMX_Library/BSNet/SockStream.h",
+    "comment": ""
+   }
+  ],
+  "0X1002": [
+   {
+    "name": "CLIENT_MSG_SESSION_CLOSED",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "SESSION_EVENT_CLOSED",
+    "file": "JMX_Library/BSNet/Session.h",
+    "comment": "parameter: the socket's close state or the reason"
+   },
+   {
+    "name": "MSG_CONFIRM_CODE",
+    "file": "SilkroadOnline/Client/client/CPSTitle.h",
+    "comment": "the confirmation-code picture arrived"
+   }
+  ],
+  "0X1003": [
+   {
+    "name": "CLIENT_MSG_SESSION_READY",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "SESSION_EVENT_HANDSHAKED",
+    "file": "JMX_Library/BSNet/Session.h",
+    "comment": "parameter: 6"
+   },
+   {
+    "name": "MSG_CONFIRM_CODE_RESULT",
+    "file": "SilkroadOnline/Client/client/CPSTitle.h",
+    "comment": "the confirmation-code answer was checked"
+   }
+  ],
+  "0X1004": [
+   {
+    "name": "CLIENT_MSG_FILE_PROGRESS",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "SESSION_EVENT_FILE_PROGRESS",
+    "file": "JMX_Library/BSNet/Session.h",
+    "comment": "parameter: bytes received so far"
+   }
+  ],
+  "0X1005": [
+   {
+    "name": "CLIENT_MSG_FILE_DONE",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "SESSION_EVENT_FILE_DONE",
+    "file": "JMX_Library/BSNet/Session.h",
+    "comment": "parameter: the IFile*"
+   }
+  ],
+  "0X1006": [
+   {
+    "name": "CLIENT_MSG_FILE_FAILED",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "SESSION_EVENT_FILE_FAILED",
+    "file": "JMX_Library/BSNet/Session.h",
+    "comment": "parameter: 0"
+   }
+  ],
+  "0X13F2": [
+   {
+    "name": "CLIENT_WM_SHARD_LIST",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   }
+  ],
+  "0X2001": [
+   {
+    "name": "CLIENT_MSG_IDENTITY",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "both directions"
+   }
+  ],
+  "0X2002": [
+   {
+    "name": "CLIENT_MSG_KEEP_ALIVE",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   }
+  ],
+  "0X2005": [
+   {
+    "name": "SC_OP_SERVER_STATUS",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": "a body changed state (the console handles it"
+   },
+   {
+    "name": "SERVER_STATUS_OPCODE",
+    "file": "JMX_ServerFramework/ServerFramework/ServerBody.h",
+    "comment": ""
+   }
+  ],
+  "0X2007": [
+   {
+    "name": "SERVER_MSG_TIMER_TICK",
+    "file": "JMX_ServerFramework/ServerFramework/ServerProcess.h",
+    "comment": "posted by the 1 s timer queue timer"
+   }
+  ],
+  "0X200E": [
+   {
+    "name": "CLIENT_MSG_PEER_JOINED",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   }
+  ],
+  "0X200F": [
+   {
+    "name": "CLIENT_MSG_PEER_LEFT",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   }
+  ],
+  "0X2012": [
+   {
+    "name": "CLIENT_MSG_PEER_SETUP",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   }
+  ],
+  "0X2013": [
+   {
+    "name": "CLIENT_MSG_PEER_HELLO",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "also sent by CClientNetBase::SendPeerHello"
+   }
+  ],
+  "0X2113": [
+   {
+    "name": "AGENT_MSG_XTRAP",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "{BYTE 1, BYTE 1, 1024} / {BYTE 2, BYTE 2, 1024}"
+   }
+  ],
+  "0X2206": [
+   {
+    "name": "AGENT_MSG_KICK_USERS",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "WORD n, n * DWORD session"
+   },
+   {
+    "name": "MSG_SHARD_AGENT_KICK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ClientManagerWorld1.cpp",
+    "comment": "to the agent: WORD count, DWORD client sessions"
+   }
+  ],
+  "0X2209": [
+   {
+    "name": "AGENT_MSG_RELAY_TO_CLIENT",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "DWORD session, WORD opcode, data"
+   }
+  ],
+  "0X220A": [
+   {
+    "name": "AGENT_MSG_RELAY_TO_SESSIONS",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "data, n * DWORD session, WORD n, WORD opcode"
+   },
+   {
+    "name": "MSG_MULTI_CLIENT",
+    "file": "SilkroadOnline/Server/SR_GameServer/AgentMsg.h",
+    "comment": "payload, DWORD client[n], WORD n, WORD opcode"
+   }
+  ],
+  "0X220E": [
+   {
+    "name": "AGENT_MSG_RELAY_MULTI_DATA",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "data for the list of 0x220F"
+   },
+   {
+    "name": "MSG_CLIENT_LIST",
+    "file": "SilkroadOnline/Server/SR_GameServer/AgentMsg.h",
+    "comment": "payload, for the clients of the 0x220F lists before"
+   }
+  ],
+  "0X220F": [
+   {
+    "name": "AGENT_MSG_RELAY_MULTI_LIST",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "WORD opcode, WORD n, n * DWORD session"
+   },
+   {
+    "name": "MSG_CLIENT_LIST_ADD",
+    "file": "SilkroadOnline/Server/SR_GameServer/AgentMsg.h",
+    "comment": "WORD opcode, WORD n, DWORD client[n] (n <= 1019)"
+   }
+  ],
+  "0X231F": [
+   {
+    "name": "GM_MSG_PLAYTIME_RESET",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "WORD seconds since midnight"
+   }
+  ],
+  "0X2320": [
+   {
+    "name": "GM_MSG_PLAYTIME_RESTART",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "DWORD JID"
+   },
+   {
+    "name": "MSG_SHARD_START_PLAY_TIME",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ClientManagerWorld1.cpp",
+    "comment": "to the global manager: DWORD JID"
+   }
+  ],
+  "0X2322": [
+   {
+    "name": "IBUV_MSG_IMAGE_TO_USER",
+    "file": "JMX_CommonServers/GatewayServer/IBUVProcess.h",
+    "comment": "{BYTE, WORD size, image}"
+   },
+   {
+    "name": "GATEWAY_MSG_CONFIRM_CODE",
+    "file": "SilkroadOnline/Client/client/ClientProcess.h",
+    "comment": "the confirmation-code picture"
+   }
+  ],
+  "0X2327": [
+   {
+    "name": "GM_MSG_BROADCAST_TO_SHARDS",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "WORD opcode, data"
+   },
+   {
+    "name": "MSG_SHARD_RELAY_TO_GLOBAL",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessWorld1.cpp",
+    "comment": ""
+   }
+  ],
+  "0X2F01": [
+   {
+    "name": "CLIENT_MSG_CONNECT_DOWNLOAD",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "CClientNetBase::PostConnectDownload"
+   }
+  ],
+  "0X2F02": [
+   {
+    "name": "CLIENT_MSG_CANCEL_DOWNLOAD",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "CClientNetBase::PostCancelDownload"
+   }
+  ],
+  "0X2F03": [
+   {
+    "name": "CLIENT_MSG_TIMER",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "posted by the multimedia timer"
+   }
+  ],
+  "0X3012": [
+   {
+    "name": "GS_MSG_READY_TO_PLAY",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID (trailing)"
+   }
+  ],
+  "0X306E": [
+   {
+    "name": "OPCODE_PARTY_MATCH_JOIN_ANSWER",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X3080": [
+   {
+    "name": "OPCODE_ANSWER_3080",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": "the answer of a request box {1, answer}"
+   }
+  ],
+  "0X3122": [
+   {
+    "name": "MSG_SHARD_PLAY_TIME",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ClientManagerWorld1.cpp",
+    "comment": "to the game server: DWORD JID, WORD play time"
+   }
+  ],
+  "0X3303": [
+   {
+    "name": "OPCODE_FRIEND_REQUEST_REPLY",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X3306": [
+   {
+    "name": "SEC_OP_SECURITY_DATA",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "massive; the console's architecture reads it"
+   }
+  ],
+  "0X3414": [
+   {
+    "name": "CAS_OP_UPDATE_ITEM_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive {BYTE update, DWORD serial, ...}"
+   }
+  ],
+  "0X3415": [
+   {
+    "name": "CAS_OP_UPDATE_ITEM_NOTIFY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive {BYTE update, BYTE result, ...}"
+   }
+  ],
+  "0X3417": [
+   {
+    "name": "CAS_MSG_USER",
+    "file": "JMX_CommonServers/GlobalManager/CASChat.cpp",
+    "comment": "to the user's session"
+   },
+   {
+    "name": "CAS_OP_GMCALL_NOTIFY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "BYTE event, DWORD session, [text]"
+   }
+  ],
+  "0X347F": [
+   {
+    "name": "OPCODE_PARTY_MATCH_JOIN_REPLY",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X34A9": [
+   {
+    "name": "OPCODE_GRANT_MAGIC_ATTRIBUTE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X34B1": [
+   {
+    "name": "OP_FLAGWORLD_NOTICE",
+    "file": "SilkroadOnline/Server/SR_ShardManager/FlagWorld.cpp",
+    "comment": "to the game servers"
+   }
+  ],
+  "0X34B5": [
+   {
+    "name": "GS_MSG_RESET_CLIENT",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "WORD region (the player left the world)"
+   }
+  ],
+  "0X34B6": [
+   {
+    "name": "GS_MSG_RESET_CLIENT_ACK",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID"
+   }
+  ],
+  "0X34BB": [
+   {
+    "name": "MSG_SHARD_UNIQUE_SPAWN",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessWorld1.cpp",
+    "comment": ""
+   }
+  ],
+  "0X34D2": [
+   {
+    "name": "OP_BATTLEARENA_NOTICE",
+    "file": "SilkroadOnline/Server/SR_ShardManager/BattleArena.cpp",
+    "comment": "to the game servers"
+   }
+  ],
+  "0X34F2": [
+   {
+    "name": "MSG_SHARD_SERVER_EVENT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ServerEventMgr.h",
+    "comment": ""
+   }
+  ],
+  "0X34FE": [
+   {
+    "name": "MSG_SHARD_SCHEDULE_NOTIFY",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ShardSchedule.h",
+    "comment": ""
+   }
+  ],
+  "0X3510": [
+   {
+    "name": "GS_MSG_OPEN_MARKET",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID"
+   }
+  ],
+  "0X3542": [
+   {
+    "name": "MSG_SHARD_SIEGE_FORTRESS_INTRODUCTION",
+    "file": "SilkroadOnline/Server/SR_ShardManager/SiegeDataUpdaterWorld1.cpp",
+    "comment": ""
+   }
+  ],
+  "0X3809": [
+   {
+    "name": "MSG_SHARD_WEATHER",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessWorld1.cpp",
+    "comment": ""
+   }
+  ],
+  "0X380E": [
+   {
+    "name": "CREST_MSG_UPLOAD",
+    "file": "SilkroadOnline/Server/SR_ShardManager/CrestUploader.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_DELETED_CHAR",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "to the shard maintainer: WORD type, ..."
+   },
+   {
+    "name": "SHARD_MAINTAINER_MSG",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ShardMaintainer.h",
+    "comment": ""
+   }
+  ],
+  "0X3833": [
+   {
+    "name": "SHARD_MSG_CALLUSER_RESULT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/CallUserMgr.cpp",
+    "comment": ""
+   }
+  ],
+  "0X385F": [
+   {
+    "name": "OP_SIEGE_FORTRESS",
+    "file": "SilkroadOnline/Server/SR_ShardManager/SiegeFortress.cpp",
+    "comment": ""
+   }
+  ],
+  "0X3864": [
+   {
+    "name": "MSG_PARTY_NOTIFY",
+    "file": "SilkroadOnline/Server/SR_ShardManager/PartyManager.h",
+    "comment": ""
+   }
+  ],
+  "0X386F": [
+   {
+    "name": "MSG_PARTY_MATCH_EXPIRED",
+    "file": "SilkroadOnline/Server/SR_ShardManager/PartyManager.h",
+    "comment": ""
+   }
+  ],
+  "0X38F5": [
+   {
+    "name": "GUILD_MSG_NOTIFY",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Guild.h",
+    "comment": "shard -> game servers: BYTE subtype, ..."
+   },
+   {
+    "name": "GUILD_MSG_NOTIFY_WORLD1",
+    "file": "SilkroadOnline/Server/SR_ShardManager/GuildSiegeAuthority.cpp",
+    "comment": ""
+   }
+  ],
+  "0X3908": [
+   {
+    "name": "MSG_VOTE_NOTIFY",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Vote.h",
+    "comment": ""
+   }
+  ],
+  "0X3B07": [
+   {
+    "name": "MSG_MESSENGER_NOTIFY",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Messenger.h",
+    "comment": ""
+   }
+  ],
+  "0X3C01": [
+   {
+    "name": "SHARD_MSG_AUTHORIZE_FAILED",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID, WORD opcode, WORD error"
+   }
+  ],
+  "0X3C06": [
+   {
+    "name": "GS_MSG_SHARD_INFO",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "sShardInfo"
+   },
+   {
+    "name": "SHARD_MSG_SHARD_INFO",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "sShardInfo to every game server"
+   }
+  ],
+  "0X3C15": [
+   {
+    "name": "OP_GAMEWORLD_STATE",
+    "file": "SilkroadOnline/Server/SR_ShardManager/GameWorld.cpp",
+    "comment": "1 opened, 2 banned, 3 closed"
+   }
+  ],
+  "0X3C80": [
+   {
+    "name": "MSG_TRAINING_CAMP_NOTIFY",
+    "file": "SilkroadOnline/Server/SR_ShardManager/TrainingCamp.h",
+    "comment": ""
+   }
+  ],
+  "0X3CC3": [
+   {
+    "name": "MSG_SHARD_SUSPECTED_USER",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessWorld1.cpp",
+    "comment": ""
+   }
+  ],
+  "0X3CE8": [
+   {
+    "name": "OP_GAMEWORLD_REMAIN_TIME",
+    "file": "SilkroadOnline/Server/SR_ShardManager/GameWorld.cpp",
+    "comment": ""
+   }
+  ],
+  "0X3D02": [
+   {
+    "name": "GS_MSG_RELAY_TO_CLIENT",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, WORD opcode, payload"
+   }
+  ],
+  "0X4000": [
+   {
+    "name": "MSG_OP_REQ",
+    "file": "JMX_Library/BSNet/Msg.h",
+    "comment": ""
+   }
+  ],
+  "0X4001": [
+   {
+    "name": "UD_ITEM_LOG_REQUEST",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserData/UserDataUtil.h",
+    "comment": "history of an item serial (answer 0x8001 not handled)"
+   }
+  ],
+  "0X4002": [
+   {
+    "name": "UD_CHARACTER_REQUEST",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserData/UserDataUtil.h",
+    "comment": "BYTE kind, the data of a character"
+   }
+  ],
+  "0X4004": [
+   {
+    "name": "SR_NOTICE_OP_NOTICE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Notice/MainWindow.h",
+    "comment": "string notice (the division manager adds the"
+   }
+  ],
+  "0X4007": [
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharNameChangeWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharPKWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharPositionWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharTrijobWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/GuildMemberNickWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/GuildWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/TrainingCampMemberWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/TrainingCampWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_EDIT_CHARACTER",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/TrijobNickWindow.cpp",
+    "comment": ""
+   }
+  ],
+  "0X4008": [
+   {
+    "name": "UD_USER_REQUEST",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserData/UserDataUtil.h",
+    "comment": "BYTE kind, the users and characters"
+   }
+  ],
+  "0X4009": [
+   {
+    "name": "CAS_OP_CHAR_ONLINE_STATUS_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "string character"
+   }
+  ],
+  "0X400A": [
+   {
+    "name": "CAS_OP_ONLINE_CHAR_JID_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "BYTE who asks, string character"
+   },
+   {
+    "name": "MSG_MOUSE_LEAVE",
+    "file": "SilkroadOnline/Client/client/CIFPageManager.h",
+    "comment": ""
+   },
+   {
+    "name": "MSG_MOUSE_LEAVE",
+    "file": "SilkroadOnline/Client/client/CNIFPageManager.h",
+    "comment": ""
+   }
+  ],
+  "0X400B": [
+   {
+    "name": "WND_MSG_STYLE_CHANGED",
+    "file": "SilkroadOnline/Client/client/CIFEdit.cpp",
+    "comment": ""
+   },
+   {
+    "name": "WND_MSG_STYLE_CHANGED",
+    "file": "SilkroadOnline/Client/client/CNIFEdit.cpp",
+    "comment": ""
+   }
+  ],
+  "0X400C": [
+   {
+    "name": "UD_RANKING_REQUEST",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserData/UserDataUtil.h",
+    "comment": "BYTE job, BYTE kind of the trijob ranking"
+   }
+  ],
+  "0X4010": [
+   {
+    "name": "UD_SIEGE_REQUEST",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserData/UserDataUtil.h",
+    "comment": "the siege fortress data"
+   }
+  ],
+  "0X4014": [
+   {
+    "name": "SC_OP_SUSPECTED_USER_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": "relayed to the shard manager (0x7203)"
+   }
+  ],
+  "0X4019": [
+   {
+    "name": "SH_OP_SCHEDULE_INIT",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   }
+  ],
+  "0X401A": [
+   {
+    "name": "SH_OP_SCHEDULE_DEFINE",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   }
+  ],
+  "0X401B": [
+   {
+    "name": "SH_OP_SCHEDULE_CHANGE",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   }
+  ],
+  "0X4020": [
+   {
+    "name": "SH_OP_SCHEDULE_LOG",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   }
+  ],
+  "0X5000": [
+   {
+    "name": "SOCK_OP_HANDSHAKE",
+    "file": "JMX_Library/BSNet/SockStream.h",
+    "comment": ""
+   }
+  ],
+  "0X5409": [
+   {
+    "name": "ENCHANT_ERR_MAGOPT_UNAVAILABLE",
+    "file": "SilkroadOnline/Server/SR_GameServer/Enchant_EnchantAvatarItem.h",
+    "comment": "the magic option does not apply to the target"
+   }
+  ],
+  "0X5426": [
+   {
+    "name": "REINFORCE_ERR_HAS_OPTION",
+    "file": "SilkroadOnline/Server/SR_GameServer/Enchant_Reinforce.cpp",
+    "comment": "the item has a type 2 binding option"
+   }
+  ],
+  "0X6004": [
+   {
+    "name": "FILETRANS_OPCODE_REQ",
+    "file": "JMX_ServerFramework/ServerFramework/FileTransMgr.h",
+    "comment": ""
+   }
+  ],
+  "0X6008": [
+   {
+    "name": "SERVER_MSG_RELAY_REQ",
+    "file": "JMX_ServerFramework/ServerFramework/ServerProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6009": [
+   {
+    "name": "SERVER_MSG_OVERLAP_JOB_REQ",
+    "file": "JMX_ServerFramework/ServerFramework/ServerProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X600D": [
+   {
+    "name": "CLIENT_MSG_MASSIVE",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "MASSIVE_MSG_OPCODE",
+    "file": "Common/Framework/MassiveMsg.h",
+    "comment": ""
+   }
+  ],
+  "0X6011": [
+   {
+    "name": "CLIENT_MSG_PEER_SETUP_ACK",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "datagram to the server"
+   }
+  ],
+  "0X6100": [
+   {
+    "name": "GATEWAY_MSG_PATCH_REQ",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_VERSION_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "BYTE content, string module, DWORD version"
+   }
+  ],
+  "0X6101": [
+   {
+    "name": "GATEWAY_MSG_SHARD_LIST_REQ",
+    "file": "Common/Framework/ClientNetBase.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_SHARD_LIST_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6102": [
+   {
+    "name": "GATEWAY_MSG_LOGIN_REQ",
+    "file": "Common/Framework/ClientNetBase.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_LOGIN_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "the certification part"
+   }
+  ],
+  "0X6103": [
+   {
+    "name": "AGENT_MSG_LOGIN_REQ",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "AGENT_MSG_LOGIN_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "DWORD token, string ID, string password,"
+   }
+  ],
+  "0X6104": [
+   {
+    "name": "GATEWAY_MSG_NOTICE_REQ",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_NOTICE_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "[BYTE article type]"
+   }
+  ],
+  "0X6105": [
+   {
+    "name": "GATEWAY_MSG_SHARD_USERS",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "BYTE n, n * (WORD shard, WORD users)"
+   }
+  ],
+  "0X6106": [
+   {
+    "name": "GATEWAY_MSG_SHARD_LIST_PING_REQ",
+    "file": "Common/Framework/ClientNetBase.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_FARM_MANAGER_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6111": [
+   {
+    "name": "GATEWAY_MSG_VALIDATION_FAIL_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "relayed to the GlobalManager"
+   },
+   {
+    "name": "GM_MSG_VALIDATION_FAILED_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "string account, BYTE check"
+   }
+  ],
+  "0X6112": [
+   {
+    "name": "GATEWAY_MSG_VALIDATION_OK_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "GM_MSG_VALIDATION_PASSED_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "string account"
+   }
+  ],
+  "0X6200": [
+   {
+    "name": "GATEWAY_MSG_LOGIN_GRANT_REQ",
+    "file": "JMX_CommonServers/GatewayServer/UserCertifier.h",
+    "comment": ""
+   },
+   {
+    "name": "GM_MSG_USER_CHECK_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "DWORD IP, DWORD JID, BYTE"
+   }
+  ],
+  "0X6201": [
+   {
+    "name": "AGENT_MSG_USER_LOGIN_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "relayed, context = session"
+   },
+   {
+    "name": "GM_MSG_USER_LOGIN_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6202": [
+   {
+    "name": "AGENT_MSG_USER_LOGOUT",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "massive: WORD n, n * DWORD JID"
+   },
+   {
+    "name": "GM_MSG_USER_LOGOUT_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "massive: WORD n, n * DWORD JID"
+   }
+  ],
+  "0X6203": [
+   {
+    "name": "AGENT_MSG_TOKEN_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_AGENT_LOGIN_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "relayed to the AgentServer"
+   }
+  ],
+  "0X6204": [
+   {
+    "name": "AGENT_MSG_SHARD_LOGIN_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "relayed to the user's home body"
+   },
+   {
+    "name": "SHARD_MSG_PREPARE_USER_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "relayed from the agent: the login data"
+   }
+  ],
+  "0X6205": [
+   {
+    "name": "AGENT_MSG_SHARD_LOGOUT",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "DWORD JID, relayed"
+   },
+   {
+    "name": "SHARD_MSG_USER_LOGOUT_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID (trailing)"
+   }
+  ],
+  "0X6207": [
+   {
+    "name": "AGENT_MSG_MOVE_USER_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "relayed: DWORD session, DWORD JID, WORD body"
+   },
+   {
+    "name": "SHARD_MSG_SWITCH_SESSION_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD session, DWORD JID, WORD body"
+   }
+  ],
+  "0X6208": [
+   {
+    "name": "AGENT_MSG_MOVE_TARGET_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "relayed to the new body, context = request"
+   },
+   {
+    "name": "GS_MSG_SWITCH_SESSION_REQ",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, DWORD agent session"
+   }
+  ],
+  "0X620B": [
+   {
+    "name": "GM_MSG_CHECK_CHAR_NAME_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X620C": [
+   {
+    "name": "GM_MSG_SHARD_USERS_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "massive: WORD shard, WORD n, n users"
+   }
+  ],
+  "0X620D": [
+   {
+    "name": "AGENT_MSG_BAN_USER_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "relayed: DWORD JID"
+   }
+  ],
+  "0X620E": [
+   {
+    "name": "GM_MSG_CHAR_CREATE_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_CHAR_CREATE_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "WORD shard, DWORD JID, string name"
+   }
+  ],
+  "0X620F": [
+   {
+    "name": "GM_MSG_CHAR_DELETE_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6210": [
+   {
+    "name": "GM_MSG_CHAR_RENAME_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_CHAR_RENAMED",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessEvent.cpp",
+    "comment": "to the GlobalManager"
+   }
+  ],
+  "0X6301": [
+   {
+    "name": "MACHINE_MSG_START_PROCESS_REQ",
+    "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.h",
+    "comment": "BYTE module ID"
+   }
+  ],
+  "0X6302": [
+   {
+    "name": "MACHINE_MSG_STOP_PROCESS_REQ",
+    "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.h",
+    "comment": "BYTE module ID"
+   }
+  ],
+  "0X6304": [
+   {
+    "name": "MACHINE_MSG_PERF_STATS_REQ",
+    "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6305": [
+   {
+    "name": "DOWNLOAD_MSG_PATCH_RELAY_REQ",
+    "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.h",
+    "comment": "massive: WORD n, n * MODULE_VERSION_FILE"
+   }
+  ],
+  "0X6306": [
+   {
+    "name": "DOWNLOAD_MSG_PATCH_RESET",
+    "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.h",
+    "comment": "to the GlobalManager when the cord is up"
+   },
+   {
+    "name": "FARM_MSG_PATCH_RESET",
+    "file": "JMX_CommonServers/FarmManager/FarmManagerMainProcess.h",
+    "comment": "to the GlobalManager when the cord is up"
+   },
+   {
+    "name": "GM_MSG_MODULE_VERSION_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6307": [
+   {
+    "name": "GATEWAY_MSG_RELOAD_ARTICLE_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "relayed"
+   }
+  ],
+  "0X6308": [
+   {
+    "name": "DOWNLOAD_MSG_PATCH_DONE_REQ",
+    "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.h",
+    "comment": "relayed"
+   },
+   {
+    "name": "GATEWAY_MSG_PATCH_DONE_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "relayed"
+   }
+  ],
+  "0X6310": [
+   {
+    "name": "CERT_MSG_SHARD_UPDATE_REQ",
+    "file": "JMX_CommonServers/CertificationServer/CertificationMainProcess.h",
+    "comment": "{WORD shard, BYTE type, string name | short max user}"
+   }
+  ],
+  "0X6312": [
+   {
+    "name": "GATEWAY_MSG_SHARD_SERVICE_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "relayed, WORD shard (0: all)"
+   }
+  ],
+  "0X6315": [
+   {
+    "name": "CAS_MSG_RELAY",
+    "file": "JMX_CommonServers/GlobalManager/CASChat.cpp",
+    "comment": "to the user's body (relayed, context = owner key)"
+   }
+  ],
+  "0X6318": [
+   {
+    "name": "GM_MSG_PUNISHMENT_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "DWORD JID"
+   },
+   {
+    "name": "SHARD_MSG_USER_INFO_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID, to the GlobalManager"
+   }
+  ],
+  "0X6319": [
+   {
+    "name": "GM_MSG_SLAVE_JOB",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X631A": [
+   {
+    "name": "GM_MSG_SILK_HISTORY_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X631C": [
+   {
+    "name": "CERT_MSG_RELAY_NO_REPLY",
+    "file": "JMX_CommonServers/CertificationServer/CertificationMainProcess.h",
+    "comment": "relayed without an answer"
+   },
+   {
+    "name": "GM_MSG_DIVISION_NOTIFY",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6321": [
+   {
+    "name": "IBUV_MSG_IMAGE_REQ",
+    "file": "JMX_CommonServers/GatewayServer/IBUVProcess.h",
+    "comment": "{context pointer}"
+   }
+  ],
+  "0X6323": [
+   {
+    "name": "GATEWAY_MSG_IBUV_ANSWER_REQ",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "the certification part"
+   },
+   {
+    "name": "GATEWAY_MSG_STRING_REQ",
+    "file": "SilkroadOnline/Client/client/ClientNet.h",
+    "comment": "CClientNet::SendStringRequest"
+   }
+  ],
+  "0X6900": [
+   {
+    "name": "GM_MSG_BILLING_6900_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "DWORD JID"
+   },
+   {
+    "name": "SHARD_MSG_START_PLAYTIME",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID, to the GlobalManager"
+   }
+  ],
+  "0X6902": [
+   {
+    "name": "CLIENT_MSG_6902",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "AGENT_MSG_BILLING_NOTICE",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "to the client: BYTE, BYTE, DWORD"
+   },
+   {
+    "name": "AGENT_MSG_BILLING_NOTICE_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "relayed: DWORD JID, BYTE, BYTE, DWORD"
+   }
+  ],
+  "0X6903": [
+   {
+    "name": "GS_MSG_SET_PC_VALUE",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, DWORD (CGObjPC + 0x2300)"
+   }
+  ],
+  "0X6904": [
+   {
+    "name": "GM_MSG_BILLING_6904_REQ",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X6905": [
+   {
+    "name": "AGENT_MSG_BILLING_BAN_REQ",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "relayed: DWORD JID"
+   }
+  ],
+  "0X7001": [
+   {
+    "name": "OPCODE_JOIN",
+    "file": "SilkroadOnline/Client/client/CPSCharacterSelect.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_JOIN",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_SELECT_CHAR_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "string name"
+   },
+   {
+    "name": "MSG_ECHO",
+    "file": "tests/NetBench.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7002": [
+   {
+    "name": "MSG_KICK",
+    "file": "tests/NetBench.cpp",
+    "comment": "in the process only"
+   }
+  ],
+  "0X7003": [
+   {
+    "name": "RequestVersions",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/ModulePatchWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "MSG_LAST",
+    "file": "tests/NetBench.cpp",
+    "comment": "to the server: send LAST_COUNT of them, then close"
+   }
+  ],
+  "0X7004": [
+   {
+    "name": "MSG_DATAGRAM",
+    "file": "tests/NetBench.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7005": [
+   {
+    "name": "SC_OP_FACULTY_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": "ping of a body"
+   },
+   {
+    "name": "OPCODE_RESTART",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   },
+   {
+    "name": "GS_MSG_LOGOUT_LOBBY_ACK",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, BYTE 4 (the player was in the lobby)"
+   },
+   {
+    "name": "SHARD_MSG_LOGOUT_GS_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID, BYTE migration type"
+   }
+  ],
+  "0X7006": [
+   {
+    "name": "SC_OP_LAUNCH_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_RESTART_CANCEL",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7007": [
+   {
+    "name": "SC_OP_SHUTDOWN_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER",
+    "file": "SilkroadOnline/Client/client/CPSCharacterCreateChina.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER",
+    "file": "SilkroadOnline/Client/client/CPSCharacterCreateEurope.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER",
+    "file": "SilkroadOnline/Client/client/CPSCharacterSelect.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_CHAR_LOBBY_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "BYTE action (1 create .. 5 restore)"
+   }
+  ],
+  "0X7008": [
+   {
+    "name": "SC_OP_SERVICE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": "start / stop service"
+   }
+  ],
+  "0X7009": [
+   {
+    "name": "SC_OP_MACHINE_STATUS_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0X7010": [
+   {
+    "name": "SC_OP_CHANGE_SHARD_DATA_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0X7011": [
+   {
+    "name": "SC_OP_SET_SHARD_SERVICE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0X7012": [
+   {
+    "name": "SC_OP_QUERY_SHARD_SERVICE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0X7031": [
+   {
+    "name": "OPCODE_REQUEST_7031",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7034": [
+   {
+    "name": "OPCODE_ITEM_OPERATION",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7046": [
+   {
+    "name": "OPCODE_NPC_CLOSE",
+    "file": "SilkroadOnline/Client/client/CNIFQuestReward.cpp",
+    "comment": "CGInterface::SendNpcCloseRequest"
+   }
+  ],
+  "0X704F": [
+   {
+    "name": "OPCODE_REQUEST_704F",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X705A": [
+   {
+    "name": "OPCODE_TELEPORT",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X705B": [
+   {
+    "name": "OPCODE_TELEPORT_CANCEL",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X705D": [
+   {
+    "name": "OPCODE_FORTRESS_RETURN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X705E": [
+   {
+    "name": "OPCODE_UI_EVENT",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7060": [
+   {
+    "name": "OPCODE_PARTY_CREATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7061": [
+   {
+    "name": "OPCODE_PARTY_LEAVE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7062": [
+   {
+    "name": "OPCODE_PARTY_INVITE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7063": [
+   {
+    "name": "OPCODE_PARTY_BAN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7069": [
+   {
+    "name": "OPCODE_PARTY_MATCH_REGISTER",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X706A": [
+   {
+    "name": "OPCODE_PARTY_MATCH_UPDATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X706B": [
+   {
+    "name": "OPCODE_PARTY_MATCH_DELETE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X706C": [
+   {
+    "name": "OPCODE_PARTY_MATCH_LIST",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X706D": [
+   {
+    "name": "OPCODE_PARTY_MATCH_JOIN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   },
+   {
+    "name": "MSG_PARTY_MATCH_JOIN_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/PartyManager.h",
+    "comment": ""
+   }
+  ],
+  "0X7074": [
+   {
+    "name": "OPCODE_ITEM_ACTION",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7081": [
+   {
+    "name": "OPCODE_EXCHANGE_REQUEST",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7082": [
+   {
+    "name": "OPCODE_EXCHANGE_LOCK",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7083": [
+   {
+    "name": "OPCODE_EXCHANGE_AGREE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7084": [
+   {
+    "name": "OPCODE_EXCHANGE_CANCEL",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70A1": [
+   {
+    "name": "OPCODE_SKILL_LEARN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70A2": [
+   {
+    "name": "OPCODE_MASTERY_LEVEL_UP",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70A7": [
+   {
+    "name": "OPCODE_HWAN_RELEASE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70B1": [
+   {
+    "name": "OPCODE_STALL_OPEN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70B2": [
+   {
+    "name": "OPCODE_STALL_CLOSE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70B3": [
+   {
+    "name": "OPCODE_STALL_VISIT",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70B4": [
+   {
+    "name": "OPCODE_STALL_BUY",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70B5": [
+   {
+    "name": "OPCODE_STALL_LEAVE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70BA": [
+   {
+    "name": "OPCODE_STALL_UPDATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70C6": [
+   {
+    "name": "OPCODE_COS_CLEAN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70C7": [
+   {
+    "name": "OPCODE_NPC_70C7",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70CB": [
+   {
+    "name": "OPCODE_REQUEST_70CB",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70D8": [
+   {
+    "name": "OPCODE_REQUEST_70D8",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70D9": [
+   {
+    "name": "OPCODE_REQUEST_70D9",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70DB": [
+   {
+    "name": "OPCODE_REQUEST_70DB",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70E1": [
+   {
+    "name": "OPCODE_JOB_JOIN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70E2": [
+   {
+    "name": "OPCODE_JOB_WITHDRAW",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70E3": [
+   {
+    "name": "OPCODE_JOB_ALIAS",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70E4": [
+   {
+    "name": "OPCODE_JOB_RANK",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70E5": [
+   {
+    "name": "OPCODE_JOB_OUTCOME",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70E6": [
+   {
+    "name": "OPCODE_JOB_INFO_OLD",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70EA": [
+   {
+    "name": "OPCODE_GUIDE_SHOWN_MASK",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70ED": [
+   {
+    "name": "OPCODE_WINTER_EVENT_EXCHANGE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70F0": [
+   {
+    "name": "OPCODE_GUILD_CREATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70F1": [
+   {
+    "name": "OPCODE_GUILD_DISBAND",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70F2": [
+   {
+    "name": "OPCODE_GUILD_LEAVE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70F3": [
+   {
+    "name": "OPCODE_GUILD_INVITE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70F4": [
+   {
+    "name": "OPCODE_GUILD_EXPEL",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70F9": [
+   {
+    "name": "OPCODE_GUILD_NOTICE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70FA": [
+   {
+    "name": "OPCODE_REQUEST_70FA",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70FB": [
+   {
+    "name": "OPCODE_ALLIANCE_INVITE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70FC": [
+   {
+    "name": "OPCODE_ALLIANCE_LEAVE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70FD": [
+   {
+    "name": "OPCODE_ALLIANCE_EXPEL",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X70FF": [
+   {
+    "name": "OPCODE_REQUEST_70FF",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7103": [
+   {
+    "name": "OPCODE_GUILD_MASTER_RELEASE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7105": [
+   {
+    "name": "OPCODE_GUILD_MASTER_LEAVE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7106": [
+   {
+    "name": "OPCODE_GUILD_MASTER_RELEASE_VOTE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7107": [
+   {
+    "name": "OPCODE_REQUEST_7107",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7110": [
+   {
+    "name": "OPCODE_GUILD_WAR_REQUEST",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7112": [
+   {
+    "name": "OPCODE_END_GUILD_WAR",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7113": [
+   {
+    "name": "OPCODE_GUILD_WAR_COMP_ACCEPT",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7114": [
+   {
+    "name": "OPCODE_GUILD_WAR_COMPENSATION",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7116": [
+   {
+    "name": "OPCODE_REQUEST_7116",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7121": [
+   {
+    "name": "OPCODE_ITEM_MALL_STOCK",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7150": [
+   {
+    "name": "OPCODE_REINFORCE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": "elixir"
+   }
+  ],
+  "0X7151": [
+   {
+    "name": "OPCODE_REINFORCE_STONE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": "attribute / magic stone"
+   }
+  ],
+  "0X7155": [
+   {
+    "name": "OPCODE_ALCHEMY_PROCESS",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": "decomposition / manufacturing"
+   }
+  ],
+  "0X7157": [
+   {
+    "name": "OPCODE_DISMANTLE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X715F": [
+   {
+    "name": "OPCODE_REVERSE_RETURN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7160": [
+   {
+    "name": "OPCODE_ITEM_STATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X716A": [
+   {
+    "name": "OPCODE_SOCKET",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7200": [
+   {
+    "name": "UC_OP_QUERY_USER_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/UserControl/UserControlWindow.h",
+    "comment": "string user ID (the GlobalManager's wildcards, \"*\" all)"
+   }
+  ],
+  "0X7201": [
+   {
+    "name": "UC_OP_BAN_USER_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/UserControl/UserControlWindow.h",
+    "comment": "string user ID"
+   }
+  ],
+  "0X7202": [
+   {
+    "name": "SC_OP_REFRESH_ARTICLE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_SKILL_WITHDRAW",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7203": [
+   {
+    "name": "CAS_OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "WORD body, WORD opcode, the body's message"
+   },
+   {
+    "name": "SR_NOTICE_OP_RELAY_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Notice/MainWindow.h",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharNameChangeWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharPKWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharPositionWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharTrijobWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/GuildMemberNickWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/GuildWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/TrainingCampMemberWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/TrainingCampWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OP_RELAY_TO_BODY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/TrijobNickWindow.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_MASTERY_WITHDRAW",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7205": [
+   {
+    "name": "SC_OP_REFRESH_FRANCHISE_IP_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0X7206": [
+   {
+    "name": "NOTICE_OP_QUERY_ARTICLE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": "BYTE content"
+   }
+  ],
+  "0X7207": [
+   {
+    "name": "NOTICE_OP_ADD_ARTICLE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": "BYTE content, subject, article"
+   }
+  ],
+  "0X7208": [
+   {
+    "name": "NOTICE_OP_DELETE_ARTICLE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": "DWORD article"
+   }
+  ],
+  "0X7209": [
+   {
+    "name": "NOTICE_OP_EDIT_ARTICLE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": "DWORD article, subject, article"
+   }
+  ],
+  "0X7250": [
+   {
+    "name": "OPCODE_GUILD_STORAGE_OPEN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7251": [
+   {
+    "name": "OPCODE_GUILD_STORAGE_CLOSE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7252": [
+   {
+    "name": "OPCODE_GUILD_STORAGE_CONTENTS",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7256": [
+   {
+    "name": "OPCODE_GUILD_NICKNAME",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7258": [
+   {
+    "name": "OPCODE_REQUEST_7258",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X725A": [
+   {
+    "name": "OPCODE_REQUEST_725A",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7300": [
+   {
+    "name": "SEC_OP_ADD_DESC_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "string name, string description"
+   }
+  ],
+  "0X7301": [
+   {
+    "name": "SEC_OP_DELETE_DESC_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "DWORD description ID"
+   }
+  ],
+  "0X7302": [
+   {
+    "name": "OPCODE_FRIEND_REQUEST",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   },
+   {
+    "name": "MSG_FRIEND_ADD_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Messenger.h",
+    "comment": ""
+   }
+  ],
+  "0X7304": [
+   {
+    "name": "SEC_OP_ADD_ASSIGN_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "BYTE group ID, DWORD description ID"
+   },
+   {
+    "name": "OPCODE_DELETE_FRIEND",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7305": [
+   {
+    "name": "SEC_OP_DELETE_ASSIGN_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "BYTE group ID, DWORD description ID"
+   }
+  ],
+  "0X7307": [
+   {
+    "name": "SEC_OP_MODIFY_DESC_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "DWORD description ID, string description"
+   }
+  ],
+  "0X7308": [
+   {
+    "name": "SC_OP_SHUTDOWN_SAVE_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": "shutdown of a game server (saves the users)"
+   },
+   {
+    "name": "OPCODE_LETTER_READ",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7309": [
+   {
+    "name": "OPCODE_LETTER_SEND",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X730A": [
+   {
+    "name": "OPCODE_LETTER_DELETE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X730B": [
+   {
+    "name": "OPCODE_LETTER_LIST",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X730C": [
+   {
+    "name": "OPCODE_MULTI_LETTER_SEND",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X730D": [
+   {
+    "name": "OPCODE_CHAT_BLOCK",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7400": [
+   {
+    "name": "SEC_OP_QUERY_USER_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": "string pattern of _QueryUser"
+   }
+  ],
+  "0X7401": [
+   {
+    "name": "SEC_OP_ADD_USER_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": "SEC_SMC_USER"
+   }
+  ],
+  "0X7402": [
+   {
+    "name": "SEC_OP_DELETE_USER_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": "DWORD serial"
+   }
+  ],
+  "0X7403": [
+   {
+    "name": "SEC_OP_MODIFY_USER_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": "SEC_SMC_USER"
+   }
+  ],
+  "0X7405": [
+   {
+    "name": "UP_OP_QUERY_ACCOUNT_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment/UserListWindow.h",
+    "comment": "BYTE query; 1: string user ID"
+   }
+  ],
+  "0X7407": [
+   {
+    "name": "UP_OP_QUERY_PUNISHMENT_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment/PunishmentWindow.h",
+    "comment": "string user ID"
+   }
+  ],
+  "0X7408": [
+   {
+    "name": "UP_OP_PUNISHMENT_JOB_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment/PunishmentWindow.h",
+    "comment": "massive, sent to the division manager's session"
+   }
+  ],
+  "0X7411": [
+   {
+    "name": "OP_QUERY_ACCOUNT",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/CharNameChangeWindow.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7412": [
+   {
+    "name": "CUL_OP_QUERY_LOG",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ConcurrentUserLog/MainWindow.h",
+    "comment": ""
+   }
+  ],
+  "0X7413": [
+   {
+    "name": "CAS_OP_QUERY_WAIT_LIST_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "BYTE 0"
+   }
+  ],
+  "0X7416": [
+   {
+    "name": "CAS_OP_GMCALL_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "BYTE operation, DWORD JID or session, [text]"
+   }
+  ],
+  "0X7418": [
+   {
+    "name": "CAS_OP_SAVE_CHAT_LOG_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive"
+   }
+  ],
+  "0X7419": [
+   {
+    "name": "CAS_OP_SEARCH_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": ""
+   }
+  ],
+  "0X741A": [
+   {
+    "name": "CAS_OP_STATISTICS_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": ""
+   }
+  ],
+  "0X741B": [
+   {
+    "name": "CAS_OP_GMCALL_SEARCH_REQ",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": ""
+   }
+  ],
+  "0X7420": [
+   {
+    "name": "OPCODE_REQUEST_7420",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7450": [
+   {
+    "name": "OPCODE_RENAME",
+    "file": "SilkroadOnline/Client/client/CPSCharacterSelect.cpp",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_RENAME_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessEvent.cpp",
+    "comment": "BYTE type, ..., DWORD JID (trailing)"
+   }
+  ],
+  "0X7461": [
+   {
+    "name": "OPCODE_STALL_NETWORK_SEARCH",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7462": [
+   {
+    "name": "OPCODE_STALL_NETWORK_CANCEL",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7463": [
+   {
+    "name": "OPCODE_STALL_NETWORK_BUY",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7470": [
+   {
+    "name": "OPCODE_TC_OPEN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7471": [
+   {
+    "name": "OPCODE_TC_DISSOLVE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7472": [
+   {
+    "name": "OPCODE_TC_PROPOSAL",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7473": [
+   {
+    "name": "OPCODE_TC_BAN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7474": [
+   {
+    "name": "OPCODE_TC_LEAVE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7475": [
+   {
+    "name": "OPCODE_TC_GRADUATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7476": [
+   {
+    "name": "OPCODE_TC_FORCE_GRADUATION",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7477": [
+   {
+    "name": "OPCODE_TC_NOTICE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7478": [
+   {
+    "name": "OPCODE_TC_RANKING",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X747A": [
+   {
+    "name": "OPCODE_MENTOR_MATCH_REGISTER",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X747B": [
+   {
+    "name": "OPCODE_MENTOR_MATCH_UPDATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X747C": [
+   {
+    "name": "OPCODE_MENTOR_MATCH_DELETE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X747D": [
+   {
+    "name": "OPCODE_MENTOR_MATCH_LIST",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X747E": [
+   {
+    "name": "OPCODE_MENTOR_MATCH_JOIN",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   },
+   {
+    "name": "MSG_TRAINING_CAMP_APPLY_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/TrainingCamp.h",
+    "comment": ""
+   }
+  ],
+  "0X74B7": [
+   {
+    "name": "OP_FLAGWORLD_LEVEL_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/FlagWorld.cpp",
+    "comment": ""
+   }
+  ],
+  "0X74D1": [
+   {
+    "name": "OP_BATTLEARENA_CHECK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/BattleArena.cpp",
+    "comment": "to one game server, answered with 0xB4D1"
+   }
+  ],
+  "0X74D3": [
+   {
+    "name": "OPCODE_ARENA_JOIN",
+    "file": "SilkroadOnline/Client/client/CNIFBattleArenaRuleWnd.cpp",
+    "comment": ""
+   }
+  ],
+  "0X74D4": [
+   {
+    "name": "OPCODE_REQUEST_74D4",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X74DF": [
+   {
+    "name": "OPCODE_REPUTATION_74DF",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X74E0": [
+   {
+    "name": "OPCODE_SHRINE_STATE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7501": [
+   {
+    "name": "OPCODE_GUILD_GP_HISTORY",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7506": [
+   {
+    "name": "OPCODE_ITEM_DETAILS",
+    "file": "SilkroadOnline/Client/client/CNIFOpenMarketRegistrationSlot.h",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_ITEM_DETAILS",
+    "file": "SilkroadOnline/Client/client/CNIFOpenMarketSearchSlot.h",
+    "comment": ""
+   }
+  ],
+  "0X7507": [
+   {
+    "name": "OPCODE_OPEN_MARKET_CLOSE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7508": [
+   {
+    "name": "OPCODE_REGISTER",
+    "file": "SilkroadOnline/Client/client/CNIFOpenMarketRegistrationWnd.h",
+    "comment": ""
+   }
+  ],
+  "0X7509": [
+   {
+    "name": "OPCODE_CANCEL",
+    "file": "SilkroadOnline/Client/client/CNIFOpenMarketRegistrationWnd.h",
+    "comment": ""
+   }
+  ],
+  "0X750A": [
+   {
+    "name": "OPCODE_OPEN_MARKET_BUY",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X750B": [
+   {
+    "name": "OPCODE_SETTLE",
+    "file": "SilkroadOnline/Client/client/CNIFOpenMarketBalanceWnd.h",
+    "comment": ""
+   }
+  ],
+  "0X750C": [
+   {
+    "name": "OPCODE_OPEN_MARKET_SEARCH",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7515": [
+   {
+    "name": "OPCODE_QUEST_REWARD_SELECTION",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7516": [
+   {
+    "name": "OPCODE_FREE_PVP_CAPE",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7519": [
+   {
+    "name": "OPCODE_PARTY_SUMMON_BY_NPC",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X751A": [
+   {
+    "name": "OPCODE_PARTY_SUMMON",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X751C": [
+   {
+    "name": "OPCODE_PARTY_SUMMON_REPLY",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X751D": [
+   {
+    "name": "OPCODE_DUNGEON_EXIT",
+    "file": "SilkroadOnline/Client/client/InterfaceNetSender.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7802": [
+   {
+    "name": "GS_MSG_PREPARE_USER_REQ",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "BYTE mode, the login data (CLobby)"
+   },
+   {
+    "name": "SHARD_MSG_ENTER_GAME_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "BYTE mode, sUserLoginInfo, ..."
+   }
+  ],
+  "0X7803": [
+   {
+    "name": "GS_MSG_ENTER_GAME_REQ",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, WORD"
+   },
+   {
+    "name": "MSG_SHARD_GS_SWITCH_SESSION",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ClientManagerWorld1.cpp",
+    "comment": "to the game server: DWORD JID, WORD play time"
+   }
+  ],
+  "0X7804": [
+   {
+    "name": "GS_MSG_LOGOUT_REQ",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID"
+   },
+   {
+    "name": "MSG_SHARD_GS_LOGOUT_USER",
+    "file": "SilkroadOnline/Server/SR_ShardManager/ClientManagerWorld1.cpp",
+    "comment": "to the game server: DWORD JID"
+   }
+  ],
+  "0X78F7": [
+   {
+    "name": "GUILD_MSG_REQUEST",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Guild.h",
+    "comment": "game server -> shard: BYTE subtype, ..."
+   }
+  ],
+  "0X78FE": [
+   {
+    "name": "GUILD_MSG_GS_NOTIFY",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Guild.h",
+    "comment": "game server -> shard: BYTE subtype, ..."
+   }
+  ],
+  "0X791F": [
+   {
+    "name": "ONE_BY_ONE_MSG_REQUEST",
+    "file": "SilkroadOnline/Server/SR_ShardManager/OneByOneProcessor.cpp",
+    "comment": ""
+   },
+   {
+    "name": "ONE_BY_ONE_MSG_REQUEST",
+    "file": "SilkroadOnline/Server/SR_ShardManager/OneByOneProcessorMain.cpp",
+    "comment": ""
+   }
+  ],
+  "0X7C00": [
+   {
+    "name": "SHARD_MSG_AUTHORIZE_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID, WORD opcode, ..."
+   }
+  ],
+  "0X7C85": [
+   {
+    "name": "SHARD_MSG_MENTOR_EXP_BUFF",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0X7D1B": [
+   {
+    "name": "MSG_PARTY_MATCH_INVITE_REQ",
+    "file": "SilkroadOnline/Server/SR_ShardManager/PartyManager.h",
+    "comment": ""
+   }
+  ],
+  "0X7FFF": [
+   {
+    "name": "MSG_SIZE_MASK",
+    "file": "JMX_Library/BSNet/Msg.h",
+    "comment": ""
+   }
+  ],
+  "0X8000": [
+   {
+    "name": "MSG_ENCRYPTED",
+    "file": "JMX_Library/BSNet/Msg.h",
+    "comment": ""
+   },
+   {
+    "name": "MSG_OP_ACK",
+    "file": "JMX_Library/BSNet/Msg.h",
+    "comment": ""
+   }
+  ],
+  "0X8001": [
+   {
+    "name": "AQ_OPCODE_LOG_SELECT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQLogSelector.h",
+    "comment": ""
+   }
+  ],
+  "0X8002": [
+   {
+    "name": "AQ_OPCODE_CHAR_DATA_SELECT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AdminQueryJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8004": [
+   {
+    "name": "SR_NOTICE_OP_NOTICE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Notice/MainWindow.h",
+    "comment": "BYTE result, WORD shard, string notice if 1"
+   }
+  ],
+  "0X8005": [
+   {
+    "name": "AQ_OPCODE_STATISTICS",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8007": [
+   {
+    "name": "OP_EDIT_REPLY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/MainWindow.cpp",
+    "comment": "respuesta de los editores (0x4007 relevado por 0x7203)"
+   },
+   {
+    "name": "AQ_OPCODE_CHAR_DATA_EDIT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AdminQueryJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8008": [
+   {
+    "name": "AQ_OPCODE_USER_DATA_SELECT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8009": [
+   {
+    "name": "CAS_OP_CHAR_ONLINE_STATUS_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive {string character, BYTE online}"
+   }
+  ],
+  "0X800A": [
+   {
+    "name": "CAS_OP_ONLINE_CHAR_JID_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive {BYTE who asks, string, DWORD JID}"
+   }
+  ],
+  "0X800C": [
+   {
+    "name": "AQ_OPCODE_TRIJOB_RANKING",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQStatementJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X800E": [
+   {
+    "name": "AQ_OPCODE_SIEGE_LOG_SELECT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQSiegeJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8010": [
+   {
+    "name": "AQ_OPCODE_SIEGE_DATA_SELECT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQSiegeJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8014": [
+   {
+    "name": "SC_OP_SUSPECTED_USER_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0X8018": [
+   {
+    "name": "AQ_OPCODE_SERVER_EVENT_LOG",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQServerEvent.h",
+    "comment": ""
+   }
+  ],
+  "0X8019": [
+   {
+    "name": "SH_OP_SCHEDULE_INIT_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   },
+   {
+    "name": "AQ_OPCODE_SCHEDULE_INIT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X801A": [
+   {
+    "name": "SH_OP_SCHEDULE_DEFINE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   },
+   {
+    "name": "AQ_OPCODE_SCHEDULE_DEFINE",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X801B": [
+   {
+    "name": "SH_OP_SCHEDULE_CHANGE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   },
+   {
+    "name": "AQ_OPCODE_SCHEDULE_CHANGE",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X801F": [
+   {
+    "name": "AQ_OPCODE_SIEGE_DATA_UPDATE",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AdminQueryJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8020": [
+   {
+    "name": "SH_OP_SCHEDULE_LOG_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler/ScheduleData.h",
+    "comment": ""
+   },
+   {
+    "name": "AQ_OPCODE_SCHEDULE_LOG",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8022": [
+   {
+    "name": "AQ_OPCODE_STANDARD_SCHEDULE_INFO",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8023": [
+   {
+    "name": "AQ_OPCODE_SCHEDULE_CHANGE_STANDARD",
+    "file": "SilkroadOnline/Server/SR_ShardManager/AQScheduleJobs.h",
+    "comment": ""
+   }
+  ],
+  "0X8074": [
+   {
+    "name": "CMD_MSGBOX_OK",
+    "file": "SilkroadOnline/Client/client/CIFMessageBox.h",
+    "comment": ""
+   }
+  ],
+  "0X8075": [
+   {
+    "name": "CMD_MSGBOX_ANSWER",
+    "file": "SilkroadOnline/Client/client/CIFMessageBox.h",
+    "comment": ""
+   }
+  ],
+  "0X8076": [
+   {
+    "name": "CMD_MSGBOX_SECOND",
+    "file": "SilkroadOnline/Client/client/CIFMessageBox.h",
+    "comment": ""
+   }
+  ],
+  "0X8077": [
+   {
+    "name": "CMD_MSGBOX_YES",
+    "file": "SilkroadOnline/Client/client/CIFMessageBox.h",
+    "comment": ""
+   },
+   {
+    "name": "CMD_RESULT",
+    "file": "SilkroadOnline/Client/client/CIFSimpleMsgBox.h",
+    "comment": "to the parent: (this box, the control id)"
+   }
+  ],
+  "0X807A": [
+   {
+    "name": "CMD_ITEM_SELECTED",
+    "file": "SilkroadOnline/Client/client/CIFButtonPopup.h",
+    "comment": "command sent to the parent (wParam = the button's value)"
+   }
+  ],
+  "0X9000": [
+   {
+    "name": "SOCK_OP_HANDSHAKE_ACCEPT",
+    "file": "JMX_Library/BSNet/SockStream.h",
+    "comment": ""
+   }
+  ],
+  "0XA004": [
+   {
+    "name": "CLIENT_MSG_FILE_ACK",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "FILETRANS_OPCODE_ACK",
+    "file": "JMX_ServerFramework/ServerFramework/FileTransMgr.h",
+    "comment": ""
+   }
+  ],
+  "0XA008": [
+   {
+    "name": "SERVER_MSG_RELAY_ACK",
+    "file": "JMX_ServerFramework/ServerFramework/ServerProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA009": [
+   {
+    "name": "SERVER_MSG_OVERLAP_JOB_ACK",
+    "file": "JMX_ServerFramework/ServerFramework/ServerProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA100": [
+   {
+    "name": "GATEWAY_MSG_PATCH_ACK",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "massive"
+   },
+   {
+    "name": "GATEWAY_MSG_VERSION_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "massive"
+   }
+  ],
+  "0XA101": [
+   {
+    "name": "GATEWAY_MSG_SHARD_LIST_ACK",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_SHARD_LIST_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA102": [
+   {
+    "name": "GATEWAY_MSG_LOGIN_ACK",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_LOGIN_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA103": [
+   {
+    "name": "AGENT_MSG_LOGIN_ACK",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": ""
+   },
+   {
+    "name": "AGENT_MSG_LOGIN_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "{1} or {2, error}"
+   }
+  ],
+  "0XA104": [
+   {
+    "name": "GATEWAY_MSG_NOTICE_ACK",
+    "file": "Common/Framework/ClientProcessBase.h",
+    "comment": "massive"
+   },
+   {
+    "name": "GATEWAY_MSG_NOTICE_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "massive"
+   }
+  ],
+  "0XA106": [
+   {
+    "name": "GATEWAY_MSG_FARM_MANAGER_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "MSG_PING_SERVER_LIST",
+    "file": "SilkroadOnline/Client/client/CPSTitle.h",
+    "comment": "the gateway's ping server list (the packet itself)"
+   }
+  ],
+  "0XA111": [
+   {
+    "name": "GATEWAY_MSG_VALIDATION_FAIL_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "GM_MSG_VALIDATION_FAILED_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA112": [
+   {
+    "name": "GATEWAY_MSG_VALIDATION_OK_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "GM_MSG_VALIDATION_PASSED_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA200": [
+   {
+    "name": "GATEWAY_MSG_FIND_USER_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "GlobalManager, relay answer"
+   },
+   {
+    "name": "GM_MSG_USER_CHECK_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "{JID, 1} or {JID, 2, error}"
+   }
+  ],
+  "0XA201": [
+   {
+    "name": "AGENT_MSG_USER_LOGIN_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "GM_MSG_USER_LOGIN_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "{JID, 1, IP type, WORD play time} or"
+   }
+  ],
+  "0XA202": [
+   {
+    "name": "AGENT_MSG_USER_LOGOUT_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "massive: WORD"
+   },
+   {
+    "name": "GM_MSG_USER_LOGOUT_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA203": [
+   {
+    "name": "AGENT_MSG_TOKEN_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "{1, DWORD token, WORD body} or {2}"
+   },
+   {
+    "name": "GATEWAY_MSG_LOGIN_GRANTED_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "the certification part"
+   }
+  ],
+  "0XA204": [
+   {
+    "name": "AGENT_MSG_SHARD_LOGIN_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_PREPARE_USER_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "{2, BYTE error} (OK answers come from 0x6318)"
+   }
+  ],
+  "0XA205": [
+   {
+    "name": "AGENT_MSG_SHARD_LOGOUT_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_USER_LOGOUT_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA207": [
+   {
+    "name": "AGENT_MSG_MOVE_USER_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": "{DWORD JID, 1} or {DWORD JID, 2, error}"
+   }
+  ],
+  "0XA208": [
+   {
+    "name": "AGENT_MSG_MOVE_TARGET_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "GS_MSG_SWITCH_SESSION_ACK",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "BYTE 1 / 2"
+   }
+  ],
+  "0XA20C": [
+   {
+    "name": "GM_MSG_SHARD_USERS_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA20D": [
+   {
+    "name": "AGENT_MSG_BAN_USER_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA20E": [
+   {
+    "name": "GM_MSG_CHAR_CREATE_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA20F": [
+   {
+    "name": "GM_MSG_CHAR_DELETE_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA210": [
+   {
+    "name": "GM_MSG_CHAR_RENAME_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA301": [
+   {
+    "name": "MACHINE_MSG_START_PROCESS_ACK",
+    "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.h",
+    "comment": "BYTE 1, or BYTE 2 + BYTE error"
+   }
+  ],
+  "0XA302": [
+   {
+    "name": "MACHINE_MSG_STOP_PROCESS_ACK",
+    "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.h",
+    "comment": "BYTE 1, or BYTE 2 + BYTE error"
+   }
+  ],
+  "0XA304": [
+   {
+    "name": "MACHINE_MSG_PERF_STATS_ACK",
+    "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.h",
+    "comment": "BYTE 1, 2 * (value, min, max, mean)"
+   }
+  ],
+  "0XA305": [
+   {
+    "name": "DOWNLOAD_MSG_PATCH_RELAY_ACK",
+    "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.h",
+    "comment": "BYTE 1"
+   }
+  ],
+  "0XA306": [
+   {
+    "name": "DOWNLOAD_MSG_MODULE_VERSION_ACK",
+    "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.h",
+    "comment": "massive, from the DivisionManager"
+   },
+   {
+    "name": "GATEWAY_MSG_MODULE_VERSION_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "massive, from the DivisionManager"
+   }
+  ],
+  "0XA307": [
+   {
+    "name": "GATEWAY_MSG_RELOAD_ARTICLE_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA309": [
+   {
+    "name": "DOWNLOAD_MSG_PATCH_DONE_ACK",
+    "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.h",
+    "comment": "BYTE 1"
+   },
+   {
+    "name": "GATEWAY_MSG_PATCH_DONE_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA310": [
+   {
+    "name": "CERT_MSG_SHARD_UPDATE_ACK",
+    "file": "JMX_CommonServers/CertificationServer/CertificationMainProcess.h",
+    "comment": "{BYTE result, WORD shard, BYTE type, the value}"
+   }
+  ],
+  "0XA312": [
+   {
+    "name": "GATEWAY_MSG_SHARD_SERVICE_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA318": [
+   {
+    "name": "GM_MSG_PUNISHMENT_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": "JID, 0x110 bytes"
+   }
+  ],
+  "0XA31C": [
+   {
+    "name": "GM_MSG_SILK_HISTORY_PARAM",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA321": [
+   {
+    "name": "GATEWAY_MSG_IBUV_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": "the certification part"
+   },
+   {
+    "name": "IBUV_MSG_IMAGE_ACK",
+    "file": "JMX_CommonServers/GatewayServer/IBUVProcess.h",
+    "comment": "{context pointer, BYTE result, (1:) image}"
+   }
+  ],
+  "0XA323": [
+   {
+    "name": "GATEWAY_MSG_IBUV_ANSWER_ACK",
+    "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.h",
+    "comment": ""
+   },
+   {
+    "name": "GATEWAY_MSG_CONFIRM_CODE_ACK",
+    "file": "SilkroadOnline/Client/client/ClientProcess.h",
+    "comment": "answer to the code of 0x6323"
+   }
+  ],
+  "0XA900": [
+   {
+    "name": "GM_MSG_BILLING_6900_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA902": [
+   {
+    "name": "AGENT_MSG_BILLING_NOTICE_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA904": [
+   {
+    "name": "GM_MSG_BILLING_6904_ACK",
+    "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XA905": [
+   {
+    "name": "AGENT_MSG_BILLING_BAN_ACK",
+    "file": "JMX_CommonServers/AgentServer/AgentMainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XB001": [
+   {
+    "name": "OPCODE_JOIN_ACK",
+    "file": "SilkroadOnline/Client/client/CPSCharacterSelect.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_JOIN_ACK",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": ""
+   },
+   {
+    "name": "GS_MSG_CHAR_DATA_BEGIN",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "BYTE 1, to the client of a login (mode 1)"
+   },
+   {
+    "name": "SHARD_MSG_SELECT_CHAR_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "{2, WORD error}"
+   }
+  ],
+  "0XB002": [
+   {
+    "name": "GS_MSG_PREPARE_USER_ACK",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, BYTE 2, WORD error"
+   },
+   {
+    "name": "SHARD_MSG_PREPARE_USER_GS_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID, BYTE result, ..."
+   }
+  ],
+  "0XB003": [
+   {
+    "name": "GS_MSG_ENTER_GAME_ACK",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, {BYTE 1, BYTE mode} / {2, WORD}"
+   },
+   {
+    "name": "SHARD_MSG_ENTER_GAME_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "DWORD JID, BYTE result, ..."
+   }
+  ],
+  "0XB004": [
+   {
+    "name": "GS_MSG_LOGOUT_ACK",
+    "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.h",
+    "comment": "DWORD JID, BYTE 1"
+   },
+   {
+    "name": "SHARD_MSG_LOGOUT_GS_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XB005": [
+   {
+    "name": "SC_OP_FACULTY_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB006": [
+   {
+    "name": "SC_OP_LAUNCH_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB007": [
+   {
+    "name": "SC_OP_SHUTDOWN_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER_ACK",
+    "file": "SilkroadOnline/Client/client/CPSCharacterCreateChina.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER_ACK",
+    "file": "SilkroadOnline/Client/client/CPSCharacterCreateEurope.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER_ACK",
+    "file": "SilkroadOnline/Client/client/CPSCharacterSelect.cpp",
+    "comment": ""
+   },
+   {
+    "name": "OPCODE_CHARACTER_ACK",
+    "file": "SilkroadOnline/Client/client/CPSQuickStart.h",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_CHAR_LOBBY_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "BYTE action, {1} or {2, WORD error}"
+   }
+  ],
+  "0XB008": [
+   {
+    "name": "SC_OP_SERVICE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB009": [
+   {
+    "name": "SC_OP_MACHINE_STATUS_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB010": [
+   {
+    "name": "SC_OP_CHANGE_SHARD_DATA_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB011": [
+   {
+    "name": "SC_OP_SET_SHARD_SERVICE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB012": [
+   {
+    "name": "SC_OP_QUERY_SHARD_SERVICE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB0A1": [
+   {
+    "name": "wOpcode",
+    "file": "SilkroadOnline/Server/SR_GameServer/ZoeZoeRnd.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB0A2": [
+   {
+    "name": "wOpcode",
+    "file": "SilkroadOnline/Server/SR_GameServer/ZoeZoeRnd.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB200": [
+   {
+    "name": "UC_OP_QUERY_USER_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/UserControl/UserControlWindow.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB201": [
+   {
+    "name": "UC_OP_BAN_USER_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/UserControl/UserControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB202": [
+   {
+    "name": "SC_OP_REFRESH_ARTICLE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   },
+   {
+    "name": "wOpcode",
+    "file": "SilkroadOnline/Server/SR_GameServer/ZoeZoeRnd.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB203": [
+   {
+    "name": "CAS_OP_RELAYED",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "skipped"
+   },
+   {
+    "name": "OP_RELAY_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/MainWindow.cpp",
+    "comment": "petici\u00f3n relevada sin manejador en el gestor"
+   },
+   {
+    "name": "wOpcode",
+    "file": "SilkroadOnline/Server/SR_GameServer/ZoeZoeRnd.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB205": [
+   {
+    "name": "SC_OP_REFRESH_FRANCHISE_IP_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB206": [
+   {
+    "name": "NOTICE_OP_QUERY_ARTICLE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB207": [
+   {
+    "name": "NOTICE_OP_ADD_ARTICLE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB208": [
+   {
+    "name": "NOTICE_OP_DELETE_ARTICLE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB209": [
+   {
+    "name": "NOTICE_OP_EDIT_ARTICLE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice/MainWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB250": [
+   {
+    "name": "wOpcode",
+    "file": "SilkroadOnline/Server/SR_GameServer/Guild.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB251": [
+   {
+    "name": "wOpcode",
+    "file": "SilkroadOnline/Server/SR_GameServer/Guild.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB300": [
+   {
+    "name": "SEC_OP_ADD_DESC_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB301": [
+   {
+    "name": "SEC_OP_DELETE_DESC_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB302": [
+   {
+    "name": "SEC_OP_ADD_GROUP_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "never asked for: adding a group is blocked"
+   }
+  ],
+  "0XB303": [
+   {
+    "name": "SEC_OP_DELETE_GROUP_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": "never asked for: deleting a group is blocked"
+   }
+  ],
+  "0XB304": [
+   {
+    "name": "SEC_OP_ADD_ASSIGN_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB305": [
+   {
+    "name": "SEC_OP_DELETE_ASSIGN_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB307": [
+   {
+    "name": "SEC_OP_MODIFY_DESC_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/SecurityDescriptionWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB308": [
+   {
+    "name": "SC_OP_SHUTDOWN_SAVE_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/ServerControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB400": [
+   {
+    "name": "SEC_OP_QUERY_USER_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB401": [
+   {
+    "name": "SEC_OP_ADD_USER_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": "BYTE result; 2: BYTE error"
+   }
+  ],
+  "0XB402": [
+   {
+    "name": "SEC_OP_DELETE_USER_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB403": [
+   {
+    "name": "SEC_OP_MODIFY_USER_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security/UserSecurityGroupWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB406": [
+   {
+    "name": "UP_OP_QUERY_ACCOUNT_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment/UserListWindow.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB407": [
+   {
+    "name": "UP_OP_QUERY_PUNISHMENT_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment/PunishmentWindow.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB408": [
+   {
+    "name": "UP_OP_PUNISHMENT_JOB_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment/PunishmentWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB411": [
+   {
+    "name": "OP_ACCOUNT_REPLY",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit/MainWindow.cpp",
+    "comment": "JID de la cuenta (respuesta de 0x7411)"
+   }
+  ],
+  "0XB412": [
+   {
+    "name": "CUL_OP_QUERY_LOG_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/ConcurrentUserLog/MainWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB413": [
+   {
+    "name": "CAS_OP_QUERY_WAIT_LIST_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB416": [
+   {
+    "name": "CAS_OP_GMCALL_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "BYTE operation, BYTE result, ..."
+   }
+  ],
+  "0XB418": [
+   {
+    "name": "CAS_OP_SAVE_CHAT_LOG_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "BYTE result, WORD shard, string character"
+   }
+  ],
+  "0XB419": [
+   {
+    "name": "CAS_OP_SEARCH_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB41A": [
+   {
+    "name": "CAS_OP_STATISTICS_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB41B": [
+   {
+    "name": "CAS_OP_GMCALL_SEARCH_ACK",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS/CASUtil.h",
+    "comment": "massive"
+   }
+  ],
+  "0XB41D": [
+   {
+    "name": "UC_OP_IGNORED",
+    "file": "JMX_CommonServers/Tools/ServiceManager/Plugins/UserControl/UserControlWindow.h",
+    "comment": ""
+   }
+  ],
+  "0XB450": [
+   {
+    "name": "OPCODE_RENAME_ACK",
+    "file": "SilkroadOnline/Client/client/CPSCharacterSelect.cpp",
+    "comment": ""
+   },
+   {
+    "name": "SHARD_MSG_RENAME_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessEvent.cpp",
+    "comment": "BYTE type, {1} or {2, WORD error}"
+   }
+  ],
+  "0XB483": [
+   {
+    "name": "SHARD_MSG_MENTOR_EXP_BUFF_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": ""
+   }
+  ],
+  "0XB4B0": [
+   {
+    "name": "OP_FLAGWORLD_REGISTER_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/FlagWorld.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB4D0": [
+   {
+    "name": "OP_BATTLEARENA_REGISTER_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/BattleArena.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB808": [
+   {
+    "name": "SHARD_MSG_RELAY_TO_CLIENTS",
+    "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.h",
+    "comment": "WORD inner opcode, data, to the game servers"
+   }
+  ],
+  "0XB866": [
+   {
+    "name": "MSG_PARTY_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/PartyManager.h",
+    "comment": ""
+   }
+  ],
+  "0XB8F7": [
+   {
+    "name": "GUILD_MSG_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Guild.h",
+    "comment": "shard -> game server: DWORD request ID, BYTE result, ..."
+   },
+   {
+    "name": "GUILD_MSG_ACK_WORLD1",
+    "file": "SilkroadOnline/Server/SR_ShardManager/GuildSiegeAuthority.cpp",
+    "comment": ""
+   }
+  ],
+  "0XB91F": [
+   {
+    "name": "ONE_BY_ONE_MSG_RESULT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/OneByOneProcessor.cpp",
+    "comment": ""
+   },
+   {
+    "name": "ONE_BY_ONE_MSG_RESULT",
+    "file": "SilkroadOnline/Server/SR_ShardManager/OneByOneProcessorMain.cpp",
+    "comment": ""
+   }
+  ],
+  "0XBB06": [
+   {
+    "name": "MSG_MESSENGER_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/Messenger.h",
+    "comment": ""
+   }
+  ],
+  "0XBC10": [
+   {
+    "name": "OP_GAMEWORLD_LIST_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/GameWorld.cpp",
+    "comment": ""
+   }
+  ],
+  "0XBC14": [
+   {
+    "name": "OP_GAMEWORLD_OPEN_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/GameWorld.cpp",
+    "comment": ""
+   }
+  ],
+  "0XBC80": [
+   {
+    "name": "MSG_TRAINING_CAMP_ACK",
+    "file": "SilkroadOnline/Server/SR_ShardManager/TrainingCamp.h",
+    "comment": ""
+   }
+  ]
+ },
+ "gm_cases": [
+  {
+   "line": 590,
+   "case": "1",
+   "comment": "",
+   "context": "{ | // FindPlayer: the name; the region name and the position of the player. | std::string strName; | *pMsg >> strName; | CGObjPC* pTarget = GetSingleton_CGame()->FindPCByName(strN"
+  },
+  {
+   "line": 625,
+   "case": "2",
+   "comment": "",
+   "context": "ReturnToTown(0); | WriteResult(pAck, 1, wCommand); | if (GMFormat(szLog, GM_LOG_SIZE, \"MoveToTown: %s\", GetCharName())) | BSAssertFail(); | break; | case 3:"
+  },
+  {
+   "line": 631,
+   "case": "3",
+   "comment": "",
+   "context": "{ | std::string strName; | *pMsg >> strName; | CGObjPC* pTarget = GetSingleton_CGame()->FindPCByName(strName.c_str()); | if (pTarget) | {"
+  },
+  {
+   "line": 651,
+   "case": "4",
+   "comment": "",
+   "context": "{ | // ShowMeStatistics: the players of the game, the other characters, 0 items. | DWORD dwPCs = (DWORD)GetSingleton_CGame()->m_mapPCByJID.size(); | DWORD dwNPCs = (DWORD)(CClassLi"
+  },
+  {
+   "line": 666,
+   "case": "5",
+   "comment": "",
+   "context": "{ | // ShowMeCharData: nothing is written when the player is not here. | std::string strName; | *pMsg >> strName; | CGObjPC* pTarget = GetSingleton_CGame()->FindPCByName(strName.c_"
+  },
+  {
+   "line": 694,
+   "case": "6",
+   "comment": "",
+   "context": "GMSummonMonster(pMsg, this, pAck, wCommand, szLog, &cchLog, 0); | break; | case 7: | { | // DropItem: {RefItemID, count}. | DWORD dwRefItemID = pMsg->ReadForwardOnly<DWORD>();"
+  },
+  {
+   "line": 697,
+   "case": "7",
+   "comment": "",
+   "context": "{ | // DropItem: {RefItemID, count}. | DWORD dwRefItemID = pMsg->ReadForwardOnly<DWORD>(); | BYTE byCount = pMsg->ReadForwardOnly<BYTE>(); | const BYTE* pRefObj = | (const BYTE*)Ge"
+  },
+  {
+   "line": 719,
+   "case": "8",
+   "comment": "",
+   "context": "{ | // MoveToPlayer: the GM moves to the player of the name. | std::string strName; | *pMsg >> strName; | CGObjPC* pTarget = GetSingleton_CGame()->FindPCByName(strName.c_str()); | "
+  },
+  {
+   "line": 751,
+   "case": "10",
+   "comment": "",
+   "context": "{ | // SetGameTime: the hour goes to the shard manager. | BYTE byHour = pMsg->ReadForwardOnly<BYTE>(); | CMsg* pRelay = NewGMRelay(this, wCommand); | pRelay->WriteBytes(&byHour, 1)"
+  },
+  {
+   "line": 763,
+   "case": "12",
+   "comment": "",
+   "context": "GMSummonMonster(pMsg, this, pAck, wCommand, szLog, &cchLog, 1); | break; | case 13: | { | // BanPlayer: the player of the name is disconnected (reason 4). | std::string strName;"
+  },
+  {
+   "line": 766,
+   "case": "13",
+   "comment": "",
+   "context": "{ | // BanPlayer: the player of the name is disconnected (reason 4). | std::string strName; | *pMsg >> strName; | CGObjPC* pTarget = GetSingleton_CGame()->FindPCByName(strName.c_st"
+  },
+  {
+   "line": 785,
+   "case": "14",
+   "comment": "",
+   "context": "case 15: | GMSetBodyMode(this, pAck, wCommand, szLog, &cchLog); | break; | case 16: | { | // MoveTo: {region, position, world}."
+  },
+  {
+   "line": 786,
+   "case": "15",
+   "comment": "",
+   "context": "GMSetBodyMode(this, pAck, wCommand, szLog, &cchLog); | break; | case 16: | { | // MoveTo: {region, position, world}. | WORD wRegion;"
+  },
+  {
+   "line": 789,
+   "case": "16",
+   "comment": "",
+   "context": "{ | // MoveTo: {region, position, world}. | WORD wRegion; | GM_POS pos; | WORD wWorld; | *pMsg >> wRegion;"
+  },
+  {
+   "line": 820,
+   "case": "17",
+   "comment": "",
+   "context": "{ | // Recall User: {name (1 .. 19 characters), [region, position, world]}: the GM's place | // (or the one of the request) goes to the shard manager. | std::string strName; | *pMs"
+  },
+  {
+   "line": 853,
+   "case": "18",
+   "comment": "",
+   "context": "{ | // Recall Guild: the guild of the name is recalled to the GM's place by the shard | // manager. | std::string strName; | *pMsg >> strName; | void* pGuild = GetSingleton_CGuildM"
+  },
+  {
+   "line": 885,
+   "case": "19",
+   "comment": "",
+   "context": "{ | // {world, instance}: instance 0 creates an instance world of the GM, another one is | // entered. | WORD wWorld = pMsg->ReadForwardOnly<WORD>(); | WORD wInstance = pMsg->ReadF"
+  },
+  {
+   "line": 907,
+   "case": "20",
+   "comment": "",
+   "context": "{ | // KillMob: {game ID, BYTE}: a monster dies at once (BYTE set) or takes its HP from the | // GM. | DWORD dwGameID = pMsg->ReadForwardOnly<DWORD>(); | CGObj* pObj = CGame::FindO"
+  },
+  {
+   "line": 931,
+   "case": "21",
+   "comment": "",
+   "context": "{ | // A job of the event daemon from the request. | ED_Job* pJob = new ED_Job; | BOOL bRegistered = FALSE; | if (pJob->Read(pMsg)) | {"
+  },
+  {
+   "line": 955,
+   "case": "22",
+   "comment": "",
+   "context": "{ | std::string strName; | *pMsg >> strName; | GetSingleton_CEventDaemonMgr()->UnregisterJob(strName); | GMFormat(szLog, GM_LOG_SIZE, \"EventDaemon Unregistered: [%s]\", strName.c_st"
+  },
+  {
+   "line": 964,
+   "case": "25",
+   "comment": "",
+   "context": "case 26: | GMWho(pMsg, pAck, wCommand, szLog, &cchLog); | break; | case 27: | case 28: | case 29:"
+  },
+  {
+   "line": 965,
+   "case": "26",
+   "comment": "",
+   "context": "GMWho(pMsg, pAck, wCommand, szLog, &cchLog); | break; | case 27: | case 28: | case 29: | case 30:"
+  },
+  {
+   "line": 968,
+   "case": "27",
+   "comment": "",
+   "context": "case 28: | case 29: | case 30: | GMQuestCommand(this, pMsg, pAck, s_aQuestCommand[wCommand - 27]); | break; | case 31:"
+  },
+  {
+   "line": 969,
+   "case": "28",
+   "comment": "",
+   "context": "case 29: | case 30: | GMQuestCommand(this, pMsg, pAck, s_aQuestCommand[wCommand - 27]); | break; | case 31: | if (!GMMoveToNPC(pMsg, pAck, this, wCommand, &bAnswer))"
+  },
+  {
+   "line": 970,
+   "case": "29",
+   "comment": "",
+   "context": "case 30: | GMQuestCommand(this, pMsg, pAck, s_aQuestCommand[wCommand - 27]); | break; | case 31: | if (!GMMoveToNPC(pMsg, pAck, this, wCommand, &bAnswer)) | return;"
+  },
+  {
+   "line": 971,
+   "case": "30",
+   "comment": "",
+   "context": "GMQuestCommand(this, pMsg, pAck, s_aQuestCommand[wCommand - 27]); | break; | case 31: | if (!GMMoveToNPC(pMsg, pAck, this, wCommand, &bAnswer)) | return; | nEnd = GM_END_CHECK;"
+  },
+  {
+   "line": 974,
+   "case": "31",
+   "comment": "",
+   "context": "if (!GMMoveToNPC(pMsg, pAck, this, wCommand, &bAnswer)) | return; | nEnd = GM_END_CHECK; | break; | case 32: | {"
+  },
+  {
+   "line": 979,
+   "case": "32",
+   "comment": "",
+   "context": "{ | // The jobs 10, 11, 12 and 21 of the siege fortress manager. | BYTE byKind = pMsg->ReadForwardOnly<BYTE>(); | WriteResult(pAck, RunSiegeGMJob(pMsg, byKind) ? 1 : 2, wCommand); "
+  },
+  {
+   "line": 986,
+   "case": "33",
+   "comment": "",
+   "context": "{ | BYTE byValue = pMsg->ReadForwardOnly<BYTE>(); | CMsg* pRelay = NewGMRelay(this, wCommand); | pRelay->WriteBytes(&byValue, 1); | CMainProcess::SendToShardManager(pRelay); | Writ"
+  },
+  {
+   "line": 995,
+   "case": "38",
+   "comment": "",
+   "context": "{ | // DropRentItem: {rent code, count}: the item of the rent code (the hash map +0xB0C of | // the reference data) is dropped with its rent data. | std::string strRentCode; | BYTE"
+  },
+  {
+   "line": 1027,
+   "case": "42",
+   "comment": "",
+   "context": "GMSend34BB(pAck, wCommand, 0); | break; | case 43: | GMSend34BB(pAck, wCommand, 1); | break; | case 48:"
+  },
+  {
+   "line": 1030,
+   "case": "43",
+   "comment": "",
+   "context": "GMSend34BB(pAck, wCommand, 1); | break; | case 48: | { | // 0x74B0 {3, DWORD of the BYTE} to the shard manager. | BYTE byValue = 0;"
+  },
+  {
+   "line": 1033,
+   "case": "48",
+   "comment": "",
+   "context": "{ | // 0x74B0 {3, DWORD of the BYTE} to the shard manager. | BYTE byValue = 0; | *pMsg >> byValue; | DWORD dwValue = byValue; | CMsg* pShard = g_pBSNet->AllocMsg(FALSE);"
+  },
+  {
+   "line": 1048,
+   "case": "50",
+   "comment": "",
+   "context": "{ | // {kind, mode below 4, [BYTE for the kinds 6 / 7]}: 0x74D0 {3, kind, ...} to the shard | // manager; kind 6 adds the party ID (mode 1), the guild ID (mode 2) or the MaxLevel. "
+  },
+  {
+   "line": 1103,
+   "case": "55",
+   "comment": "",
+   "context": "{ | // {name}: sub_5F9A20 of the game world manager with the GM's world and JID. | std::string strName; | *pMsg >> strName; | GOBJ_POSITION pos; | DWORD dwWorldLayer = *(const DWOR"
+  }
+ ],
+ "cli_console_cmds_count": 151,
+ "cli_console_cmds": [
+  "/name",
+  "AddRallyPoint",
+  "AddWP",
+  "Add_TempPos",
+  "Ban",
+  "CF",
+  "CF_Clear",
+  "CHAMP",
+  "CM",
+  "CS",
+  "CWClear",
+  "CWGo",
+  "CWStop",
+  "Camera",
+  "CameraCol",
+  "Char",
+  "ChatClear",
+  "CheckEventGuideID",
+  "Clear",
+  "ClearEventGuideStatus",
+  "ClearScript",
+  "CompQ",
+  "Cursor",
+  "Day",
+  "DelWP",
+  "Dropper",
+  "DropperAll",
+  "Dump_Msg",
+  "EventGuideTest",
+  "EventOff",
+  "EventOn",
+  "FindUser",
+  "FlagWorld",
+  "Frame",
+  "GATE",
+  "GIANT",
+  "GMSkill",
+  "GNColor",
+  "GachaStart",
+  "GetCurPos",
+  "GetCurPos_Cam",
+  "GoTown",
+  "Ground",
+  "Hwanmode",
+  "ID",
+  "IDWrite",
+  "InitQ",
+  "Instance",
+  "Invincible",
+  "Invisible",
+  "IsAttack",
+  "Item",
+  "LieName",
+  "Liner_Clear",
+  "Liner_Draw",
+  "LoadMonster",
+  "Lod",
+  "MOB_CH_MANGNYANG",
+  "MSG",
+  "MSGID",
+  "MakeItem",
+  "MapObj",
+  "MobKill",
+  "MoveToNPC",
+  "MoveToUser",
+  "MsgShow",
+  "NULL",
+  "Night",
+  "Object_Ani",
+  "Object_Create",
+  "Object_Delete",
+  "PLOD",
+  "PosTo",
+  "PutGWndLogTop10",
+  "Rain",
+  "RealName",
+  "RecallGuild",
+  "RecallUser",
+  "Reg_Draw",
+  "RemoveQ",
+  "ResetQ",
+  "SF",
+  "SKILL_OP_HARMONY_A_01",
+  "SR_IMPLE_COMMAND_SIEGE_ENDREQ",
+  "SR_IMPLE_COMMAND_SIEGE_ENDTAX",
+  "SR_IMPLE_COMMAND_SIEGE_ENDWAR",
+  "SR_IMPLE_COMMAND_SIEGE_STARTREQ",
+  "SR_IMPLE_COMMAND_SIEGE_STARTTAX",
+  "SR_IMPLE_COMMAND_SIEGE_STARTWAR",
+  "SR_IMPLE_COMMAND_SIEGE_STRUCTURE_BUILD",
+  "SR_IMPLE_COMMAND_SIEGE_STRUCTURE_REPAIR",
+  "SR_IMPLE_COMMAND_SIEGE_STRUCTURE_UPGRADE",
+  "STRONG",
+  "ScreenShotFull",
+  "Script",
+  "Script_CW_Export",
+  "Script_Clear",
+  "Script_ErrMsg",
+  "Script_Object_Create",
+  "Script_Object_Del",
+  "Script_Release",
+  "Script_ReleaseDebug",
+  "Script_Show",
+  "SearchEventGuideID",
+  "SendMsg",
+  "SendNet",
+  "SetOptimizeCloth",
+  "SetSpeed",
+  "SetTime",
+  "ShowCLOD",
+  "ShowFunCLod",
+  "ShowWP",
+  "Siege",
+  "Sky",
+  "Snd",
+  "Snow",
+  "SpawnUnique_All",
+  "SpawnUnique_Loc",
+  "Stat",
+  "TextChat",
+  "Time",
+  "TimeOff",
+  "TimeOn",
+  "ToTown",
+  "TreeCtrl",
+  "UseSkill",
+  "VERIFY",
+  "WP",
+  "Warp",
+  "WearTakeOff",
+  "Window",
+  "Wire",
+  "WorldStatus",
+  "Zoe",
+  "Zoe2",
+  "Zoom",
+  "bansel",
+  "barena",
+  "batest",
+  "batest1",
+  "eventcardon",
+  "makeghostuser",
+  "makerentitem",
+  "roc",
+  "sethitpos",
+  "setservertime",
+  "showservertime",
+  "solo",
+  "soloposto",
+  "triggeraction",
+  "unlockservertime"
+ ],
+ "smc_plugin_details": {
+  "CAS": {
+   "opcodes": [
+    {
+     "name": "CAS_OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_QUERY_WAIT_LIST_REQ",
+     "opcode": "0X7413",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_QUERY_WAIT_LIST_ACK",
+     "opcode": "0XB413",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_UPDATE_ITEM_REQ",
+     "opcode": "0X3414",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_UPDATE_ITEM_NOTIFY",
+     "opcode": "0X3415",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_GMCALL_REQ",
+     "opcode": "0X7416",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_GMCALL_ACK",
+     "opcode": "0XB416",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_GMCALL_NOTIFY",
+     "opcode": "0X3417",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_SAVE_CHAT_LOG_REQ",
+     "opcode": "0X7418",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_SAVE_CHAT_LOG_ACK",
+     "opcode": "0XB418",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_SEARCH_REQ",
+     "opcode": "0X7419",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_SEARCH_ACK",
+     "opcode": "0XB419",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_STATISTICS_REQ",
+     "opcode": "0X741A",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_STATISTICS_ACK",
+     "opcode": "0XB41A",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_GMCALL_SEARCH_REQ",
+     "opcode": "0X741B",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_GMCALL_SEARCH_ACK",
+     "opcode": "0XB41B",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_RELAYED",
+     "opcode": "0XB203",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_CHAR_ONLINE_STATUS_REQ",
+     "opcode": "0X4009",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_CHAR_ONLINE_STATUS_ACK",
+     "opcode": "0X8009",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_ONLINE_CHAR_JID_REQ",
+     "opcode": "0X400A",
+     "file": "CASUtil.h"
+    },
+    {
+     "name": "CAS_OP_ONLINE_CHAR_JID_ACK",
+     "opcode": "0X800A",
+     "file": "CASUtil.h"
+    }
+   ],
+   "permissions": [
+    "CAS_SetItemUnable",
+    "CAS_Statistics"
+   ]
+  },
+  "Common": {
+   "opcodes": [],
+   "permissions": []
+  },
+  "ConcurrentUserLog": {
+   "opcodes": [
+    {
+     "name": "CUL_OP_QUERY_LOG",
+     "opcode": "0X7412",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "CUL_OP_QUERY_LOG_ACK",
+     "opcode": "0XB412",
+     "file": "MainWindow.h"
+    }
+   ],
+   "permissions": []
+  },
+  "IPBlock": {
+   "opcodes": [],
+   "permissions": []
+  },
+  "ModulePatch": {
+   "opcodes": [
+    {
+     "name": "RequestVersions",
+     "opcode": "0X7003",
+     "file": "ModulePatchWindow.cpp"
+    },
+    {
+     "name": "ReceivedVersions",
+     "opcode": "0XB003",
+     "file": "ModulePatchWindow.cpp"
+    },
+    {
+     "name": "Progress",
+     "opcode": "0X3101",
+     "file": "ModulePatchWindow.cpp"
+    },
+    {
+     "name": "FileStarted",
+     "opcode": "0X1004",
+     "file": "ModulePatchWindow.cpp"
+    }
+   ],
+   "permissions": []
+  },
+  "Notice": {
+   "opcodes": [
+    {
+     "name": "NOTICE_OP_QUERY_ARTICLE_REQ",
+     "opcode": "0X7206",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "NOTICE_OP_ADD_ARTICLE_REQ",
+     "opcode": "0X7207",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "NOTICE_OP_DELETE_ARTICLE_REQ",
+     "opcode": "0X7208",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "NOTICE_OP_EDIT_ARTICLE_REQ",
+     "opcode": "0X7209",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "NOTICE_OP_QUERY_ARTICLE_ACK",
+     "opcode": "0XB206",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "NOTICE_OP_ADD_ARTICLE_ACK",
+     "opcode": "0XB207",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "NOTICE_OP_DELETE_ARTICLE_ACK",
+     "opcode": "0XB208",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "NOTICE_OP_EDIT_ARTICLE_ACK",
+     "opcode": "0XB209",
+     "file": "MainWindow.h"
+    }
+   ],
+   "permissions": []
+  },
+  "SR_Notice": {
+   "opcodes": [
+    {
+     "name": "SR_NOTICE_OP_RELAY_REQ",
+     "opcode": "0X7203",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "SR_NOTICE_OP_NOTICE_REQ",
+     "opcode": "0X4004",
+     "file": "MainWindow.h"
+    },
+    {
+     "name": "SR_NOTICE_OP_NOTICE_ACK",
+     "opcode": "0X8004",
+     "file": "MainWindow.h"
+    }
+   ],
+   "permissions": []
+  },
+  "SR_Scheduler": {
+   "opcodes": [
+    {
+     "name": "SH_OP_SCHEDULE_INIT",
+     "opcode": "0X4019",
+     "file": "ScheduleData.h"
+    },
+    {
+     "name": "SH_OP_SCHEDULE_DEFINE",
+     "opcode": "0X401A",
+     "file": "ScheduleData.h"
+    },
+    {
+     "name": "SH_OP_SCHEDULE_CHANGE",
+     "opcode": "0X401B",
+     "file": "ScheduleData.h"
+    },
+    {
+     "name": "SH_OP_SCHEDULE_LOG",
+     "opcode": "0X4020",
+     "file": "ScheduleData.h"
+    },
+    {
+     "name": "SH_OP_SCHEDULE_INIT_ACK",
+     "opcode": "0X8019",
+     "file": "ScheduleData.h"
+    },
+    {
+     "name": "SH_OP_SCHEDULE_DEFINE_ACK",
+     "opcode": "0X801A",
+     "file": "ScheduleData.h"
+    },
+    {
+     "name": "SH_OP_SCHEDULE_CHANGE_ACK",
+     "opcode": "0X801B",
+     "file": "ScheduleData.h"
+    },
+    {
+     "name": "SH_OP_SCHEDULE_LOG_ACK",
+     "opcode": "0X8020",
+     "file": "ScheduleData.h"
+    }
+   ],
+   "permissions": []
+  },
+  "SR_Statistics": {
+   "opcodes": [],
+   "permissions": [
+    "Shard_Statistics"
+   ]
+  },
+  "SR_UserData": {
+   "opcodes": [
+    {
+     "name": "UD_RELAY",
+     "opcode": "0X7203",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_ITEM_LOG_REQUEST",
+     "opcode": "0X4001",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_CHARACTER_REQUEST",
+     "opcode": "0X4002",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_USER_REQUEST",
+     "opcode": "0X4008",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_RANKING_REQUEST",
+     "opcode": "0X400C",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_SIEGE_REQUEST",
+     "opcode": "0X4010",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_CHARACTER_RESPONSE",
+     "opcode": "0X8002",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_USER_RESPONSE",
+     "opcode": "0X8008",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_RANKING_RESPONSE",
+     "opcode": "0X800C",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_SIEGE_RESPONSE",
+     "opcode": "0X8010",
+     "file": "UserDataUtil.h"
+    },
+    {
+     "name": "UD_BODY_STATE",
+     "opcode": "0XB203",
+     "file": "UserDataUtil.h"
+    }
+   ],
+   "permissions": []
+  },
+  "SR_UserEdit": {
+   "opcodes": [
+    {
+     "name": "OP_QUERY_ACCOUNT",
+     "opcode": "0X7411",
+     "file": "CharNameChangeWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "CharNameChangeWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "CharNameChangeWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "CharPKWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "CharPKWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "CharPositionWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "CharPositionWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "CharTrijobWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "CharTrijobWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "GuildMemberNickWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "GuildMemberNickWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "GuildWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "GuildWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_REPLY",
+     "opcode": "0X8007",
+     "file": "MainWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_ACK",
+     "opcode": "0XB203",
+     "file": "MainWindow.cpp"
+    },
+    {
+     "name": "OP_ACCOUNT_REPLY",
+     "opcode": "0XB411",
+     "file": "MainWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "TrainingCampMemberWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "TrainingCampMemberWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "TrainingCampWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "TrainingCampWindow.cpp"
+    },
+    {
+     "name": "OP_RELAY_TO_BODY",
+     "opcode": "0X7203",
+     "file": "TrijobNickWindow.cpp"
+    },
+    {
+     "name": "OP_EDIT_CHARACTER",
+     "opcode": "0X4007",
+     "file": "TrijobNickWindow.cpp"
+    }
+   ],
+   "permissions": []
+  },
+  "SR_UserLog": {
+   "opcodes": [],
+   "permissions": []
+  },
+  "SR_UserPunishment": {
+   "opcodes": [
+    {
+     "name": "UP_MAIL_TEXT_SIZE",
+     "opcode": "0XC800",
+     "file": "PunishmentMail.cpp"
+    },
+    {
+     "name": "UP_OP_QUERY_PUNISHMENT_REQ",
+     "opcode": "0X7407",
+     "file": "PunishmentWindow.h"
+    },
+    {
+     "name": "UP_OP_PUNISHMENT_JOB_REQ",
+     "opcode": "0X7408",
+     "file": "PunishmentWindow.h"
+    },
+    {
+     "name": "UP_OP_QUERY_PUNISHMENT_ACK",
+     "opcode": "0XB407",
+     "file": "PunishmentWindow.h"
+    },
+    {
+     "name": "UP_OP_PUNISHMENT_JOB_ACK",
+     "opcode": "0XB408",
+     "file": "PunishmentWindow.h"
+    },
+    {
+     "name": "UP_OP_QUERY_ACCOUNT_REQ",
+     "opcode": "0X7405",
+     "file": "UserListWindow.h"
+    },
+    {
+     "name": "UP_OP_QUERY_ACCOUNT_ACK",
+     "opcode": "0XB406",
+     "file": "UserListWindow.h"
+    }
+   ],
+   "permissions": [
+    "Punishment"
+   ]
+  },
+  "Security": {
+   "opcodes": [
+    {
+     "name": "SEC_OP_ADD_DESC_REQ",
+     "opcode": "0X7300",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_DELETE_DESC_REQ",
+     "opcode": "0X7301",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_ADD_ASSIGN_REQ",
+     "opcode": "0X7304",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_DELETE_ASSIGN_REQ",
+     "opcode": "0X7305",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_MODIFY_DESC_REQ",
+     "opcode": "0X7307",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_ADD_DESC_ACK",
+     "opcode": "0XB300",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_DELETE_DESC_ACK",
+     "opcode": "0XB301",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_ADD_GROUP_ACK",
+     "opcode": "0XB302",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_DELETE_GROUP_ACK",
+     "opcode": "0XB303",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_ADD_ASSIGN_ACK",
+     "opcode": "0XB304",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_DELETE_ASSIGN_ACK",
+     "opcode": "0XB305",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_MODIFY_DESC_ACK",
+     "opcode": "0XB307",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_SECURITY_DATA",
+     "opcode": "0X3306",
+     "file": "SecurityDescriptionWindow.h"
+    },
+    {
+     "name": "SEC_OP_QUERY_USER_REQ",
+     "opcode": "0X7400",
+     "file": "UserSecurityGroupWindow.h"
+    },
+    {
+     "name": "SEC_OP_ADD_USER_REQ",
+     "opcode": "0X7401",
+     "file": "UserSecurityGroupWindow.h"
+    },
+    {
+     "name": "SEC_OP_DELETE_USER_REQ",
+     "opcode": "0X7402",
+     "file": "UserSecurityGroupWindow.h"
+    },
+    {
+     "name": "SEC_OP_MODIFY_USER_REQ",
+     "opcode": "0X7403",
+     "file": "UserSecurityGroupWindow.h"
+    },
+    {
+     "name": "SEC_OP_QUERY_USER_ACK",
+     "opcode": "0XB400",
+     "file": "UserSecurityGroupWindow.h"
+    },
+    {
+     "name": "SEC_OP_ADD_USER_ACK",
+     "opcode": "0XB401",
+     "file": "UserSecurityGroupWindow.h"
+    },
+    {
+     "name": "SEC_OP_DELETE_USER_ACK",
+     "opcode": "0XB402",
+     "file": "UserSecurityGroupWindow.h"
+    },
+    {
+     "name": "SEC_OP_MODIFY_USER_ACK",
+     "opcode": "0XB403",
+     "file": "UserSecurityGroupWindow.h"
+    }
+   ],
+   "permissions": []
+  },
+  "ServerControl": {
+   "opcodes": [
+    {
+     "name": "ARCH_TIMER_ID",
+     "opcode": "0X1001",
+     "file": "ArchitectureView.cpp"
+    },
+    {
+     "name": "SC_OP_FACULTY_REQ",
+     "opcode": "0X7005",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_LAUNCH_REQ",
+     "opcode": "0X7006",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SHUTDOWN_REQ",
+     "opcode": "0X7007",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SERVICE_REQ",
+     "opcode": "0X7008",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_MACHINE_STATUS_REQ",
+     "opcode": "0X7009",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_CHANGE_SHARD_DATA_REQ",
+     "opcode": "0X7010",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SET_SHARD_SERVICE_REQ",
+     "opcode": "0X7011",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_QUERY_SHARD_SERVICE_REQ",
+     "opcode": "0X7012",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_REFRESH_ARTICLE_REQ",
+     "opcode": "0X7202",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_REFRESH_FRANCHISE_IP_REQ",
+     "opcode": "0X7205",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SHUTDOWN_SAVE_REQ",
+     "opcode": "0X7308",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SUSPECTED_USER_REQ",
+     "opcode": "0X4014",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SERVER_STATUS",
+     "opcode": "0X2005",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_FACULTY_ACK",
+     "opcode": "0XB005",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_LAUNCH_ACK",
+     "opcode": "0XB006",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SHUTDOWN_ACK",
+     "opcode": "0XB007",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SERVICE_ACK",
+     "opcode": "0XB008",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_MACHINE_STATUS_ACK",
+     "opcode": "0XB009",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_CHANGE_SHARD_DATA_ACK",
+     "opcode": "0XB010",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SET_SHARD_SERVICE_ACK",
+     "opcode": "0XB011",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_QUERY_SHARD_SERVICE_ACK",
+     "opcode": "0XB012",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_REFRESH_ARTICLE_ACK",
+     "opcode": "0XB202",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_REFRESH_FRANCHISE_IP_ACK",
+     "opcode": "0XB205",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SHUTDOWN_SAVE_ACK",
+     "opcode": "0XB308",
+     "file": "ServerControlWindow.h"
+    },
+    {
+     "name": "SC_OP_SUSPECTED_USER_ACK",
+     "opcode": "0X8014",
+     "file": "ServerControlWindow.h"
+    }
+   ],
+   "permissions": [
+    "Change Shard Data",
+    "Change Shard ServiceType",
+    "Detail_Statistics",
+    "Refresh Franchise IP",
+    "ServerProcess_All",
+    "ServerProcess_Launch_Shutdown",
+    "Service_Start_Stop"
+   ]
+  },
+  "UserControl": {
+   "opcodes": [
+    {
+     "name": "UC_OP_QUERY_USER_REQ",
+     "opcode": "0X7200",
+     "file": "UserControlWindow.h"
+    },
+    {
+     "name": "UC_OP_BAN_USER_REQ",
+     "opcode": "0X7201",
+     "file": "UserControlWindow.h"
+    },
+    {
+     "name": "UC_OP_QUERY_USER_ACK",
+     "opcode": "0XB200",
+     "file": "UserControlWindow.h"
+    },
+    {
+     "name": "UC_OP_BAN_USER_ACK",
+     "opcode": "0XB201",
+     "file": "UserControlWindow.h"
+    },
+    {
+     "name": "UC_OP_IGNORED",
+     "opcode": "0XB41D",
+     "file": "UserControlWindow.h"
+    }
+   ],
+   "permissions": [
+    "ConcurrentUser_BAN"
+   ]
+  },
+  "UserStatistics": {
+   "opcodes": [],
+   "permissions": [
+    "Detail_Statistics"
+   ]
+  }
+ }
+}

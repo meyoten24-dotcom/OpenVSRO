@@ -18,9 +18,13 @@
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\LoginDlg.cpp"><Filter>SMC</Filter></ClCompile>
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\LogWindow.cpp"><Filter>SMC</Filter></ClCompile>
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\ServerArchitecture.cpp"><Filter>SMC</Filter></ClCompile>
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMAuditLog.cpp"><Filter>SMC</Filter></ClCompile>
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMCSetting.cpp"><Filter>SMC</Filter></ClCompile>
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMDashboardView.cpp"><Filter>SMC</Filter></ClCompile>
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNavSidebar.cpp"><Filter>SMC</Filter></ClCompile>
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNet.cpp"><Filter>SMC</Filter></ClCompile>
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMProcess.cpp"><Filter>SMC</Filter></ClCompile>
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMTheme.cpp"><Filter>SMC</Filter></ClCompile>
     <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\WinMain.cpp"><Filter>SMC</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -37,8 +41,12 @@
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\LogWindow.h"><Filter>SMC</Filter></ClInclude>
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\resource.h"><Filter>SMC</Filter></ClInclude>
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\ServerArchitecture.h"><Filter>SMC</Filter></ClInclude>
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMAuditLog.h"><Filter>SMC</Filter></ClInclude>
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMDashboardView.h"><Filter>SMC</Filter></ClInclude>
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNavSidebar.h"><Filter>SMC</Filter></ClInclude>
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMNet.h"><Filter>SMC</Filter></ClInclude>
     <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMProcess.h"><Filter>SMC</Filter></ClInclude>
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMTheme.h"><Filter>SMC</Filter></ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\JMX_CommonServers\Tools\ServiceManager\SMC\SMC.rc"><Filter>SMC</Filter></None>

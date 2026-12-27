@@ -1,0 +1,1326 @@
+{
+ "JMX_CommonServers/CertificationServer": [
+  {
+   "opcode": "CERT_MSG_SHARD_UPDATE_REQ",
+   "handler": "&CCertificationMainProcess::OnMsg_6310",
+   "file": "JMX_CommonServers/CertificationServer/CertificationMainProcess.cpp"
+  },
+  {
+   "opcode": "CERT_MSG_RELAY_NO_REPLY",
+   "handler": "&CCertificationMainProcess::OnMsg_631C",
+   "file": "JMX_CommonServers/CertificationServer/CertificationMainProcess.cpp"
+  }
+ ],
+ "JMX_CommonServers/GlobalManager": [
+  {
+   "opcode": "0x620C",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/Billing/StandardBillingMgr.cpp"
+  },
+  {
+   "opcode": "0x6201",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/Billing/StandardBillingMgr.cpp"
+  },
+  {
+   "opcode": "0x6202",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/Billing/StandardBillingMgr.cpp"
+  },
+  {
+   "opcode": "0x6900",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/Billing/StandardBillingMgr.cpp"
+  },
+  {
+   "opcode": "0x6904",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/Billing/StandardBillingMgr.cpp"
+  },
+  {
+   "opcode": "GM_MSG_USER_LOGIN_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6201",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_USER_CHECK_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6200",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_USER_LOGOUT_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6202",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHECK_CHAR_NAME_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620B",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_MODULE_VERSION_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6306",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_SHARD_USERS_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620C",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xAA00",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_AA00",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHAR_CREATE_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620E",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHAR_DELETE_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620F",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHAR_RENAME_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6210",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_BILLING_6900_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6900",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6901",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6901",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA902",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A902",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA903",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A903",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_BILLING_6904_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6904",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA905",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A905",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_PUNISHMENT_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6318",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA317",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A317",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_VALIDATION_FAILED_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6111",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_VALIDATION_PASSED_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6112",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_SILK_HISTORY_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_631A",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_SILK_HISTORY_PARAM",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A31C",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_PLAYTIME_RESTART",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_2320",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_BROADCAST_TO_SHARDS",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_2327",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6318",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6902",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6903",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6905",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6A00",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA317",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA902",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA111",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA112",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6319",
+   "handler": "&CGlobalManagerSlave::OnMsg_6319",
+   "file": "JMX_CommonServers/GlobalManager/GlobalManagerSlave.cpp"
+  },
+  {
+   "opcode": "0x8004",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x8001",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x800E",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x8002",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x8005",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x8008",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x800C",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x8010",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x8007",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x8009",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x800A",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerLog.cpp"
+  },
+  {
+   "opcode": "0x620D",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6300",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6301",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6302",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x631D",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6303",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6304",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6307",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6308",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6312",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  },
+  {
+   "opcode": "0x6310",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GlobalManager/ServiceManagerProcess.cpp"
+  }
+ ],
+ "JMX_CommonServers/GatewayServer": [
+  {
+   "opcode": "0x1001",
+   "handler": "&CGatewayMainProcess::OnSessionCreated",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "0x1002",
+   "handler": "&CGatewayMainProcess::OnSessionLost",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_VERSION_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6100",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_SHARD_LIST_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6101",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_LOGIN_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6102",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_FIND_USER_ACK",
+   "handler": "&CGatewayMainProcess::OnMsg_A200",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_LOGIN_GRANTED_ACK",
+   "handler": "&CGatewayMainProcess::OnMsg_A203",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_MODULE_VERSION_ACK",
+   "handler": "&CGatewayMainProcess::OnMsg_A306",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_RELOAD_ARTICLE_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6307",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_NOTICE_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6104",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_SHARD_USERS",
+   "handler": "&CGatewayMainProcess::OnMsg_6105",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_PATCH_DONE_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6308",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_SHARD_SERVICE_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6312",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_FARM_MANAGER_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6106",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_IBUV_ACK",
+   "handler": "&CGatewayMainProcess::OnMsg_A321",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_IBUV_ANSWER_REQ",
+   "handler": "&CGatewayMainProcess::OnMsg_6323",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_VALIDATION_FAIL_ACK",
+   "handler": "&CGatewayMainProcess::OnMsg_A111",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "GATEWAY_MSG_VALIDATION_OK_ACK",
+   "handler": "&CGatewayMainProcess::OnMsg_A112",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2001",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2002",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/GatewayServer/GatewayMainProcess.cpp"
+  },
+  {
+   "opcode": "IBUV_MSG_IMAGE_REQ",
+   "handler": "&CIBUVProcess::OnMsg_6321",
+   "file": "JMX_CommonServers/GatewayServer/IBUVProcess.cpp"
+  }
+ ],
+ "JMX_CommonServers/DownloadServer": [
+  {
+   "opcode": "DOWNLOAD_MSG_MODULE_VERSION_ACK",
+   "handler": "&CDownloadServerMainProcess::OnMsg_A306",
+   "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.cpp"
+  },
+  {
+   "opcode": "DOWNLOAD_MSG_PATCH_RELAY_REQ",
+   "handler": "&CDownloadServerMainProcess::OnMsg_6305",
+   "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.cpp"
+  },
+  {
+   "opcode": "DOWNLOAD_MSG_PATCH_DONE_REQ",
+   "handler": "&CDownloadServerMainProcess::OnMsg_6308",
+   "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2001",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2002",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/DownloadServer/DownloadServerMainProcess.cpp"
+  }
+ ],
+ "JMX_CommonServers/FarmManager": [],
+ "JMX_CommonServers/MachineManager": [
+  {
+   "opcode": "MACHINE_MSG_START_PROCESS_REQ",
+   "handler": "&CMachineManagerMainProcess::OnMsg_6301",
+   "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "MACHINE_MSG_STOP_PROCESS_REQ",
+   "handler": "&CMachineManagerMainProcess::OnMsg_6302",
+   "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "MACHINE_MSG_PERF_STATS_REQ",
+   "handler": "&CMachineManagerMainProcess::OnMsg_6304",
+   "file": "JMX_CommonServers/MachineManager/MachineManagerMainProcess.cpp"
+  }
+ ],
+ "JMX_CommonServers/AgentServer": [
+  {
+   "opcode": "AGENT_MSG_TOKEN_REQ",
+   "handler": "&CAgentMainProcess::OnMsg_6203",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_LOGIN_REQ",
+   "handler": "&CAgentMainProcess::OnMsg_6103",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_USER_LOGIN_ACK",
+   "handler": "&CAgentMainProcess::OnMsg_A201",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_SHARD_LOGIN_ACK",
+   "handler": "&CAgentMainProcess::OnMsg_A204",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_USER_LOGOUT_ACK",
+   "handler": "&CAgentMainProcess::OnMsg_A202",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_SHARD_LOGOUT_ACK",
+   "handler": "&CAgentMainProcess::OnMsg_A205",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_KICK_USERS",
+   "handler": "&CAgentMainProcess::OnMsg_2206",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_MOVE_USER_REQ",
+   "handler": "&CAgentMainProcess::OnMsg_6207",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_MOVE_TARGET_ACK",
+   "handler": "&CAgentMainProcess::OnMsg_A208",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_RELAY_TO_CLIENT",
+   "handler": "&CAgentMainProcess::OnMsg_2209",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_RELAY_TO_SESSIONS",
+   "handler": "&CAgentMainProcess::OnMsg_220A",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_RELAY_MULTI_DATA",
+   "handler": "&CAgentMainProcess::OnMsg_220E",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_RELAY_MULTI_LIST",
+   "handler": "&CAgentMainProcess::OnMsg_220F",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_BAN_USER_REQ",
+   "handler": "&CAgentMainProcess::OnMsg_620D",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_BILLING_NOTICE_REQ",
+   "handler": "&CAgentMainProcess::OnMsg_6902",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_BILLING_BAN_REQ",
+   "handler": "&CAgentMainProcess::OnMsg_6905",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "AGENT_MSG_XTRAP",
+   "handler": "&CAgentMainProcess::OnMsg_2113",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2001",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2002",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2110",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x2113",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6103",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6110",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6314",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6316",
+   "handler": "switch-case",
+   "file": "JMX_CommonServers/AgentServer/AgentMainProcess.cpp"
+  }
+ ],
+ "SilkroadOnline/Server/SR_ShardManager": [
+  {
+   "opcode": "CREST_MSG_UPLOAD",
+   "handler": "&CCrestUploader::OnMsg_380E",
+   "file": "SilkroadOnline/Server/SR_ShardManager/CrestUploader.cpp"
+  },
+  {
+   "opcode": "h.wOpcode",
+   "handler": "h.pfn",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "h.wOpcode",
+   "handler": "&CServerProcessMain::OnMsg_2002",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x6900",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x6318",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x631A",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x620C",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x620E",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x620F",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x6210",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x7110",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x7112",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x706D",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x7D1B",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x702E",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x7030",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x751A",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x747E",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "0x7302",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_ShardManager/MainProcessRelay.cpp"
+  },
+  {
+   "opcode": "ONE_BY_ONE_MSG_REQUEST",
+   "handler": "&COneByOneProcessor::OnMsg_791F",
+   "file": "SilkroadOnline/Server/SR_ShardManager/OneByOneProcessorMain.cpp"
+  },
+  {
+   "opcode": "ONE_BY_ONE_MSG_RESULT",
+   "handler": "&COneByOneProcessor::OnMsg_B91F",
+   "file": "SilkroadOnline/Server/SR_ShardManager/OneByOneProcessorMain.cpp"
+  },
+  {
+   "opcode": "SHARD_MAINTAINER_MSG",
+   "handler": "&CShardMaintainer::OnMsg_380E",
+   "file": "SilkroadOnline/Server/SR_ShardManager/ShardMaintainer.cpp"
+  }
+ ],
+ "SilkroadOnline/Server/SR_GameServer": [
+  {
+   "opcode": "0x6572",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x6872",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x667A",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x6275",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x6573",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x7073",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x7A62",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x6870",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x6D70",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GItemEquip.cpp"
+  },
+  {
+   "opcode": "0x7034",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x7045",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x7046",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x7074",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x70C5",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x7155",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x7158",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x70EA",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/GObjPC.cpp"
+  },
+  {
+   "opcode": "0x3122",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3167",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x34B1",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x34BA",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x34BB",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x34D2",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x34F2",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x34FE",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3542",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3809",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3833",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x385F",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3864",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x38E9",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x38F5",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3908",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3B07",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3C01",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3C03",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3C04",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3C15",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3C80",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3C90",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3C92",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3CC3",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3CDE",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x3CE8",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x74B7",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x74D1",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x780B",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x7C00",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x7C85",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB11B",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB4B0",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB4D0",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB808",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB866",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB8F7",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xBB06",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xBC14",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xBC80",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xBC10",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xBCDC",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xBCE6",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xBD1B",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xAA00",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x300C",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB010",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x7025",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB025",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0xB832",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Game.cpp"
+  },
+  {
+   "opcode": "0x4C0D",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Guild.cpp"
+  },
+  {
+   "opcode": "0x4C1E",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Guild.cpp"
+  },
+  {
+   "opcode": "0x4C2F",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Guild.cpp"
+  },
+  {
+   "opcode": "0x4C4A",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/Guild.cpp"
+  },
+  {
+   "opcode": "g_aMainProcessHandler[i].wOpcode",
+   "handler": "g_aMainProcessHandler[i].pfn",
+   "file": "SilkroadOnline/Server/SR_GameServer/MainProcess.cpp"
+  },
+  {
+   "opcode": "0x350D",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0x3510",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB506",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB50B",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB508",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB509",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB50A",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB50C",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB50E",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0x350D",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0x3510",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB508",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB50B",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB50E",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB509",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB50A",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0xB506",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/OpenMarketMgr.cpp"
+  },
+  {
+   "opcode": "0x1811",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/TradeMgr.cpp"
+  },
+  {
+   "opcode": "0x1828",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/TradeMgr.cpp"
+  },
+  {
+   "opcode": "0x182B",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/TradeMgr.cpp"
+  },
+  {
+   "opcode": "0x182C",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/TradeMgr.cpp"
+  },
+  {
+   "opcode": "0x1840",
+   "handler": "switch-case",
+   "file": "SilkroadOnline/Server/SR_GameServer/TradeMgr.cpp"
+  }
+ ],
+ "JMX_ServerFramework/ServerFramework": [
+  {
+   "opcode": "SERVER_MSG_TIMER_TICK",
+   "handler": "&CServerProcessBase::OnTimerTick",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcess.cpp"
+  },
+  {
+   "opcode": "SERVER_MSG_RELAY_ACK",
+   "handler": "&CServerProcessBase::OnMsg_A008",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcess.cpp"
+  },
+  {
+   "opcode": "SERVER_MSG_RELAY_REQ",
+   "handler": "&CServerProcessBase::OnMsg_6008",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcess.cpp"
+  },
+  {
+   "opcode": "SERVER_MSG_OVERLAP_JOB_ACK",
+   "handler": "&CServerProcessBase::OnMsg_A009",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcess.cpp"
+  },
+  {
+   "opcode": "WORD wOpcode",
+   "handler": "PFN_MSG_HANDLER pfnHandler",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcess.cpp"
+  },
+  {
+   "opcode": "SERVER_MSG_OVERLAP_JOB_REQ",
+   "handler": "&CServerProcessOverlap::OnMsg_6009",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcess.cpp"
+  },
+  {
+   "opcode": "SESSION_EVENT_CONNECTED",
+   "handler": "&CServerProcessMain::OnSessionCreated",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "SESSION_EVENT_HANDSHAKED",
+   "handler": "&CServerProcessMain::OnSessionHandshaked",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "SESSION_EVENT_CLOSED",
+   "handler": "&CServerProcessMain::OnSessionLost",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "SESSION_EVENT_FILE_PROGRESS",
+   "handler": "&CServerProcessMain::OnMsg_1004",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "SESSION_EVENT_FILE_DONE",
+   "handler": "&CServerProcessMain::OnMsg_1005",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "SESSION_EVENT_FILE_FAILED",
+   "handler": "&CServerProcessMain::OnMsg_1006",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x2001",
+   "handler": "&CServerProcessMain::OnMsg_2001",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x2002",
+   "handler": "&CServerProcessMain::OnMsg_2002",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x6003",
+   "handler": "&CServerProcessMain::OnMsg_6003",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0xA003",
+   "handler": "&CServerProcessMain::OnMsg_A003",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "FILETRANS_OPCODE_REQ",
+   "handler": "&CServerProcessMain::OnMsg_6004",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "FILETRANS_OPCODE_ACK",
+   "handler": "&CServerProcessMain::OnMsg_A004",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "SERVER_STATUS_OPCODE",
+   "handler": "&CServerProcessMain::OnMsg_2005",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x6005",
+   "handler": "&CServerProcessMain::OnMsg_6005",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x6006",
+   "handler": "&CServerProcessMain::OnMsg_6006",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0xA006",
+   "handler": "&CServerProcessMain::OnMsg_A006",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x6300",
+   "handler": "&CServerProcessMain::OnMsg_6300",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x6303",
+   "handler": "&CServerProcessMain::OnMsg_6303",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "MASSIVE_MSG_OPCODE",
+   "handler": "&CServerProcessMain::OnMsg_600D",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x2311",
+   "handler": "&CServerProcessMain::OnMsg_2311",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  },
+  {
+   "opcode": "0x631D",
+   "handler": "&CServerProcessMain::OnMsg_631D",
+   "file": "JMX_ServerFramework/ServerFramework/ServerProcessMain.cpp"
+  }
+ ]
+}

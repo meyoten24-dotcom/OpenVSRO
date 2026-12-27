@@ -2937,6 +2937,10 @@ SMC = files(r"""
     JMX_CommonServers\Tools\ServiceManager\SMC\SMNet.cpp
     JMX_CommonServers\Tools\ServiceManager\SMC\SMProcess.cpp
     JMX_CommonServers\Tools\ServiceManager\SMC\ServerArchitecture.cpp
+    JMX_CommonServers\Tools\ServiceManager\SMC\SMTheme.cpp
+    JMX_CommonServers\Tools\ServiceManager\SMC\SMAuditLog.cpp
+    JMX_CommonServers\Tools\ServiceManager\SMC\SMNavSidebar.cpp
+    JMX_CommonServers\Tools\ServiceManager\SMC\SMDashboardView.cpp
     JMX_CommonServers\Tools\ServiceManager\SMC\FrameWindow.cpp
     JMX_CommonServers\Tools\ServiceManager\Framework\TabWindow.cpp
     JMX_CommonServers\Tools\ServiceManager\SMC\LogWindow.cpp

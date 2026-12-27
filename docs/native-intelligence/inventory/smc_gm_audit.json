@@ -1,0 +1,742 @@
+{
+ "plugins": [
+  {
+   "plugin": "CAS",
+   "file_count": 22,
+   "tab_names": [
+    "CAS"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [
+    "0xFFFF"
+   ],
+   "permissions": [
+    "CAS_SetItemUnable",
+    "CAS_Statistics"
+   ],
+   "classes": [
+    "CCAS : ISMPlugin",
+    "CDirectGMCallWindow : ServerFramework::CWin32Dialog",
+    "CGMCallDlg : ServerFramework::CWin32Dialog",
+    "CGMCallManager : CGMCallManagerRegistration",
+    "CGMCallSearchWindow : ServerFramework::CWin32Dialog",
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CProcessWindow : ServerFramework::CWin32Dialog",
+    "CSearchWindow : ServerFramework::CWin32Dialog",
+    "CStatisticsWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    ");\n            break;\n        case CAS_UPDATE_CATEGORY:\n            strText.assign(",
+    ");\n            break;\n        case CAS_UPDATE_DROP_CHARGE:\n            strText.assign(",
+    ");\n            break;\n        case CAS_UPDATE_PROCESSED:\n            strText.assign(",
+    ");\n            break;\n        case CAS_UPDATE_TAKE_CHARGE:\n            strText.assign(",
+    ");\n            break;\n        case CAS_UPDATE_UNABLE:\n            strText.assign(",
+    ");\n    ListView_InsertColumnA_2(m_hList, PR_COLUMN_SERIAL, ",
+    ", 100, 0);\n        ListView_InsertColumnA_2(m_hList, m_nColumns++, ",
+    ", 100, 0);\n        break;\n    case ST_KIND_BY_HOUR:\n        ListView_InsertColumnA_2(m_hList, m_nColumns++, ",
+    ", 100, 0);\n        return;\n    default:\n        return;\n    }\n    ListView_InsertColumnA_2(m_hList, m_nColumns++, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hList, m_nColumns++, "
+   ]
+  },
+  {
+   "plugin": "Common",
+   "file_count": 13,
+   "tab_names": [],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CScopedFaceFont : ServerFramework::CGdiScopedObject",
+    "CTabWindow : ServerFramework::CWindowBase"
+   ],
+   "sql_refs": []
+  },
+  {
+   "plugin": "ConcurrentUserLog",
+   "file_count": 6,
+   "tab_names": [
+    "ConcurrentUserLog"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CConcurrentUserLog : ISMPlugin",
+    "CMainWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    ", CUL_WIDTH_TIME, 0);\n        ListView_InsertColumnA_2(m_hList, m_nColumns++, ",
+    ", CUL_WIDTH_TIME, 0);\n    ListView_InsertColumnA_2(m_hList, m_nColumns++, "
+   ]
+  },
+  {
+   "plugin": "IPBlock",
+   "file_count": 10,
+   "tab_names": [
+    "Login IP"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CInsertIPDlg : ServerFramework::CWin32Dialog",
+    "CLoginIP : ISMPlugin",
+    "CMainWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    " dialog and its range checks; adds nothing.\n    void InsertIP();\n    // 0x10002B90 (not referenced): the ",
+    ", 0x50020201, 7, 7, 29, 12\nEND\n\nLANGUAGE 0x12, 0x01\nIDD_INSERT_IP DIALOGEX 0, 0, 171, 210\nSTYLE 0x80C000C0\nCAPTION ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hList, IPBLOCK_COLUMN_ISSUE_DATE, ",
+    ", 120, 0);\n    ListView_InsertColumnA_2(m_hList, IPBLOCK_COLUMN_GM, ",
+    ", 120, 0);\n    ListView_InsertColumnA_2(m_hList, IPBLOCK_COLUMN_IP_END, ",
+    ", 130, 0);\n    ListView_InsertColumnA_2(m_hList, IPBLOCK_COLUMN_ISP_NAME, ",
+    ", 160, 0);\n    ListView_InsertColumnA_2(m_hList, IPBLOCK_COLUMN_DESCRIPTION, ",
+    ", 60, 0);\n    ListView_InsertColumnA_2(m_hList, IPBLOCK_COLUMN_IP_BEGIN, ",
+    "InsertIPDlg.h"
+   ]
+  },
+  {
+   "plugin": "ModulePatch",
+   "file_count": 23,
+   "tab_names": [],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CModulePatch : ISMPlugin",
+    "CModulePatchWindow : ServerFramework::CWindowBase",
+    "CModuleTreeWindow : ServerFramework::CWindowBase",
+    "CModuleVersionFileDirectoryWindow : ServerFramework::CWindowBase",
+    "CModuleVersionFileGroupListWindow : ServerFramework::CWindowBase",
+    "CModuleVersionFileListWindow : ServerFramework::CWindowBase",
+    "CWin32Control_Static : ServerFramework::CWin32Control_Base"
+   ],
+   "sql_refs": []
+  },
+  {
+   "plugin": "Notice",
+   "file_count": 6,
+   "tab_names": [
+    "Notice"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CMainWindow : ServerFramework::CWin32Dialog",
+    "CNotice : ISMPlugin"
+   ],
+   "sql_refs": [
+    "\n    LRESULT OnUpdate(WPARAM wParam, LPARAM lParam);         // 0x10001F80 ",
+    ", 500, 0);\n    ListView_InsertColumnA_2(m_hArticleList, NOTICE_COLUMN_EDIT_DATE, ",
+    "Update"
+   ]
+  },
+  {
+   "plugin": "SR_Notice",
+   "file_count": 6,
+   "tab_names": [
+    "SR_Notice"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CMainWindow : ServerFramework::CWin32Dialog",
+    "CSR_Notice : ISMPlugin"
+   ],
+   "sql_refs": [
+    "please select shard"
+   ]
+  },
+  {
+   "plugin": "SR_Scheduler",
+   "file_count": 12,
+   "tab_names": [
+    "SR_Scheduler"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CSR_Scheduler : ISMPlugin",
+    "CScheduleControler : ServerFramework::CWin32Dialog",
+    "CScheduleLog : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    "\n// holding the 2010 tab window (cyan selected header) with the pages ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hDefineList, SC_DEFINE_COLUMN_NAME, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hList, SL_COLUMN_DEFINE_NAME, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hList, SL_COLUMN_OCCURRENCE_TYPE, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hScheduleList, SC_SCHEDULE_COLUMN_DESC, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hScheduleList, SC_SCHEDULE_COLUMN_TYPE, ",
+    ", 120, 0);\n    ListView_InsertColumnA_2(m_hList, SL_COLUMN_OCCURRENCE_TIME, ",
+    ", 130, 0);\n    ListView_InsertColumnA_2(m_hList, SL_COLUMN_SERVER_BODY_ID, ",
+    ", 300, 0);\n    ListView_InsertColumnA_2(m_hList, SL_COLUMN_SCHEDULE_IDX, ",
+    ", 350,\n                             0);\n    ListView_InsertColumnA_2(m_hDefineList, SC_DEFINE_COLUMN_DESC, "
+   ]
+  },
+  {
+   "plugin": "SR_Statistics",
+   "file_count": 9,
+   "tab_names": [
+    "SR_Statistics"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [
+    "Shard_Statistics"
+   ],
+   "classes": [
+    "CSR_Statistics : ISMPlugin",
+    "CStatisticsWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    "please select target"
+   ]
+  },
+  {
+   "plugin": "SR_UserData",
+   "file_count": 63,
+   "tab_names": [
+    "SR_UserData"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CCharacterWindow : ServerFramework::CWin32Dialog",
+    "CChildBindOptWindow : ServerFramework::CWin32Dialog",
+    "CGuildItemWindow : ServerFramework::CWin32Dialog",
+    "CGuildWindow : ServerFramework::CWin32Dialog",
+    "CItemWindow : ServerFramework::CWin32Dialog",
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CPetWindow : ServerFramework::CWin32Dialog",
+    "CQuestWindow : ServerFramework::CWin32Dialog",
+    "CRefDataMap : std::map",
+    "CSR_UserData : ISMPlugin",
+    "CSiegeFortressWindow : ServerFramework::CWin32Dialog",
+    "CSkillWindow : ServerFramework::CWin32Dialog",
+    "CTrainingCampWindow : ServerFramework::CWin32Dialog",
+    "CTrijobRankingWindow : ServerFramework::CWin32Dialog",
+    "CUserWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    ");\n    ComboBox_SetCurSel(m_hRankType, 0);\n\n    ListView_InsertColumnA_2(m_hList, 0, ",
+    ", (*it)->szName);\n    }\n    ComboBox_SetCurSel(m_hShard, 0);\n\n    ListView_InsertColumnA_2(m_hList, 0, ",
+    ", (*it)->szName);\n    }\n    ComboBox_SetCurSel(m_hShard, 0);\n\n    ListView_InsertColumnA_2(m_hMemberList, 0, ",
+    ", (*it)->szName);\n    }\n    ComboBox_SetCurSel(m_hShard, 0);\n\n    ListView_InsertColumnA_2(m_hPetList, 0, ",
+    ", (*it)->szName);\n    }\n    ListView_InsertColumnA_2(m_hMasteryList, 0, ",
+    ", *selected);\n\n    CWin32Control_PopupMenu menu;\n    menu.AppendItemF(0, 1, ",
+    ", 100, 0);\n\n    ListView_InsertColumnA_2(m_hBuffList, 0, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hAllianceList, 2, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hBuffList, 2, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hBuffList, 3, "
+   ]
+  },
+  {
+   "plugin": "SR_UserEdit",
+   "file_count": 61,
+   "tab_names": [
+    "SR_UserEdit"
+   ],
+   "opcodes_sent": [
+    "0X7203"
+   ],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CCharAttrWindow : ServerFramework::CWin32Dialog",
+    "CCharItemWindow : ServerFramework::CWin32Dialog",
+    "CCharNameChangeWindow : ServerFramework::CWin32Dialog",
+    "CCharPKWindow : ServerFramework::CWin32Dialog",
+    "CCharPositionWindow : ServerFramework::CWin32Dialog",
+    "CCharTimedJobWindow : ServerFramework::CWin32Dialog",
+    "CCharTrijobWindow : ServerFramework::CWin32Dialog",
+    "CChestGoldDlg : ServerFramework::CWin32Dialog",
+    "CGuildItemWindow : ServerFramework::CWin32Dialog",
+    "CGuildMemberNickWindow : ServerFramework::CWin32Dialog",
+    "CGuildWindow : ServerFramework::CWin32Dialog",
+    "CItemChooseDlg : ServerFramework::CWin32Dialog",
+    "CItemEditDlg : ServerFramework::CWin32Dialog",
+    "CItemMagOptDlg : ServerFramework::CWin32Dialog",
+    "CItemVarianceDlg : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    "DB Update Failed",
+    "Failed To Execute Query",
+    "Failed To Update Character Name: %s",
+    "Failed To Update Character Occupation: %s",
+    "Failed To Update Character PK Data: %s",
+    "Failed To Update Character Position: %s",
+    "Failed To Update Character Trijob Nickname: %s",
+    "Failed To Update DB",
+    "Failed To Update Guild: %s",
+    "Failed To Update TrainingCamp: %s"
+   ]
+  },
+  {
+   "plugin": "SR_UserLog",
+   "file_count": 19,
+   "tab_names": [
+    "SR_UserLog"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CCashLogWindow : ServerFramework::CWin32Dialog",
+    "CGameLogWindow : ServerFramework::CWin32Dialog",
+    "CItemSerialHistoryDlg : ServerFramework::CWin32Dialog",
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CSMLogWindow : ServerFramework::CWin32Dialog",
+    "CSR_UserLog : ISMPlugin",
+    "CServerEventLogWindow : ServerFramework::CWin32Dialog",
+    "CSiegeLogWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    ");\n    SendMessageA(hCategory, CB_SETCURSEL, 0, 0);\n    ListView_InsertColumnA_2(hList, 0, ",
+    ", 100, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(hList, 1, ",
+    ", 200, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(hList, 1, ",
+    ", 200, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(hList, 2, ",
+    ", 200, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(hList, 3, ",
+    ", 200, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(hList, 4, ",
+    ", 400, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(hList, 2, ",
+    "please type Server Event Name or select shard",
+    "please type siege fortress name or select shard"
+   ]
+  },
+  {
+   "plugin": "SR_UserPunishment",
+   "file_count": 19,
+   "tab_names": [
+    "SR_UserPunishment"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [
+    "Punishment"
+   ],
+   "classes": [
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CPunishmentWindow : ServerFramework::CWin32Dialog",
+    "CSR_UserPunishment : ISMPlugin",
+    "CUserListWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    "\n    LRESULT OnUpdate(WPARAM wParam, LPARAM lParam);         // 0x10005AE0 ",
+    ");\n    SetItemText(IDC_PN_EXECUTOR, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hList, UL_COLUMN_TIME_BEGIN, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hLog, PN_COLUMN_EXECUTOR, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hLog, PN_COLUMN_GUIDE, ",
+    ", 150, 0);\n    ListView_InsertColumnA_2(m_hList, UL_COLUMN_BLOCK_TYPE, ",
+    ", 150, 0);\n    ListView_InsertColumnA_2(m_hLog, PN_COLUMN_BLOCK_END_TIME, ",
+    ", 150, 0);\n    ListView_InsertColumnA_2(m_hLog, PN_COLUMN_BLOCK_START_TIME, ",
+    ", 150, 0);\n    ListView_InsertColumnA_2(m_hLog, PN_COLUMN_PUNISH_TIME, ",
+    ", 150, 0);\n    ListView_InsertColumnA_2(m_hLog, PN_COLUMN_RAISE_TIME, "
+   ]
+  },
+  {
+   "plugin": "Security",
+   "file_count": 12,
+   "tab_names": [
+    "Security"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [],
+   "classes": [
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CSecurity : ISMPlugin",
+    "CSecurityDescriptionWindow : ServerFramework::CWin32Dialog",
+    "CUserPropertyDlg : ServerFramework::CWin32Dialog",
+    "CUserSecurityGroupWindow : ServerFramework::CWin32Dialog"
+   ],
+   "sql_refs": [
+    ");\n    if (SendMessageA(m_hGroupList, LVM_GETSELECTEDCOUNT, 0, 0))\n        menu.AppendItemF(0, SD_MENU_DELETE_GROUP, ",
+    ", 100, 0);\n    ListView_InsertColumnA_2(m_hList, UG_COLUMN_PASSWORD, ",
+    ", 110, 0);\n    ListView_InsertColumnA_2(m_hList, UG_COLUMN_PRIMARY_GROUP, ",
+    ", 120, 0);\n    ListView_InsertColumnA_2(m_hGroupList, SD_COLUMN_DESCRIPTION, ",
+    ", 130, 0);\n    ListView_InsertColumnA_2(m_hList, UG_COLUMN_CONTENT_GROUP, ",
+    ", 130, 0);\n    ListView_InsertColumnA_2(m_hList, UG_COLUMN_GRANTED_IP, ",
+    ", 150, 0);\n    ListView_InsertColumnA_2(m_hDescList, SD_COLUMN_DESCRIPTION, ",
+    ", 160, 0);\n    ListView_InsertColumnA_2(m_hGroupList, SD_COLUMN_INDEX, ",
+    ", 200, 0);\n    ListView_InsertColumnA_2(m_hAssignList, 0, ",
+    ", 50, 0);\n    ListView_InsertColumnA_2(m_hDescList, SD_COLUMN_NAME, "
+   ]
+  },
+  {
+   "plugin": "ServerControl",
+   "file_count": 25,
+   "tab_names": [
+    "ServerControl"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [
+    "Change Shard Data",
+    "Change Shard ServiceType",
+    "Detail_Statistics",
+    "Refresh Franchise IP",
+    "ServerProcess_All",
+    "ServerProcess_Launch_Shutdown",
+    "Service_Start_Stop"
+   ],
+   "classes": [
+    "CAlarmWindow : ServerFramework::CWin32Dialog",
+    "CArchitectureView : ServerFramework::CWindowBase",
+    "CChangeShardDataWindow : ServerFramework::CWin32Dialog",
+    "CServerControl : ISMPlugin",
+    "CServerControlWindow : ServerFramework::CWindowBase"
+   ],
+   "sql_refs": [
+    ", 150, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(m_hList, ALARM_COLUMN_DESCRIPTION, ",
+    ", 150, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(m_hList, ALARM_COLUMN_MODULE, ",
+    ", 150, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(m_hList, ALARM_COLUMN_TIME, ",
+    ", 80, LVCFMT_LEFT);\n    ListView_InsertColumnA_2(m_hList, ALARM_COLUMN_SHARD, ",
+    "Unselected Shard!!"
+   ]
+  },
+  {
+   "plugin": "UserControl",
+   "file_count": 10,
+   "tab_names": [
+    "UserControl"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [
+    "ConcurrentUser_BAN"
+   ],
+   "classes": [
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CUserControl : ISMPlugin",
+    "CUserControlWindow : ServerFramework::CWin32Dialog",
+    "CUserListWindow : ServerFramework::CWindowBase"
+   ],
+   "sql_refs": [
+    "\n// holding a tab window (cyan selected header) with the only page ",
+    ");\n    InsertColumn(m_hWnd, 11, 10, 150, ",
+    ");\n    InsertColumn(m_hWnd, 13, 12, 150, ",
+    ");\n    InsertColumn(m_hWnd, 3, 2, 150, ",
+    ");\n    InsertColumn(m_hWnd, 5, 4, 80, ",
+    ");\n    InsertColumn(m_hWnd, 7, 6, 80, ",
+    ");\n    InsertColumn(m_hWnd, 9, 8, 150, "
+   ]
+  },
+  {
+   "plugin": "UserStatistics",
+   "file_count": 6,
+   "tab_names": [
+    "UserStatistics"
+   ],
+   "opcodes_sent": [],
+   "opcodes_recv": [],
+   "permissions": [
+    "Detail_Statistics"
+   ],
+   "classes": [
+    "CMainWindow : ServerFramework::CWindowBase",
+    "CUserStatistics : ISMPlugin"
+   ],
+   "sql_refs": []
+  }
+ ],
+ "gm_srv_cases_count": 35,
+ "gm_srv_cases": [
+  [
+   "1",
+   ""
+  ],
+  [
+   "2",
+   ""
+  ],
+  [
+   "3",
+   ""
+  ],
+  [
+   "4",
+   ""
+  ],
+  [
+   "5",
+   ""
+  ],
+  [
+   "6",
+   ""
+  ],
+  [
+   "7",
+   ""
+  ],
+  [
+   "8",
+   ""
+  ],
+  [
+   "10",
+   ""
+  ],
+  [
+   "12",
+   ""
+  ],
+  [
+   "13",
+   ""
+  ],
+  [
+   "14",
+   ""
+  ],
+  [
+   "15",
+   ""
+  ],
+  [
+   "16",
+   ""
+  ],
+  [
+   "17",
+   ""
+  ],
+  [
+   "18",
+   ""
+  ],
+  [
+   "19",
+   ""
+  ],
+  [
+   "20",
+   ""
+  ],
+  [
+   "21",
+   ""
+  ],
+  [
+   "22",
+   ""
+  ],
+  [
+   "25",
+   ""
+  ],
+  [
+   "26",
+   ""
+  ],
+  [
+   "27",
+   ""
+  ],
+  [
+   "28",
+   ""
+  ],
+  [
+   "29",
+   ""
+  ],
+  [
+   "30",
+   ""
+  ],
+  [
+   "31",
+   ""
+  ],
+  [
+   "32",
+   ""
+  ],
+  [
+   "33",
+   ""
+  ],
+  [
+   "38",
+   ""
+  ],
+  [
+   "42",
+   ""
+  ],
+  [
+   "43",
+   ""
+  ],
+  [
+   "48",
+   ""
+  ],
+  [
+   "50",
+   ""
+  ],
+  [
+   "55",
+   ""
+  ]
+ ],
+ "gm_cli_strings": [
+  "name"
+ ],
+ "global_handlers_count": 25,
+ "global_handlers": [
+  {
+   "opcode": "GM_MSG_USER_LOGIN_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6201",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_USER_CHECK_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6200",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_USER_LOGOUT_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6202",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHECK_CHAR_NAME_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620B",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_MODULE_VERSION_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6306",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_SHARD_USERS_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620C",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xAA00",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_AA00",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHAR_CREATE_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620E",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHAR_DELETE_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_620F",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_CHAR_RENAME_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6210",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_BILLING_6900_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6900",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6901",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6901",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA902",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A902",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA903",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A903",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_BILLING_6904_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6904",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA905",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A905",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_PUNISHMENT_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6318",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0xA317",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A317",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_VALIDATION_FAILED_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6111",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_VALIDATION_PASSED_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_6112",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_SILK_HISTORY_REQ",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_631A",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_SILK_HISTORY_PARAM",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_A31C",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_PLAYTIME_RESTART",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_2320",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "GM_MSG_BROADCAST_TO_SHARDS",
+   "handler": "&CGlobalManagerMainProcess::OnMsg_2327",
+   "file": "GlobalManagerMainProcess.cpp"
+  },
+  {
+   "opcode": "0x6319",
+   "handler": "&CGlobalManagerSlave::OnMsg_6319",
+   "file": "GlobalManagerSlave.cpp"
+  }
+ ],
+ "targets_lists": [
+  "CFLAGS",
+  "PEFLAGS",
+  "PEFLAGS",
+  "IMPORTS",
+  "LDFLAGS",
+  "DLLFLAGS",
+  "LDFLAGS_ICF",
+  "GS_DEFS",
+  "LN_DEFS",
+  "LN_CFLAGS",
+  "LN_LIBS",
+  "LN_SYSLIBS",
+  "REPLACER_SYSLIBS",
+  "NET_SYS",
+  "CL_VORBIS_INC",
+  "CL_JPEG_INC",
+  "CL_DEFS",
+  "CL_DXLIBS",
+  "CL_SYSLIBS",
+  "SHARD_PARTS"
+ ]
+}

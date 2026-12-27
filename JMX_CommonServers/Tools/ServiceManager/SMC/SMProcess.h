@@ -36,6 +36,8 @@ enum
     WM_SM_CONNECTED         = 0x4F1,
     // The session to the division manager closed.
     WM_SM_DISCONNECTED      = 0x4F2,
+    // Architecture snapshot (0xB002) has been built and is ready for dashboard + plugins.
+    WM_SM_ARCH_READY        = 0x4F3,
 };
 
 // The console's task (runtime class "CSMProcess" 0x495308, 0x40054 bytes, vftable 0x4954AC):

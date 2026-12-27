@@ -1,0 +1,933 @@
+[
+  {
+    "directory": ".",
+    "component": "Root",
+    "direct_files": 6,
+    "recursive_files": 5217,
+    "status": "Inventoried"
+  },
+  {
+    "directory": ".github",
+    "component": "CI-Workflows",
+    "direct_files": 0,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": ".github/workflows",
+    "component": "CI-Workflows",
+    "direct_files": 3,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "Common",
+    "component": "Common-Framework",
+    "direct_files": 0,
+    "recursive_files": 14,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "Common/Framework",
+    "component": "Common-Framework",
+    "direct_files": 14,
+    "recursive_files": 14,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers",
+    "component": "Server",
+    "direct_files": 0,
+    "recursive_files": 473,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/AgentServer",
+    "component": "Server-AgentServer",
+    "direct_files": 12,
+    "recursive_files": 12,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/CertificationServer",
+    "component": "Server-CertificationServer",
+    "direct_files": 9,
+    "recursive_files": 20,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/CertificationServer/res",
+    "component": "Server-CertificationServer",
+    "direct_files": 11,
+    "recursive_files": 11,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/DownloadServer",
+    "component": "Server-DownloadServer",
+    "direct_files": 5,
+    "recursive_files": 5,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/FarmManager",
+    "component": "Server-FarmManager",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/GatewayServer",
+    "component": "Server-GatewayServer",
+    "direct_files": 20,
+    "recursive_files": 26,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/GatewayServer/ImageTrans",
+    "component": "Server-GatewayServer",
+    "direct_files": 3,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/GatewayServer/ImageTrans/res",
+    "component": "Server-GatewayServer",
+    "direct_files": 3,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/GlobalManager",
+    "component": "Server-GlobalManager",
+    "direct_files": 32,
+    "recursive_files": 41,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/GlobalManager/Billing",
+    "component": "Server-GlobalManager",
+    "direct_files": 9,
+    "recursive_files": 9,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/MachineManager",
+    "component": "Server-MachineManager",
+    "direct_files": 7,
+    "recursive_files": 7,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools",
+    "component": "Server-Tools",
+    "direct_files": 0,
+    "recursive_files": 356,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager",
+    "component": "SMC",
+    "direct_files": 0,
+    "recursive_files": 356,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/CommonGuiControl",
+    "component": "SMC-CommonGuiControl",
+    "direct_files": 5,
+    "recursive_files": 7,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/CommonGuiControl/resources",
+    "component": "SMC-CommonGuiControl",
+    "direct_files": 2,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Framework",
+    "component": "SMC-Framework",
+    "direct_files": 11,
+    "recursive_files": 11,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins",
+    "component": "SMC-Plugins",
+    "direct_files": 0,
+    "recursive_files": 322,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/CAS",
+    "component": "SMC-Plugin-CAS",
+    "direct_files": 22,
+    "recursive_files": 22,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/Common",
+    "component": "SMC-Plugin-Common",
+    "direct_files": 13,
+    "recursive_files": 13,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/ConcurrentUserLog",
+    "component": "SMC-Plugin-ConcurrentUserLog",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/IPBlock",
+    "component": "SMC-Plugin-IPBlock",
+    "direct_files": 10,
+    "recursive_files": 10,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch",
+    "component": "SMC-Plugin-ModulePatch",
+    "direct_files": 16,
+    "recursive_files": 23,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/VerData",
+    "component": "SMC-Plugin-ModulePatch",
+    "direct_files": 4,
+    "recursive_files": 4,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/ModulePatch/resources",
+    "component": "SMC-Plugin-ModulePatch",
+    "direct_files": 3,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/Notice",
+    "component": "SMC-Plugin-Notice",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Notice",
+    "component": "SMC-Plugin-SR_Notice",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Scheduler",
+    "component": "SMC-Plugin-SR_Scheduler",
+    "direct_files": 12,
+    "recursive_files": 12,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_Statistics",
+    "component": "SMC-Plugin-SR_Statistics",
+    "direct_files": 9,
+    "recursive_files": 9,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserData",
+    "component": "SMC-Plugin-SR_UserData",
+    "direct_files": 63,
+    "recursive_files": 63,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserEdit",
+    "component": "SMC-Plugin-SR_UserEdit",
+    "direct_files": 61,
+    "recursive_files": 61,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserLog",
+    "component": "SMC-Plugin-SR_UserLog",
+    "direct_files": 19,
+    "recursive_files": 19,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment",
+    "component": "SMC-Plugin-SR_UserPunishment",
+    "direct_files": 16,
+    "recursive_files": 19,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/SR_UserPunishment/MailSender",
+    "component": "SMC-Plugin-SR_UserPunishment",
+    "direct_files": 3,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/Security",
+    "component": "SMC-Plugin-Security",
+    "direct_files": 12,
+    "recursive_files": 12,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl",
+    "component": "SMC-Plugin-ServerControl",
+    "direct_files": 12,
+    "recursive_files": 25,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/ServerControl/res",
+    "component": "SMC-Plugin-ServerControl",
+    "direct_files": 13,
+    "recursive_files": 13,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/UserControl",
+    "component": "SMC-Plugin-UserControl",
+    "direct_files": 10,
+    "recursive_files": 10,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/Plugins/UserStatistics",
+    "component": "SMC-Plugin-UserStatistics",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_CommonServers/Tools/ServiceManager/SMC",
+    "component": "SMC-Core",
+    "direct_files": 16,
+    "recursive_files": 16,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library",
+    "component": "Library",
+    "direct_files": 0,
+    "recursive_files": 254,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSLib",
+    "component": "Lib-BSLib",
+    "direct_files": 28,
+    "recursive_files": 76,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSLib/DB",
+    "component": "Lib-BSLib",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSLib/NewSchedule",
+    "component": "Lib-BSLib",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSLib/Util",
+    "component": "Lib-BSLib",
+    "direct_files": 12,
+    "recursive_files": 12,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSLib/file",
+    "component": "Lib-BSLib",
+    "direct_files": 10,
+    "recursive_files": 10,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSLib/thread",
+    "component": "Lib-BSLib",
+    "direct_files": 14,
+    "recursive_files": 14,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSNet",
+    "component": "Lib-BSNet",
+    "direct_files": 41,
+    "recursive_files": 52,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/BSNet/security",
+    "component": "Lib-BSNet",
+    "direct_files": 11,
+    "recursive_files": 11,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/EngineCommon",
+    "component": "Lib-EngineCommon",
+    "direct_files": 9,
+    "recursive_files": 9,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/GFXFileManager",
+    "component": "Lib-GFXFileManager",
+    "direct_files": 6,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/NavMesh_new",
+    "component": "Lib-NavMesh_new",
+    "direct_files": 23,
+    "recursive_files": 23,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/gfx",
+    "component": "Lib-gfx",
+    "direct_files": 0,
+    "recursive_files": 88,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/gfx/GFXFileManager",
+    "component": "Lib-gfx",
+    "direct_files": 48,
+    "recursive_files": 48,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_Library/gfx/gfxmainframe",
+    "component": "Lib-gfx",
+    "direct_files": 40,
+    "recursive_files": 40,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_ServerFramework",
+    "component": "ServerFramework",
+    "direct_files": 1,
+    "recursive_files": 60,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "JMX_ServerFramework/ServerFramework",
+    "component": "ServerFramework",
+    "direct_files": 59,
+    "recursive_files": 59,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline",
+    "component": "SilkroadOnline",
+    "direct_files": 0,
+    "recursive_files": 3370,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client",
+    "component": "SilkroadOnline",
+    "direct_files": 0,
+    "recursive_files": 2424,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/Landscape",
+    "component": "Client-Landscape",
+    "direct_files": 0,
+    "recursive_files": 66,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/Landscape/MapEngine",
+    "component": "Client-Landscape",
+    "direct_files": 66,
+    "recursive_files": 66,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/Launcher",
+    "component": "Client-Launcher",
+    "direct_files": 74,
+    "recursive_files": 75,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/Launcher/res",
+    "component": "Client-Launcher",
+    "direct_files": 1,
+    "recursive_files": 1,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/Replacer",
+    "component": "Client-Replacer",
+    "direct_files": 11,
+    "recursive_files": 11,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/client",
+    "component": "Client-client",
+    "direct_files": 2168,
+    "recursive_files": 2272,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/client/Data",
+    "component": "Client-client",
+    "direct_files": 103,
+    "recursive_files": 103,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Client/client/res",
+    "component": "Client-client",
+    "direct_files": 1,
+    "recursive_files": 1,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Server",
+    "component": "SilkroadOnline",
+    "direct_files": 0,
+    "recursive_files": 946,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Server/SR_GameServer",
+    "component": "Server-SR_GameServer",
+    "direct_files": 431,
+    "recursive_files": 786,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Server/SR_GameServer/Object",
+    "component": "Server-SR_GameServer",
+    "direct_files": 4,
+    "recursive_files": 4,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Server/SR_GameServer/Quest",
+    "component": "Server-SR_GameServer",
+    "direct_files": 349,
+    "recursive_files": 349,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Server/SR_GameServer/skill",
+    "component": "Server-SR_GameServer",
+    "direct_files": 2,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Server/SR_ShardManager",
+    "component": "Server-SR_ShardManager",
+    "direct_files": 109,
+    "recursive_files": 109,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "SilkroadOnline/Server/ServerCommon",
+    "component": "Server-ServerCommon",
+    "direct_files": 51,
+    "recursive_files": 51,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty",
+    "component": "ThirdParty",
+    "direct_files": 0,
+    "recursive_files": 879,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 2,
+    "recursive_files": 685,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 1,
+    "recursive_files": 683,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 145,
+    "recursive_files": 682,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/detail",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 260,
+    "recursive_files": 327,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/detail/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 67,
+    "recursive_files": 67,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/execution",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 16,
+    "recursive_files": 16,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/experimental",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 17,
+    "recursive_files": 27,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/experimental/detail",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 3,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/experimental/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 7,
+    "recursive_files": 7,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/generic",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 5,
+    "recursive_files": 7,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/generic/detail",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 1,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/generic/detail/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 1,
+    "recursive_files": 1,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 50,
+    "recursive_files": 50,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ip",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 25,
+    "recursive_files": 40,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ip/detail",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 2,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ip/detail/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 1,
+    "recursive_files": 1,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ip/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 12,
+    "recursive_files": 12,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/local",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 5,
+    "recursive_files": 7,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/local/detail",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 1,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/local/detail/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 1,
+    "recursive_files": 1,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/posix",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 5,
+    "recursive_files": 5,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ssl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 8,
+    "recursive_files": 27,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ssl/detail",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 12,
+    "recursive_files": 14,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ssl/detail/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 2,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ssl/impl",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 5,
+    "recursive_files": 5,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/traits",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 14,
+    "recursive_files": 14,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/ts",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 8,
+    "recursive_files": 8,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/asio-1.40.0/include/asio/windows",
+    "component": "ThirdParty-asio-1.40.0",
+    "direct_files": 9,
+    "recursive_files": 9,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/jpeg-6b",
+    "component": "ThirdParty-jpeg-6b",
+    "direct_files": 61,
+    "recursive_files": 61,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libogg-1.1.3",
+    "component": "ThirdParty-libogg-1.1.3",
+    "direct_files": 2,
+    "recursive_files": 6,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libogg-1.1.3/include",
+    "component": "ThirdParty-libogg-1.1.3",
+    "direct_files": 0,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libogg-1.1.3/include/ogg",
+    "component": "ThirdParty-libogg-1.1.3",
+    "direct_files": 2,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libogg-1.1.3/src",
+    "component": "ThirdParty-libogg-1.1.3",
+    "direct_files": 2,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libvorbis-1.2.0",
+    "component": "ThirdParty-libvorbis-1.2.0",
+    "direct_files": 2,
+    "recursive_files": 44,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libvorbis-1.2.0/include",
+    "component": "ThirdParty-libvorbis-1.2.0",
+    "direct_files": 0,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libvorbis-1.2.0/include/vorbis",
+    "component": "ThirdParty-libvorbis-1.2.0",
+    "direct_files": 2,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/libvorbis-1.2.0/lib",
+    "component": "ThirdParty-libvorbis-1.2.0",
+    "direct_files": 40,
+    "recursive_files": 40,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/lua-5.1",
+    "component": "ThirdParty-lua-5.1",
+    "direct_files": 1,
+    "recursive_files": 56,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/lua-5.1/src",
+    "component": "ThirdParty-lua-5.1",
+    "direct_files": 55,
+    "recursive_files": 55,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ThirdParty/zlib-1.1.4",
+    "component": "ThirdParty-zlib-1.1.4",
+    "direct_files": 27,
+    "recursive_files": 27,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "docs",
+    "component": "Documentation",
+    "direct_files": 7,
+    "recursive_files": 16,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "docs/hotfixes",
+    "component": "Documentation",
+    "direct_files": 7,
+    "recursive_files": 7,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "docs/native-intelligence",
+    "component": "Documentation",
+    "direct_files": 0,
+    "recursive_files": 0,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "docs/native-intelligence/inventory",
+    "component": "Documentation",
+    "direct_files": 2,
+    "recursive_files": 0,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "docs/original-bugs",
+    "component": "Documentation",
+    "direct_files": 2,
+    "recursive_files": 2,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "ide",
+    "component": "Build-IDE",
+    "direct_files": 93,
+    "recursive_files": 93,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "sql",
+    "component": "Database-SQL",
+    "direct_files": 7,
+    "recursive_files": 7,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "tests",
+    "component": "Tests",
+    "direct_files": 14,
+    "recursive_files": 17,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "tests/expected",
+    "component": "Tests",
+    "direct_files": 3,
+    "recursive_files": 3,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "toolchain",
+    "component": "Build-Toolchain",
+    "direct_files": 4,
+    "recursive_files": 5,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "toolchain/test",
+    "component": "Build-Toolchain",
+    "direct_files": 1,
+    "recursive_files": 1,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "tools",
+    "component": "Build-Tools",
+    "direct_files": 19,
+    "recursive_files": 20,
+    "status": "Inventoried"
+  },
+  {
+    "directory": "tools/Release",
+    "component": "Build-Tools",
+    "direct_files": 1,
+    "recursive_files": 1,
+    "status": "Inventoried"
+  }
+]
