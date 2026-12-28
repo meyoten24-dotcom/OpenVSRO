@@ -3,6 +3,14 @@
 #include <commctrl.h>
 #include <string.h>
 
+// targets.py compiles with /D_WIN32_WINNT=0x0500; guard XP+ Win32 constants cleanly.
+#ifndef LVS_EX_DOUBLEBUFFER
+#define LVS_EX_DOUBLEBUFFER 0x00010000
+#endif
+#ifndef CLEARTYPE_QUALITY
+#define CLEARTYPE_QUALITY 5
+#endif
+
 namespace SMCTheme
 {
 

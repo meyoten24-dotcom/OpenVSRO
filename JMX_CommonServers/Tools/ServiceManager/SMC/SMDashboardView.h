@@ -1,6 +1,7 @@
 #pragma once
 
 #include <windows.h>
+#include <commctrl.h>
 #include <string>
 
 #include "SMNavSidebar.h"
@@ -46,6 +47,7 @@ private:
     void PopulateConfigList();
     void PopulateAuditList();
     void PopulateNoticeShards();
+    void PopulateServerShardFilter();
 
     // Real permission-gated protocol actions
     void ActionPingAllBodies();
@@ -92,6 +94,7 @@ private:
     HWND        m_hBtnDashRefreshIP;
 
     // Server Processes page controls
+    HWND        m_hSrvShardCombo;
     HWND        m_hSrvFilterEdit;
     HWND        m_hSrvList;
     HWND        m_hBtnSrvStart;

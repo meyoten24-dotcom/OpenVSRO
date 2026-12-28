@@ -67,6 +67,7 @@ enum
     IDC_DASH_REFRESH_ART        = 6005,
     IDC_DASH_REFRESH_IP         = 6006,
 
+    IDC_SRV_SHARD_COMBO         = 6100,
     IDC_SRV_FILTER              = 6101,
     IDC_SRV_LIST                = 6102,
     IDC_SRV_START               = 6103,
@@ -203,6 +204,7 @@ CSMDashboardView::CSMDashboardView()
       m_hBtnDashQueryShards(NULL),
       m_hBtnDashRefreshArt(NULL),
       m_hBtnDashRefreshIP(NULL),
+      m_hSrvShardCombo(NULL),
       m_hSrvFilterEdit(NULL),
       m_hSrvList(NULL),
       m_hBtnSrvStart(NULL),
@@ -298,6 +300,11 @@ void CSMDashboardView::CreateControls()
     InsertLvCol(m_hDashList, 7, "Latency",     95);
 
     // --- Page 1: Server Processes ---
+    m_hSrvShardCombo = CreateWindowExA(0, "COMBOBOX", "",
+                                       WS_CHILD | CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP,
+                                       0, 0, 150, 220, m_hWnd, (HMENU)(INT_PTR)IDC_SRV_SHARD_COMBO, m_hInstance, NULL);
+    SendMessageA(m_hSrvShardCombo, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+
     m_hSrvFilterEdit = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
                                        WS_CHILD | ES_AUTOHSCROLL,
                                        0, 0, 220, 26, m_hWnd, (HMENU)(INT_PTR)IDC_SRV_FILTER, m_hInstance, NULL);
@@ -442,6 +449,7 @@ void CSMDashboardView::UpdateControlVisibility()
     show(m_hBtnDashRefreshIP, p0);
 
     bool p1 = (m_nPage == SM_PAGE_SERVERS);
+    show(m_hSrvShardCombo, p1);
     show(m_hSrvFilterEdit, p1);
     show(m_hSrvList, p1);
     show(m_hBtnSrvStart, p1);
@@ -505,14 +513,15 @@ void CSMDashboardView::LayoutControls(int nW, int nH)
     }
     else if (m_nPage == SM_PAGE_SERVERS)
     {
-        MoveWindow(m_hSrvFilterEdit, pad, 56, 260, 26, TRUE);
-        int bx = pad + 270;
-        MoveWindow(m_hBtnSrvStart,    bx,       55, 110, 28, TRUE);
-        MoveWindow(m_hBtnSrvStop,     bx + 116, 55, 100, 28, TRUE);
-        MoveWindow(m_hBtnSrvSaveStop, bx + 222, 55, 115, 28, TRUE);
-        MoveWindow(m_hBtnSrvInSvc,    bx + 343, 55,  90, 28, TRUE);
-        MoveWindow(m_hBtnSrvOutSvc,   bx + 439, 55, 105, 28, TRUE);
-        MoveWindow(m_hBtnSrvPing,     bx + 550, 55,  85, 28, TRUE);
+        MoveWindow(m_hSrvShardCombo, pad, 56, 150, 220, TRUE);
+        MoveWindow(m_hSrvFilterEdit, pad + 158, 56, 195, 26, TRUE);
+        int bx = pad + 361;
+        MoveWindow(m_hBtnSrvStart,    bx,       55, 108, 28, TRUE);
+        MoveWindow(m_hBtnSrvStop,     bx + 114, 55,  96, 28, TRUE);
+        MoveWindow(m_hBtnSrvSaveStop, bx + 216, 55, 112, 28, TRUE);
+        MoveWindow(m_hBtnSrvInSvc,    bx + 334, 55,  88, 28, TRUE);
+        MoveWindow(m_hBtnSrvOutSvc,   bx + 428, 55, 102, 28, TRUE);
+        MoveWindow(m_hBtnSrvPing,     bx + 536, 55,  82, 28, TRUE);
 
         int ly = 94;
         MoveWindow(m_hSrvList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
@@ -578,6 +587,7 @@ void CSMDashboardView::RefreshLiveData()
     }
     else if (m_nPage == SM_PAGE_SERVERS)
     {
+        PopulateServerShardFilter();
         char szF[128] = { 0 };
         if (IsWindow(m_hSrvFilterEdit))
             GetWindowTextA(m_hSrvFilterEdit, szF, sizeof(szF));
@@ -801,6 +811,37 @@ void CSMDashboardView::PopulateNoticeShards()
         SendMessageA(m_hNoticeShardCombo, CB_SETCURSEL, nPrev, 0);
     else
         SendMessageA(m_hNoticeShardCombo, CB_SETCURSEL, 0, 0);
+}
+
+void CSMDashboardView::PopulateServerShardFilter()
+{
+    if (!IsWindow(m_hSrvShardCombo))
+        return;
+
+    CertShardList* pShards = g_ServerArchitecture.GetShardList();
+    int nExpected = 1 + (int)pShards->size();
+    int nCurrent = (int)SendMessageA(m_hSrvShardCombo, CB_GETCOUNT, 0, 0);
+    if (nCurrent == nExpected && nCurrent > 0)
+        return;
+
+    SendMessageA(m_hSrvShardCombo, CB_RESETCONTENT, 0, 0);
+    int idxAll = (int)SendMessageA(m_hSrvShardCombo, CB_ADDSTRING, 0, (LPARAM)"All Shards");
+    SendMessageA(m_hSrvShardCombo, CB_SETITEMDATA, idxAll, 0);
+
+    int nSelIdx = 0;
+    for (CertShardList::iterator it = pShards->begin(); it != pShards->end(); ++it)
+    {
+        CERT_SHARD* pShard = *it;
+        if (!pShard)
+            continue;
+        char szLabel[96];
+        sprintf_s(szLabel, sizeof(szLabel), "[%u] %s", (unsigned)pShard->wID, pShard->szName);
+        int idx = (int)SendMessageA(m_hSrvShardCombo, CB_ADDSTRING, 0, (LPARAM)szLabel);
+        SendMessageA(m_hSrvShardCombo, CB_SETITEMDATA, idx, (LPARAM)pShard->wID);
+        if (m_wShardFilter != 0 && pShard->wID == m_wShardFilter)
+            nSelIdx = idx;
+    }
+    SendMessageA(m_hSrvShardCombo, CB_SETCURSEL, nSelIdx, 0);
 }
 
 void CSMDashboardView::PopulateSecurityList(const std::string& strFilter)
@@ -1742,6 +1783,14 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
         WORD wCode = HIWORD(wParam);
         if (wCode == EN_CHANGE && (wId == IDC_SRV_FILTER || wId == IDC_SEC_FILTER))
         {
+            RefreshLiveData();
+            return 0;
+        }
+        if (wCode == CBN_SELCHANGE && wId == IDC_SRV_SHARD_COMBO)
+        {
+            LRESULT nSel = SendMessageA(m_hSrvShardCombo, CB_GETCURSEL, 0, 0);
+            if (nSel != CB_ERR)
+                m_wShardFilter = (WORD)SendMessageA(m_hSrvShardCombo, CB_GETITEMDATA, nSel, 0);
             RefreshLiveData();
             return 0;
         }

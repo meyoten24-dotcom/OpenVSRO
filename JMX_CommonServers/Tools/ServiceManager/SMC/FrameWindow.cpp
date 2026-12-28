@@ -97,8 +97,8 @@ bool CFrameWindow::Create(HINSTANCE hInstance)
 
     HMENU hMenu = LoadMenuA(hInstance, MAKEINTRESOURCEA(IDR_MAINMENU));
     RECT rc = { 0, 0, 1360, 840 };
-    if (!CWin32SizeRuler::Create(0, "SMC", "OpenVSRO Service Manager Console",
-                                 WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, rc, NULL, hMenu, hInstance))
+    if (!CreateWin32Window(0, "SMC", "OpenVSRO Service Manager Console",
+                           WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, NULL, hInstance, rc, hMenu))
         return false;
 
     RECT rcInit = { 0, 0, 200, 200 };
