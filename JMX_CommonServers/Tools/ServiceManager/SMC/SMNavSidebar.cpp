@@ -14,11 +14,20 @@ enum
     IDC_NAV_SEARCH      = 5101,
     NAV_SEARCH_HEIGHT   = 26,
     NAV_HEADER_TOP      = 44,
-    NAV_CAT_HEIGHT      = 28,
-    NAV_ITEM_HEIGHT     = 32,
+    NAV_CAT_HEIGHT      = 26,
+    NAV_ITEM_HEIGHT     = 30,
 };
 
 static const char s_szNavClass[] = "OpenVSRO_SMC_NavSidebar";
+
+static const char* const s_apszCategoryNames[6] = {
+    "OVERVIEW",
+    "INFRASTRUCTURE",
+    "EVENTS & NOTICES",
+    "ADMINISTRATION",
+    "MONITORING & LOGS",
+    "SECURITY & SYSTEM"
+};
 
 static bool ContainsNoCase(const std::string& strHaystack, const std::string& strNeedle)
 {
@@ -41,9 +50,8 @@ CSMNavSidebar::CSMNavSidebar()
       m_nScrollY(0),
       m_bTrackingMouse(false)
 {
-    m_abCatCollapsed[0] = false;
-    m_abCatCollapsed[1] = false;
-    m_abCatCollapsed[2] = false;
+    for (int i = 0; i < NAV_CAT_COUNT; ++i)
+        m_abCatCollapsed[i] = false;
 }
 
 CSMNavSidebar::~CSMNavSidebar()
@@ -82,7 +90,7 @@ bool CSMNavSidebar::Create(HWND hParent, HINSTANCE hInstance, RECT rc)
                                     10, 10, (rc.right - rc.left) - 20, NAV_SEARCH_HEIGHT,
                                     m_hWnd, (HMENU)(INT_PTR)IDC_NAV_SEARCH, hInstance, NULL);
     SendMessageA(m_hSearchEdit, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
-    SendMessageA(m_hSearchEdit, 0x1501 /*EM_SETCUEBANNER*/, FALSE, (LPARAM)L"Search modules...");
+    SendMessageA(m_hSearchEdit, 0x1501 /*EM_SETCUEBANNER*/, FALSE, (LPARAM)L"Search modules & plugins...");
 
     RebuildItems();
     return true;
@@ -112,10 +120,11 @@ void CSMNavSidebar::SetPluginNames(const std::vector<std::string>& vecNames)
 }
 
 void CSMNavSidebar::SetStatusBadges(const char* pszServerBadge, const char* pszShardBadge,
-                                    const char* pszPluginBadge)
+                                    const char* pszCordBadge, const char* pszPluginBadge)
 {
     m_strServerBadge = pszServerBadge ? pszServerBadge : "";
     m_strShardBadge  = pszShardBadge  ? pszShardBadge  : "";
+    m_strCordBadge   = pszCordBadge   ? pszCordBadge   : "";
     m_strPluginBadge = pszPluginBadge ? pszPluginBadge : "";
     RebuildItems();
     if (IsWindow(m_hWnd))
@@ -129,32 +138,62 @@ const char* CSMNavSidebar::GetItemLabel(int nId) const
         if (!m_vecAllItems[i].bIsCategory && m_vecAllItems[i].nId == nId)
             return m_vecAllItems[i].strLabel.c_str();
     }
-    return "Dashboard";
+    return "Live Dashboard";
 }
 
 const char* CSMNavSidebar::GetItemBreadcrumb(int nId, char* pszOut, size_t cbOut) const
 {
-    const char* pszCat = "Infrastructure";
-    if (nId >= SM_PAGE_PLUGIN_BASE)
-        pszCat = "Native Plugins";
-    else if (nId >= SM_PAGE_NOTICE)
-        pszCat = "Operations & Security";
-    sprintf_s(pszOut, cbOut, "%s  >  %s", pszCat, GetItemLabel(nId));
+    int nCat = 0;
+    const char* pszLabel = "Live Dashboard";
+    for (size_t i = 0; i < m_vecAllItems.size(); ++i)
+    {
+        if (!m_vecAllItems[i].bIsCategory && m_vecAllItems[i].nId == nId)
+        {
+            nCat = m_vecAllItems[i].nCategoryIdx;
+            pszLabel = m_vecAllItems[i].strLabel.c_str();
+            break;
+        }
+    }
+    if (nCat < 0 || nCat >= NAV_CAT_COUNT)
+        nCat = 0;
+    sprintf_s(pszOut, cbOut, "%s  >  %s", s_apszCategoryNames[nCat], pszLabel);
     return pszOut;
+}
+
+int CSMNavSidebar::ClassifyPluginCategory(const std::string& strName)
+{
+    // Category 1: Infrastructure
+    if (ContainsNoCase(strName, "ServerControl") || ContainsNoCase(strName, "ModulePatch") ||
+        ContainsNoCase(strName, "Patch"))
+        return 1;
+    // Category 2: Events & Notices
+    if (ContainsNoCase(strName, "Notice") || ContainsNoCase(strName, "Sched"))
+        return 2;
+    // Category 3: Administration (Users, Characters, Items, Punishments, CAS)
+    if (ContainsNoCase(strName, "UserControl") || ContainsNoCase(strName, "UserEdit") ||
+        ContainsNoCase(strName, "UserData") || ContainsNoCase(strName, "Punish") ||
+        ContainsNoCase(strName, "CAS"))
+        return 3;
+    // Category 4: Monitoring & Logs
+    if (ContainsNoCase(strName, "Stat") || ContainsNoCase(strName, "Log") ||
+        ContainsNoCase(strName, "Concurrent"))
+        return 4;
+    // Category 5: Security & System (Security, IPBlock, Login IP, or custom plugins)
+    return 5;
 }
 
 void CSMNavSidebar::RebuildItems()
 {
     m_vecAllItems.clear();
 
-    auto addCat = [&](int nCat, const char* pszTitle, const char* pszBadge)
+    auto addCat = [&](int nCat, const char* pszBadge)
     {
         SM_NAV_ITEM item;
         item.nId = -1;
         item.nCategoryIdx = nCat;
         item.bIsCategory = true;
         item.bCollapsed = m_abCatCollapsed[nCat];
-        item.strLabel = pszTitle;
+        item.strLabel = s_apszCategoryNames[nCat];
         item.strBadge = pszBadge ? pszBadge : "";
         memset(&item.rcItem, 0, sizeof(item.rcItem));
         m_vecAllItems.push_back(item);
@@ -173,26 +212,48 @@ void CSMNavSidebar::RebuildItems()
         m_vecAllItems.push_back(item);
     };
 
-    // Category 0: Infrastructure & Telemetry
-    addCat(0, "INFRASTRUCTURE", NULL);
-    addItem(0, SM_PAGE_DASHBOARD, "Live Dashboard",     NULL);
-    addItem(0, SM_PAGE_SERVERS,   "Server Processes",   m_strServerBadge.c_str());
-    addItem(0, SM_PAGE_SHARDS,    "Shards & Config",    m_strShardBadge.c_str());
-    addItem(0, SM_PAGE_MACHINES,  "Machines Telemetry", NULL);
-
-    // Category 1: Operations & Security
-    addCat(1, "OPERATIONS & ADMIN", NULL);
-    addItem(1, SM_PAGE_NOTICE,    "Broadcast Notice",   NULL);
-    addItem(1, SM_PAGE_SECURITY,  "Security & Roles",   NULL);
-    addItem(1, SM_PAGE_CONFIG,    "Configuration",      NULL);
-    addItem(1, SM_PAGE_AUDIT,     "Audit History",      NULL);
-
-    // Category 2: Native SMPlugins/*.dll
-    addCat(2, "NATIVE PLUGINS", m_strPluginBadge.c_str());
-    for (size_t i = 0; i < m_vecPlugins.size(); ++i)
+    auto addPluginsForCat = [&](int nCat)
     {
-        addItem(2, SM_PAGE_PLUGIN_BASE + (int)i, m_vecPlugins[i].c_str(), "DLL");
-    }
+        for (size_t i = 0; i < m_vecPlugins.size(); ++i)
+        {
+            if (ClassifyPluginCategory(m_vecPlugins[i]) == nCat)
+                addItem(nCat, SM_PAGE_PLUGIN_BASE + (int)i, m_vecPlugins[i].c_str(), "DLL");
+        }
+    };
+
+    // 0: OVERVIEW
+    addCat(0, NULL);
+    addItem(0, SM_PAGE_DASHBOARD, "Live Dashboard",      NULL);
+    addItem(0, SM_PAGE_TOPOLOGY,  "Topology & Cords",    m_strCordBadge.c_str());
+
+    // 1: INFRASTRUCTURE
+    addCat(1, NULL);
+    addItem(1, SM_PAGE_SERVERS,   "Server Processes",    m_strServerBadge.c_str());
+    addItem(1, SM_PAGE_SHARDS,    "Shards & Config",     m_strShardBadge.c_str());
+    addItem(1, SM_PAGE_MACHINES,  "Machines Telemetry",  NULL);
+    addPluginsForCat(1);
+
+    // 2: EVENTS & NOTICES
+    addCat(2, NULL);
+    addItem(2, SM_PAGE_NOTICE,    "Broadcast Notice",    NULL);
+    addPluginsForCat(2);
+
+    // 3: ADMINISTRATION
+    addCat(3, NULL);
+    addItem(3, SM_PAGE_USERS,     "Online Users & Kick", NULL);
+    addPluginsForCat(3);
+
+    // 4: MONITORING & LOGS
+    addCat(4, NULL);
+    addItem(4, SM_PAGE_AUDIT,     "Audit History",       NULL);
+    addPluginsForCat(4);
+
+    // 5: SECURITY & SYSTEM
+    addCat(5, NULL);
+    addItem(5, SM_PAGE_SECURITY,  "Security & Roles",    NULL);
+    addItem(5, SM_PAGE_CONFIG,    "Configuration",       NULL);
+    addItem(5, SM_PAGE_PLUGINS,   "Plugin Manager",      m_strPluginBadge.c_str());
+    addPluginsForCat(5);
 
     ComputeVisibleLayout();
 }
@@ -200,7 +261,7 @@ void CSMNavSidebar::RebuildItems()
 void CSMNavSidebar::ComputeVisibleLayout()
 {
     m_vecVisibleIdx.clear();
-    RECT rcClient = { 0, 0, 220, 600 };
+    RECT rcClient = { 0, 0, 232, 600 };
     if (IsWindow(m_hWnd))
         GetClientRect(m_hWnd, &rcClient);
     int nWidth = rcClient.right - rcClient.left;
@@ -211,7 +272,7 @@ void CSMNavSidebar::ComputeVisibleLayout()
         SM_NAV_ITEM& it = m_vecAllItems[i];
         if (it.bIsCategory)
         {
-            y += 6;
+            y += 4;
             it.rcItem.left = 0;
             it.rcItem.top = y;
             it.rcItem.right = nWidth;
@@ -283,11 +344,9 @@ void CSMNavSidebar::Paint(HDC hdc)
 
     FillSolidRect(hMemDC, rc, CLR_BG_SIDEBAR);
 
-    // Right border divider
     RECT rcBorder = { nW - 1, 0, nW, nH };
     FillSolidRect(hMemDC, rcBorder, CLR_BORDER);
 
-    // Clip nav list below search box
     HRGN hClip = CreateRectRgn(0, NAV_HEADER_TOP, nW - 1, nH);
     SelectClipRgn(hMemDC, hClip);
 
@@ -307,14 +366,8 @@ void CSMNavSidebar::Paint(HDC hdc)
             char szHeader[128];
             sprintf_s(szHeader, sizeof(szHeader), "%s  %s",
                       m_abCatCollapsed[it.nCategoryIdx] ? "+" : "-", it.strLabel.c_str());
-            RECT rcTxt = { it.rcItem.left + 12, it.rcItem.top, it.rcItem.right - 44, it.rcItem.bottom };
+            RECT rcTxt = { it.rcItem.left + 12, it.rcItem.top, it.rcItem.right - 12, it.rcItem.bottom };
             DrawTextA(hMemDC, szHeader, -1, &rcTxt, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-
-            if (!it.strBadge.empty())
-            {
-                RECT rcB = { it.rcItem.right - 46, it.rcItem.top + 6, it.rcItem.right - 10, it.rcItem.bottom - 6 };
-                DrawStatusPill(hMemDC, rcB, it.strBadge.c_str(), CLR_BG_CARD, CLR_TEXT_SECONDARY, g_SMTheme.m_hFontSmall);
-            }
             continue;
         }
 
@@ -334,25 +387,17 @@ void CSMNavSidebar::Paint(HDC hdc)
 
         SelectObject(hMemDC, bActive ? g_SMTheme.m_hFontBodyBold : g_SMTheme.m_hFontBody);
         SetTextColor(hMemDC, bActive ? CLR_TEXT_PRIMARY : CLR_TEXT_SECONDARY);
-        RECT rcLabel = { it.rcItem.left + 14, it.rcItem.top, it.rcItem.right - (it.strBadge.empty() ? 10 : 54), it.rcItem.bottom };
+        RECT rcLabel = { it.rcItem.left + 14, it.rcItem.top,
+                         it.rcItem.right - (it.strBadge.empty() ? 10 : 56), it.rcItem.bottom };
         DrawTextA(hMemDC, it.strLabel.c_str(), -1, &rcLabel, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
         if (!it.strBadge.empty())
         {
-            RECT rcBadge = { it.rcItem.right - 50, it.rcItem.top + 7, it.rcItem.right - 8, it.rcItem.bottom - 7 };
+            RECT rcBadge = { it.rcItem.right - 52, it.rcItem.top + 6, it.rcItem.right - 8, it.rcItem.bottom - 6 };
             COLORREF clrBg = (it.strBadge == "DLL") ? CLR_INFO_BG : CLR_BG_CARD;
             COLORREF clrFg = (it.strBadge == "DLL") ? CLR_INFO : CLR_TEXT_PRIMARY;
             DrawStatusPill(hMemDC, rcBadge, it.strBadge.c_str(), clrBg, clrFg, g_SMTheme.m_hFontSmall);
         }
-    }
-
-    if (m_vecPlugins.empty() && !m_abCatCollapsed[2] && m_strFilter.empty())
-    {
-        SelectObject(hMemDC, g_SMTheme.m_hFontSmall);
-        SetTextColor(hMemDC, CLR_TEXT_MUTED);
-        int nHintY = m_vecVisibleIdx.empty() ? NAV_HEADER_TOP + 20 : m_vecAllItems[m_vecVisibleIdx.back()].rcItem.bottom + 8;
-        RECT rcHint = { 16, nHintY, nW - 12, nHintY + 32 };
-        DrawTextA(hMemDC, "No authorized SMPlugins loaded yet.", -1, &rcHint, DT_LEFT | DT_WORDBREAK);
     }
 
     SelectObject(hMemDC, hOldFont);

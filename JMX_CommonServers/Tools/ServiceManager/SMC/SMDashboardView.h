@@ -3,12 +3,38 @@
 #include <windows.h>
 #include <commctrl.h>
 #include <string>
+#include <vector>
 
 #include "SMNavSidebar.h"
 
 class CMsg;
 
-// Multi-page native Win32 Operations Workspace for OpenVSRO SMC.
+namespace ServerFramework
+{
+class CMassiveMsg;
+}
+
+struct SM_ONLINE_USER_ROW
+{
+    DWORD       dwIP;
+    DWORD       dwJID;
+    BYTE        byIPType;
+    std::string strUserID;
+    BYTE        byContentID;
+    WORD        wShardID;
+    SYSTEMTIME  stLogin;
+};
+
+struct SM_PLUGIN_INFO_ROW
+{
+    std::string strFileName;
+    std::string strTabName;
+    std::string strPermissionKey;
+    std::string strStatus;      // "Loaded", "Denied", "Failed"
+    int         nNavId;         // SM_PAGE_PLUGIN_BASE + idx, or -1
+};
+
+// Multi-page native Win32 Operations Workspace for OpenVSRO SMC (11 real pages).
 // Every metric, status, and control reads/writes real OpenVSRO server state via
 // g_ServerArchitecture, g_pSMNet, and g_SMCSetting with permission checks and audit logging.
 class CSMDashboardView
@@ -24,13 +50,16 @@ public:
     void SetActivePage(int nPage);
     int  GetActivePage() const { return m_nPage; }
     void SetSelectedShardFilter(WORD wShardID);
+    void SetPluginInventory(const std::vector<SM_PLUGIN_INFO_ROW>& vecPlugins);
 
     // Refreshes all visible tables, KPI cards, and badges from live g_ServerArchitecture.
     void RefreshLiveData();
 
-    // Handles core management replies (0xB005..0xB012, 0xB202, 0xB205, 0xB308, 0x8004)
-    // when no plugin consumed the message, keeping g_ServerArchitecture and audit log updated.
+    // Handles core management replies (0xB005..0xB012, 0xB201, 0xB202, 0xB205, 0xB308, 0x8004)
+    // when no plugin consumed the message.
     bool HandleFallbackReply(CMsg* pMsg);
+    // Handles massive management replies (0xB200 online user list) when no plugin consumed it.
+    bool HandleFallbackMassiveReply(ServerFramework::CMassiveMsg* pMassive);
 
     // Trigger real telemetry polls (0x7005 Faculty Ping, 0x7009 Machine Status, 0x7012 Shard Service).
     void PollAllTelemetry();
@@ -43,6 +72,9 @@ private:
     void PopulateServerList(HWND hList, const std::string& strFilter);
     void PopulateShardList();
     void PopulateMachineList();
+    void PopulateTopologyList(const std::string& strFilter);
+    void PopulateOnlineUsersList();
+    void PopulatePluginsList();
     void PopulateSecurityList(const std::string& strFilter);
     void PopulateConfigList();
     void PopulateAuditList();
@@ -64,6 +96,10 @@ private:
     void ActionSelectedShardServiceType(BYTE byType);
     void ActionSelectedShardRename();
     void ActionSelectedShardMaxUser();
+
+    void ActionQueryOnlineUsers();
+    void ActionBanSelectedUser();
+    void ActionOpenSelectedPlugin();
 
     void ActionSendBroadcastNotice();
     void ActionExportAudit();
@@ -117,6 +153,22 @@ private:
     // Machines page controls
     HWND        m_hMachList;
     HWND        m_hBtnMachPoll;
+
+    // Topology & Cords page controls
+    HWND        m_hTopoFilterEdit;
+    HWND        m_hTopoList;
+
+    // Online Users & Kick/Ban page controls (0x7200 / 0x7201)
+    HWND        m_hUserQueryEdit;
+    HWND        m_hBtnUserQuery;
+    HWND        m_hBtnUserBan;
+    HWND        m_hUserList;
+    std::vector<SM_ONLINE_USER_ROW> m_vecOnlineUsers;
+
+    // Plugin Manager page controls
+    HWND        m_hPluginList;
+    HWND        m_hBtnPluginOpen;
+    std::vector<SM_PLUGIN_INFO_ROW> m_vecPluginInfo;
 
     // Broadcast Notice page controls
     HWND        m_hNoticeShardCombo;

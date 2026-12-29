@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "BSNet/Msg.h"
+#include "Common/Framework/MassiveMsg.h"
 #include "Tools/ServiceManager/Framework/SMCSetting.h"
 #include "Tools/ServiceManager/Framework/SMLog.h"
 #include "SMAuditLog.h"
@@ -16,13 +17,13 @@
 #include "ServerArchitecture.h"
 
 using namespace SMCTheme;
+using ServerFramework::CMassiveMsg;
 
 extern sSMCSetting g_SMCSetting;
 
 static const char s_szDashClass[] = "OpenVSRO_SMC_DashboardView";
 
 // Verified native OpenVSRO SMC / GlobalManager / ShardManager opcodes
-// (see Plugins/ServerControl/ServerControlWindow.h & Plugins/SR_Notice/MainWindow.h)
 enum
 {
     OP_FACULTY_REQ              = 0x7005,
@@ -33,6 +34,8 @@ enum
     OP_CHANGE_SHARD_DATA_REQ    = 0x7010,
     OP_SET_SHARD_SERVICE_REQ    = 0x7011,
     OP_QUERY_SHARD_SERVICE_REQ  = 0x7012,
+    OP_QUERY_USER_REQ           = 0x7200,   // string wildcard (e.g. "*")
+    OP_BAN_USER_REQ             = 0x7201,   // string userID (perm: ConcurrentUser_BAN)
     OP_REFRESH_ARTICLE_REQ      = 0x7202,
     OP_RELAY_SHARD_REQ          = 0x7203,
     OP_REFRESH_FRANCHISE_IP_REQ = 0x7205,
@@ -47,6 +50,8 @@ enum
     OP_CHANGE_SHARD_DATA_ACK    = 0xB010,
     OP_SET_SHARD_SERVICE_ACK    = 0xB011,
     OP_QUERY_SHARD_SERVICE_ACK  = 0xB012,
+    OP_QUERY_USER_ACK           = 0xB200,   // massive
+    OP_BAN_USER_ACK             = 0xB201,
     OP_REFRESH_ARTICLE_ACK      = 0xB202,
     OP_REFRESH_FRANCHISE_IP_ACK = 0xB205,
     OP_SHUTDOWN_SAVE_ACK        = 0xB308,
@@ -101,6 +106,17 @@ enum
     IDC_AUDIT_LIST              = 6701,
     IDC_AUDIT_EXPORT            = 6702,
     IDC_AUDIT_CLEAR             = 6703,
+
+    IDC_TOPO_FILTER             = 6801,
+    IDC_TOPO_LIST               = 6802,
+
+    IDC_USER_QUERY_EDIT         = 6901,
+    IDC_USER_QUERY_BTN          = 6902,
+    IDC_USER_BAN_BTN            = 6903,
+    IDC_USER_LIST               = 6904,
+
+    IDC_PLUGIN_LIST             = 7001,
+    IDC_PLUGIN_OPEN_BTN         = 7002,
 };
 
 static bool MatchFilterNoCase(const std::string& strText, const std::string& strNeedle)
@@ -112,6 +128,18 @@ static bool MatchFilterNoCase(const std::string& strText, const std::string& str
     for (size_t i = 0; i < a.size(); ++i) a[i] = (char)tolower((unsigned char)a[i]);
     for (size_t i = 0; i < b.size(); ++i) b[i] = (char)tolower((unsigned char)b[i]);
     return a.find(b) != std::string::npos;
+}
+
+static void ReadMassiveStdString(CMassiveMsg* pMassive, std::string& strOut)
+{
+    WORD wLen = 0;
+    pMassive->Read(&wLen, 2);
+    strOut.clear();
+    if (wLen == 0)
+        return;
+    std::vector<char> buf((size_t)wLen + 1, 0);
+    pMassive->Read(&buf[0], wLen);
+    strOut.assign(&buf[0], wLen);
 }
 
 static const char* BodyStateToText(int nState)
@@ -129,6 +157,13 @@ static const char* BodyStateToText(int nState)
     }
 }
 
+static const char* CordStatusToText(DWORD dwStatus)
+{
+    if (dwStatus == 0 || dwStatus == SM_CORD_STATUS_DOWN)
+        return "Down";
+    return "Connected";
+}
+
 static const char* ShardServiceTypeToText(BYTE byType)
 {
     switch (byType)
@@ -138,6 +173,15 @@ static const char* ShardServiceTypeToText(BYTE byType)
     case SM_SHARD_SERVICE_HIDDEN:    return "Hidden";
     default:                         return "Unknown";
     }
+}
+
+static void FormatIPv4(DWORD dwIP, char* pszOut, size_t cbOut)
+{
+    sprintf_s(pszOut, cbOut, "%u.%u.%u.%u",
+              (unsigned)(dwIP & 0xFF),
+              (unsigned)((dwIP >> 8) & 0xFF),
+              (unsigned)((dwIP >> 16) & 0xFF),
+              (unsigned)((dwIP >> 24) & 0xFF));
 }
 
 static void InsertLvCol(HWND hList, int nIdx, const char* pszTitle, int nWidth)
@@ -223,6 +267,14 @@ CSMDashboardView::CSMDashboardView()
       m_hBtnShardApplyMax(NULL),
       m_hMachList(NULL),
       m_hBtnMachPoll(NULL),
+      m_hTopoFilterEdit(NULL),
+      m_hTopoList(NULL),
+      m_hUserQueryEdit(NULL),
+      m_hBtnUserQuery(NULL),
+      m_hBtnUserBan(NULL),
+      m_hUserList(NULL),
+      m_hPluginList(NULL),
+      m_hBtnPluginOpen(NULL),
       m_hNoticeShardCombo(NULL),
       m_hNoticeTextEdit(NULL),
       m_hBtnNoticeSend(NULL),
@@ -413,6 +465,47 @@ void CSMDashboardView::CreateControls()
     InsertLvCol(m_hAuditList, 5, "Opcode",     70);
     InsertLvCol(m_hAuditList, 6, "Result",     95);
     InsertLvCol(m_hAuditList, 7, "Details",   220);
+
+    // --- Page 8: Topology & Inter-Server Cords ---
+    m_hTopoFilterEdit = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
+                                        WS_CHILD | ES_AUTOHSCROLL,
+                                        0, 0, 260, 26, m_hWnd, (HMENU)(INT_PTR)IDC_TOPO_FILTER, m_hInstance, NULL);
+    SendMessageA(m_hTopoFilterEdit, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+    SendMessageA(m_hTopoFilterEdit, 0x1501, FALSE, (LPARAM)L"Filter cords by module, status, or body ID...");
+
+    m_hTopoList = MakeListView(m_hWnd, m_hInstance, IDC_TOPO_LIST);
+    InsertLvCol(m_hTopoList, 0, "Cord ID",      75);
+    InsertLvCol(m_hTopoList, 1, "From Body",   200);
+    InsertLvCol(m_hTopoList, 2, "To Body",     200);
+    InsertLvCol(m_hTopoList, 3, "Link Type",    90);
+    InsertLvCol(m_hTopoList, 4, "Status",       95);
+    InsertLvCol(m_hTopoList, 5, "Session ID",   95);
+
+    // --- Page 9: Online Users & Kick/Ban (0x7200 / 0x7201) ---
+    m_hUserQueryEdit = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "*",
+                                       WS_CHILD | ES_AUTOHSCROLL,
+                                       0, 0, 240, 26, m_hWnd, (HMENU)(INT_PTR)IDC_USER_QUERY_EDIT, m_hInstance, NULL);
+    SendMessageA(m_hUserQueryEdit, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+    SendMessageA(m_hUserQueryEdit, 0x1501, FALSE, (LPARAM)L"UserID pattern (e.g. * or player)");
+
+    m_hBtnUserQuery = MakeButton(m_hWnd, m_hInstance, IDC_USER_QUERY_BTN, "Query Online (0x7200)");
+    m_hBtnUserBan   = MakeButton(m_hWnd, m_hInstance, IDC_USER_BAN_BTN,   "Kick / Ban User (0x7201)");
+
+    m_hUserList = MakeListView(m_hWnd, m_hInstance, IDC_USER_LIST);
+    InsertLvCol(m_hUserList, 0, "JID",          80);
+    InsertLvCol(m_hUserList, 1, "Account ID",  160);
+    InsertLvCol(m_hUserList, 2, "Shard",       140);
+    InsertLvCol(m_hUserList, 3, "IP Address",  125);
+    InsertLvCol(m_hUserList, 4, "Content ID",   85);
+    InsertLvCol(m_hUserList, 5, "Login Time",  165);
+
+    // --- Page 10: Plugin Manager ---
+    m_hBtnPluginOpen = MakeButton(m_hWnd, m_hInstance, IDC_PLUGIN_OPEN_BTN, "Open Selected Plugin");
+    m_hPluginList = MakeListView(m_hWnd, m_hInstance, IDC_PLUGIN_LIST);
+    InsertLvCol(m_hPluginList, 0, "Plugin DLL",      185);
+    InsertLvCol(m_hPluginList, 1, "Tab Name",        165);
+    InsertLvCol(m_hPluginList, 2, "Permission Key",  225);
+    InsertLvCol(m_hPluginList, 3, "Load Status",     110);
 }
 
 void CSMDashboardView::SetActivePage(int nPage)
@@ -430,6 +523,13 @@ void CSMDashboardView::SetSelectedShardFilter(WORD wShardID)
 {
     m_wShardFilter = wShardID;
     RefreshLiveData();
+}
+
+void CSMDashboardView::SetPluginInventory(const std::vector<SM_PLUGIN_INFO_ROW>& vecPlugins)
+{
+    m_vecPluginInfo = vecPlugins;
+    if (m_nPage == SM_PAGE_PLUGINS)
+        PopulatePluginsList();
 }
 
 void CSMDashboardView::UpdateControlVisibility()
@@ -489,6 +589,20 @@ void CSMDashboardView::UpdateControlVisibility()
     show(m_hAuditList, p7);
     show(m_hBtnAuditExport, p7);
     show(m_hBtnAuditClear, p7);
+
+    bool p8 = (m_nPage == SM_PAGE_TOPOLOGY);
+    show(m_hTopoFilterEdit, p8);
+    show(m_hTopoList, p8);
+
+    bool p9 = (m_nPage == SM_PAGE_USERS);
+    show(m_hUserQueryEdit, p9);
+    show(m_hBtnUserQuery, p9);
+    show(m_hBtnUserBan, p9);
+    show(m_hUserList, p9);
+
+    bool p10 = (m_nPage == SM_PAGE_PLUGINS);
+    show(m_hPluginList, p10);
+    show(m_hBtnPluginOpen, p10);
 }
 
 void CSMDashboardView::LayoutControls(int nW, int nH)
@@ -573,6 +687,26 @@ void CSMDashboardView::LayoutControls(int nW, int nH)
         int ly = 96;
         MoveWindow(m_hAuditList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
     }
+    else if (m_nPage == SM_PAGE_TOPOLOGY)
+    {
+        MoveWindow(m_hTopoFilterEdit, pad, 56, 300, 26, TRUE);
+        int ly = 94;
+        MoveWindow(m_hTopoList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
+    }
+    else if (m_nPage == SM_PAGE_USERS)
+    {
+        MoveWindow(m_hUserQueryEdit, pad,       56, 230, 26, TRUE);
+        MoveWindow(m_hBtnUserQuery,  pad + 238, 55, 160, 28, TRUE);
+        MoveWindow(m_hBtnUserBan,    pad + 406, 55, 170, 28, TRUE);
+        int ly = 94;
+        MoveWindow(m_hUserList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
+    }
+    else if (m_nPage == SM_PAGE_PLUGINS)
+    {
+        MoveWindow(m_hBtnPluginOpen, pad, 56, 165, 28, TRUE);
+        int ly = 96;
+        MoveWindow(m_hPluginList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
+    }
 }
 
 void CSMDashboardView::RefreshLiveData()
@@ -619,6 +753,21 @@ void CSMDashboardView::RefreshLiveData()
     else if (m_nPage == SM_PAGE_AUDIT)
     {
         PopulateAuditList();
+    }
+    else if (m_nPage == SM_PAGE_TOPOLOGY)
+    {
+        char szF[128] = { 0 };
+        if (IsWindow(m_hTopoFilterEdit))
+            GetWindowTextA(m_hTopoFilterEdit, szF, sizeof(szF));
+        PopulateTopologyList(szF);
+    }
+    else if (m_nPage == SM_PAGE_USERS)
+    {
+        PopulateOnlineUsersList();
+    }
+    else if (m_nPage == SM_PAGE_PLUGINS)
+    {
+        PopulatePluginsList();
     }
 }
 
@@ -782,6 +931,108 @@ void CSMDashboardView::PopulateMachineList()
 
     SendMessageA(m_hMachList, WM_SETREDRAW, TRUE, 0);
     InvalidateRect(m_hMachList, NULL, FALSE);
+}
+
+void CSMDashboardView::PopulateTopologyList(const std::string& strFilter)
+{
+    if (!IsWindow(m_hTopoList))
+        return;
+
+    SendMessageA(m_hTopoList, WM_SETREDRAW, FALSE, 0);
+    SendMessageA(m_hTopoList, LVM_DELETEALLITEMS, 0, 0);
+
+    ServerCordList* pCords = g_ServerArchitecture.GetServerCordList();
+    int nRow = 0;
+    for (ServerCordList::iterator it = pCords->begin(); it != pCords->end(); ++it)
+    {
+        SERVER_CORD* pCord = *it;
+        if (!pCord)
+            continue;
+
+        SERVER_BODY* pFrom = g_ServerArchitecture.FindServerBody(pCord->wFromID);
+        SERVER_BODY* pTo   = g_ServerArchitecture.FindServerBody(pCord->wToID);
+
+        char szFrom[128], szTo[128], szId[24], szSess[24];
+        sprintf_s(szId, sizeof(szId), "%lu", (unsigned long)pCord->dwID);
+        sprintf_s(szFrom, sizeof(szFrom), "[%u] %s",
+                  (unsigned)pCord->wFromID, (pFrom && pFrom->pModule) ? pFrom->pModule->szName : "?");
+        sprintf_s(szTo, sizeof(szTo), "[%u] %s",
+                  (unsigned)pCord->wToID, (pTo && pTo->pModule) ? pTo->pModule->szName : "?");
+        const char* pszStatus = CordStatusToText(pCord->dwStatus);
+        const char* pszType   = pCord->byPrivate ? "Private" : "Public";
+        sprintf_s(szSess, sizeof(szSess), "%lu", (unsigned long)pCord->dwSessionID);
+
+        std::string strCombined = std::string(szId) + " " + szFrom + " " + szTo + " " + pszStatus + " " + pszType;
+        if (!MatchFilterNoCase(strCombined, strFilter))
+            continue;
+
+        int idx = InsertLvRow(m_hTopoList, nRow++, szId, (LPARAM)pCord->dwID);
+        SetLvSubItem(m_hTopoList, idx, 1, szFrom);
+        SetLvSubItem(m_hTopoList, idx, 2, szTo);
+        SetLvSubItem(m_hTopoList, idx, 3, pszType);
+        SetLvSubItem(m_hTopoList, idx, 4, pszStatus);
+        SetLvSubItem(m_hTopoList, idx, 5, szSess);
+    }
+
+    SendMessageA(m_hTopoList, WM_SETREDRAW, TRUE, 0);
+    InvalidateRect(m_hTopoList, NULL, FALSE);
+}
+
+void CSMDashboardView::PopulateOnlineUsersList()
+{
+    if (!IsWindow(m_hUserList))
+        return;
+
+    SendMessageA(m_hUserList, WM_SETREDRAW, FALSE, 0);
+    SendMessageA(m_hUserList, LVM_DELETEALLITEMS, 0, 0);
+
+    for (size_t i = 0; i < m_vecOnlineUsers.size(); ++i)
+    {
+        const SM_ONLINE_USER_ROW& u = m_vecOnlineUsers[i];
+        char szJID[24], szShard[64], szIP[32], szContent[16], szTime[64];
+        sprintf_s(szJID, sizeof(szJID), "%lu", (unsigned long)u.dwJID);
+        CERT_SHARD* pShard = g_ServerArchitecture.FindShard(u.wShardID);
+        if (pShard)
+            sprintf_s(szShard, sizeof(szShard), "[%u] %s", (unsigned)u.wShardID, pShard->szName);
+        else
+            sprintf_s(szShard, sizeof(szShard), "%u", (unsigned)u.wShardID);
+        FormatIPv4(u.dwIP, szIP, sizeof(szIP));
+        sprintf_s(szContent, sizeof(szContent), "%u", (unsigned)u.byContentID);
+        sprintf_s(szTime, sizeof(szTime), "%04u-%02u-%02u %02u:%02u:%02u",
+                  (unsigned)u.stLogin.wYear, (unsigned)u.stLogin.wMonth, (unsigned)u.stLogin.wDay,
+                  (unsigned)u.stLogin.wHour, (unsigned)u.stLogin.wMinute, (unsigned)u.stLogin.wSecond);
+
+        int idx = InsertLvRow(m_hUserList, (int)i, szJID, (LPARAM)i);
+        SetLvSubItem(m_hUserList, idx, 1, u.strUserID.c_str());
+        SetLvSubItem(m_hUserList, idx, 2, szShard);
+        SetLvSubItem(m_hUserList, idx, 3, szIP);
+        SetLvSubItem(m_hUserList, idx, 4, szContent);
+        SetLvSubItem(m_hUserList, idx, 5, szTime);
+    }
+
+    SendMessageA(m_hUserList, WM_SETREDRAW, TRUE, 0);
+    InvalidateRect(m_hUserList, NULL, FALSE);
+}
+
+void CSMDashboardView::PopulatePluginsList()
+{
+    if (!IsWindow(m_hPluginList))
+        return;
+
+    SendMessageA(m_hPluginList, WM_SETREDRAW, FALSE, 0);
+    SendMessageA(m_hPluginList, LVM_DELETEALLITEMS, 0, 0);
+
+    for (size_t i = 0; i < m_vecPluginInfo.size(); ++i)
+    {
+        const SM_PLUGIN_INFO_ROW& r = m_vecPluginInfo[i];
+        int idx = InsertLvRow(m_hPluginList, (int)i, r.strFileName.c_str(), (LPARAM)r.nNavId);
+        SetLvSubItem(m_hPluginList, idx, 1, r.strTabName.c_str());
+        SetLvSubItem(m_hPluginList, idx, 2, r.strPermissionKey.c_str());
+        SetLvSubItem(m_hPluginList, idx, 3, r.strStatus.c_str());
+    }
+
+    SendMessageA(m_hPluginList, WM_SETREDRAW, TRUE, 0);
+    InvalidateRect(m_hPluginList, NULL, FALSE);
 }
 
 void CSMDashboardView::PopulateNoticeShards()
@@ -1309,6 +1560,101 @@ void CSMDashboardView::ActionSelectedShardMaxUser()
     g_SMAuditLog.Record("Shards", "Set MaxUser", szVal, OP_CHANGE_SHARD_DATA_REQ, "Sent", "0x7010 -> Cert 0x6310");
 }
 
+void CSMDashboardView::ActionQueryOnlineUsers()
+{
+    if (!g_pSMNet || !g_pSMNet->IsConnected())
+    {
+        SMLog(SM_LOG_WARNING, "cannot query online users: not connected");
+        return;
+    }
+    char szPattern[160] = { 0 };
+    GetWindowTextA(m_hUserQueryEdit, szPattern, sizeof(szPattern));
+    if (szPattern[0] == 0)
+        strcpy_s(szPattern, sizeof(szPattern), "*");
+    if (strlen(szPattern) > 128)
+    {
+        MessageBoxA(m_hWnd, "Query string must be 128 characters or fewer.", "Online Users", MB_ICONWARNING);
+        return;
+    }
+    CMsg* pMsg = g_pSMNet->AllocMsg(OP_QUERY_USER_REQ);
+    *pMsg << (const char*)szPattern;
+    g_pSMNet->SendMsg(pMsg);
+    g_SMAuditLog.Record("Administration", "Query Online Users", szPattern, OP_QUERY_USER_REQ, "Sent", "");
+    SMLog(SM_LOG_NOTIFY, "queried online users : ^3%s", szPattern);
+}
+
+void CSMDashboardView::ActionBanSelectedUser()
+{
+    if (!g_pSMNet || !g_pSMNet->IsConnected())
+    {
+        SMLog(SM_LOG_WARNING, "cannot disconnect/ban user: not connected");
+        return;
+    }
+    if (!g_ServerArchitecture.HasPermission("ConcurrentUser_BAN"))
+    {
+        SMLog(SM_LOG_WARNING, "permission denied: ConcurrentUser_BAN");
+        g_SMAuditLog.Record("Administration", "Kick / Ban User", "Account", OP_BAN_USER_REQ, "Denied", "Missing ConcurrentUser_BAN");
+        return;
+    }
+
+    std::string strUserID;
+    int nSel = (int)SendMessageA(m_hUserList, LVM_GETNEXTITEM, (WPARAM)-1, LVNI_SELECTED);
+    if (nSel >= 0)
+    {
+        char szBuf[160] = { 0 };
+        LVITEMA item;
+        memset(&item, 0, sizeof(item));
+        item.iSubItem = 1;
+        item.pszText = szBuf;
+        item.cchTextMax = sizeof(szBuf);
+        SendMessageA(m_hUserList, LVM_GETITEMTEXTA, nSel, (LPARAM)&item);
+        strUserID = szBuf;
+    }
+    if (strUserID.empty())
+    {
+        MessageBoxA(m_hWnd, "Select an online account row first.", "Online Users", MB_ICONINFORMATION);
+        return;
+    }
+
+    char szPrompt[256];
+    sprintf_s(szPrompt, sizeof(szPrompt),
+              "Disconnect / Ban online user '%s' via GlobalManager (0x7201)?\n\n"
+              "This operation cannot be undone.", strUserID.c_str());
+    if (MessageBoxA(m_hWnd, szPrompt, "Confirm User Disconnect / Ban", MB_YESNO | MB_ICONWARNING) != IDYES)
+        return;
+
+    CMsg* pMsg = g_pSMNet->AllocMsg(OP_BAN_USER_REQ);
+    *pMsg << strUserID.c_str();
+    g_pSMNet->SendMsg(pMsg);
+    g_SMAuditLog.Record("Administration", "Kick / Ban User", strUserID.c_str(), OP_BAN_USER_REQ, "Sent", "");
+    SMLog(SM_LOG_NOTIFY, "user disconnect/ban requested : ^3%s", strUserID.c_str());
+}
+
+void CSMDashboardView::ActionOpenSelectedPlugin()
+{
+    int nSel = (int)SendMessageA(m_hPluginList, LVM_GETNEXTITEM, (WPARAM)-1, LVNI_SELECTED);
+    if (nSel < 0)
+    {
+        MessageBoxA(m_hWnd, "Select a loaded plugin first.", "Plugin Manager", MB_ICONINFORMATION);
+        return;
+    }
+    LVITEMA item;
+    memset(&item, 0, sizeof(item));
+    item.mask = LVIF_PARAM;
+    item.iItem = nSel;
+    if (!SendMessageA(m_hPluginList, LVM_GETITEMA, 0, (LPARAM)&item))
+        return;
+    int nNavId = (int)item.lParam;
+    if (nNavId < SM_PAGE_PLUGIN_BASE)
+    {
+        MessageBoxA(m_hWnd, "Selected plugin is not loaded (permission denied or load failed).",
+                    "Plugin Manager", MB_ICONWARNING);
+        return;
+    }
+    if (IsWindow(m_hParent))
+        PostMessageA(m_hParent, WM_SM_NAV_SELECT, (WPARAM)nNavId, 0);
+}
+
 void CSMDashboardView::ActionSendBroadcastNotice()
 {
     if (!g_pSMNet || !g_pSMNet->IsConnected())
@@ -1390,6 +1736,51 @@ void CSMDashboardView::ActionExportAudit()
     {
         MessageBoxA(m_hWnd, "Failed to export audit history file.", "Export Failed", MB_ICONERROR);
     }
+}
+
+bool CSMDashboardView::HandleFallbackMassiveReply(CMassiveMsg* pMassive)
+{
+    if (!pMassive)
+        return false;
+    if (pMassive->m_wOpcode != OP_QUERY_USER_ACK)
+        return false;
+
+    BYTE byResult = 0;
+    pMassive->Read(&byResult, 1);
+    if (byResult != 1)
+    {
+        BYTE byErr = 0;
+        pMassive->Read(&byErr, 1);
+        SMLog(SM_LOG_WARNING, "online user query failed (err=%u)", (unsigned)byErr);
+        g_SMAuditLog.Record("Administration", "Online User Query Ack", "GlobalManager", OP_QUERY_USER_ACK, "Failed", "");
+        return true;
+    }
+
+    m_vecOnlineUsers.clear();
+    BYTE byMore = 0;
+    pMassive->Read(&byMore, 1);
+    while (byMore)
+    {
+        SM_ONLINE_USER_ROW row;
+        memset(&row.stLogin, 0, sizeof(row.stLogin));
+        pMassive->Read(&row.dwIP, 4);
+        pMassive->Read(&row.dwJID, 4);
+        pMassive->Read(&row.byIPType, 1);
+        ReadMassiveStdString(pMassive, row.strUserID);
+        pMassive->Read(&row.byContentID, 1);
+        pMassive->Read(&row.wShardID, 2);
+        pMassive->Read(&row.stLogin, sizeof(row.stLogin));
+        pMassive->Read(&byMore, 1);
+        m_vecOnlineUsers.push_back(row);
+    }
+
+    char szDetails[64];
+    sprintf_s(szDetails, sizeof(szDetails), "%u online accounts returned", (unsigned)m_vecOnlineUsers.size());
+    SMLog(SM_LOG_NOTIFY, "online user query completed : ^4%s", szDetails);
+    g_SMAuditLog.Record("Administration", "Online User Query Ack", "GlobalManager", OP_QUERY_USER_ACK, "Success", szDetails);
+    if (m_nPage == SM_PAGE_USERS)
+        PopulateOnlineUsersList();
+    return true;
 }
 
 bool CSMDashboardView::HandleFallbackReply(CMsg* pMsg)
@@ -1481,6 +1872,27 @@ bool CSMDashboardView::HandleFallbackReply(CMsg* pMsg)
         RefreshLiveData();
         return true;
     }
+    case OP_BAN_USER_ACK:
+    {
+        BYTE byRes = 0;
+        *pMsg >> byRes;
+        if (byRes == 1)
+        {
+            SMLog(SM_LOG_NOTIFY, "user disconnect/ban succeeded (0xB201)");
+            g_SMAuditLog.Record("Administration", "Kick / Ban Ack", "Account", wOp, "Success", "");
+        }
+        else
+        {
+            BYTE byErr = 0;
+            if (pMsg->GetUnreadSize() >= 1)
+                *pMsg >> byErr;
+            const char* pszErr = (byErr == 1) ? "User not found" : (byErr == 2 ? "Relay failed" : "Rejected");
+            SMLog(SM_LOG_FATAL, "user disconnect/ban failed : ^2%s", pszErr);
+            g_SMAuditLog.Record("Administration", "Kick / Ban Ack", "Account", wOp, "Failed", pszErr);
+        }
+        pMsg->SkipRemaining();
+        return true;
+    }
     case OP_CHANGE_SHARD_DATA_ACK:
     case OP_LAUNCH_ACK:
     case OP_SHUTDOWN_ACK:
@@ -1518,7 +1930,6 @@ void CSMDashboardView::PaintDashboardCards(HDC hdc, int nW)
     CERT_DIVISION* pDiv = g_ServerArchitecture.GetCurrentDivision();
     SM_DIVISION_STATUS* pDivSt = pDiv ? g_ServerArchitecture.GetDivisionStatus(pDiv->byID) : NULL;
 
-    // Count real bodies, shards, machines, and faculty latency
     int nBodiesTotal = 0, nBodiesRunning = 0;
     DWORD dwLatSum = 0;
     int nLatCount = 0;
@@ -1639,7 +2050,6 @@ void CSMDashboardView::Paint(HDC hdc)
 
     FillSolidRect(hMemDC, rc, CLR_BG_APP);
 
-    // Page title header
     const char* pszTitle = "Live Operations Dashboard";
     const char* pszSub   = "Real-time telemetry from DivisionManager (GlobalManager)";
     switch (m_nPage)
@@ -1651,6 +2061,9 @@ void CSMDashboardView::Paint(HDC hdc)
     case SM_PAGE_SECURITY: pszTitle = "Security Groups & Permissions";  pszSub = "Authoritative permission matrix received from GlobalManager (0xB001 / 0x3306)"; break;
     case SM_PAGE_CONFIG:   pszTitle = "ServiceManager Configuration";   pszSub = "Loaded ServiceManager.cfg values and session metadata (credentials redacted)"; break;
     case SM_PAGE_AUDIT:    pszTitle = "Operator Audit History";         pszSub = "Chronological trail of all administrative actions sent during this session"; break;
+    case SM_PAGE_TOPOLOGY: pszTitle = "Server Topology & Inter-Server Cords"; pszSub = "Live SERVER_CORD connectivity graph from 0xB002 / 0x2005"; break;
+    case SM_PAGE_USERS:    pszTitle = "Online Users & Live Kick / Ban"; pszSub = "Query concurrent accounts via GlobalManager (0x7200) and disconnect/ban (0x7201)"; break;
+    case SM_PAGE_PLUGINS:  pszTitle = "Native Plugin Diagnostics";      pszSub = "Discovered SMPlugins\\*.dll modules, permission keys, and load status"; break;
     }
 
     SetBkMode(hMemDC, TRANSPARENT);
@@ -1710,7 +2123,9 @@ LRESULT CSMDashboardView::HandleListCustomDraw(NMLVCUSTOMDRAW* pDraw)
     SendMessageA(hList, LVM_GETITEMTEXTA, nRow, (LPARAM)&item);
 
     if (!_stricmp(szText, "Running") || !_stricmp(szText, "Operating") ||
-        !_stricmp(szText, "GRANTED") || !_stricmp(szText, "Yes") || !_stricmp(szText, "Success"))
+        !_stricmp(szText, "GRANTED") || !_stricmp(szText, "Yes") ||
+        !_stricmp(szText, "Success") || !_stricmp(szText, "Connected") ||
+        !_stricmp(szText, "Loaded"))
     {
         pDraw->clrText = CLR_SUCCESS;
     }
@@ -1719,7 +2134,8 @@ LRESULT CSMDashboardView::HandleListCustomDraw(NMLVCUSTOMDRAW* pDraw)
         pDraw->clrText = CLR_WARNING;
     }
     else if (!_stricmp(szText, "Offline") || !_stricmp(szText, "Closed") ||
-             !_stricmp(szText, "DENIED") || !_stricmp(szText, "Failed") || !_stricmp(szText, "Hidden"))
+             !_stricmp(szText, "DENIED") || !_stricmp(szText, "Failed") ||
+             !_stricmp(szText, "Hidden") || !_stricmp(szText, "Down"))
     {
         pDraw->clrText = CLR_DANGER;
     }
@@ -1775,13 +2191,18 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
         NMHDR* pHdr = (NMHDR*)lParam;
         if (pHdr && pHdr->code == NM_CUSTOMDRAW)
             return HandleListCustomDraw((NMLVCUSTOMDRAW*)lParam);
+        if (pHdr && pHdr->code == NM_DBLCLK && pHdr->hwndFrom == m_hPluginList)
+        {
+            ActionOpenSelectedPlugin();
+            return 0;
+        }
         break;
     }
     case WM_COMMAND:
     {
         WORD wId = LOWORD(wParam);
         WORD wCode = HIWORD(wParam);
-        if (wCode == EN_CHANGE && (wId == IDC_SRV_FILTER || wId == IDC_SEC_FILTER))
+        if (wCode == EN_CHANGE && (wId == IDC_SRV_FILTER || wId == IDC_SEC_FILTER || wId == IDC_TOPO_FILTER))
         {
             RefreshLiveData();
             return 0;
@@ -1817,6 +2238,10 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 
         case IDC_MACH_POLL:          ActionPollMachines(); return 0;
         case IDC_NOTICE_SEND_BTN:    ActionSendBroadcastNotice(); return 0;
+
+        case IDC_USER_QUERY_BTN:     ActionQueryOnlineUsers(); return 0;
+        case IDC_USER_BAN_BTN:       ActionBanSelectedUser(); return 0;
+        case IDC_PLUGIN_OPEN_BTN:    ActionOpenSelectedPlugin(); return 0;
 
         case IDC_AUDIT_EXPORT:       ActionExportAudit(); return 0;
         case IDC_AUDIT_CLEAR:        g_SMAuditLog.Clear(); RefreshLiveData(); return 0;

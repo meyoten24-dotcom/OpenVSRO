@@ -30,8 +30,8 @@ enum
 // Modernized native Win32 Operations Shell for OpenVSRO SMC.
 // Preserves 100% compatibility with CTabWindow, SMPlugins\*.dll, ISMPlugin, ISMNet,
 // ISMServerArchitecture, and sSMCSetting while adding a dark operations top bar,
-// collapsible searchable navigation sidebar, 8 real data-backed management views,
-// automatic plugin loading, live telemetry badges, and an operator audit log.
+// domain-grouped collapsible navigation sidebar, 11 real data-backed management views,
+// filterable log console toolbar, automatic plugin discovery, and an operator audit log.
 class CFrameWindow : public ServerFramework::CWin32SizeRuler
 {
 public:
@@ -58,6 +58,7 @@ public:
     LRESULT OnPaint(WPARAM wParam, LPARAM lParam);
     LRESULT OnTimer(WPARAM wParam, LPARAM lParam);
     LRESULT OnEraseBkgnd(WPARAM wParam, LPARAM lParam);
+    LRESULT OnCtlColorEdit(WPARAM wParam, LPARAM lParam);
     LRESULT OnNotify(WPARAM wParam, LPARAM lParam);
     LRESULT OnNavSelect(WPARAM wParam, LPARAM lParam);
     LRESULT OnLog(WPARAM wParam, LPARAM lParam);
@@ -68,11 +69,18 @@ public:
     LRESULT OnMeasureItem(WPARAM wParam, LPARAM lParam);
     LRESULT OnDrawItem(WPARAM wParam, LPARAM lParam);
 
+    LRESULT OnLogFilterChanged(WPARAM wParam, LPARAM lParam);
+    LRESULT OnLogSearchChanged(WPARAM wParam, LPARAM lParam);
+    LRESULT OnLogSaveBtn(WPARAM wParam, LPARAM lParam);
+    LRESULT OnLogClearBtn(WPARAM wParam, LPARAM lParam);
+
 private:
     void LayoutShell();
     void PaintTopBar(HDC hdc, int nW);
+    void PaintLogHeader(HDC hdc, int nX, int nY, int nW);
     void SyncSidebarPluginsAndBadges();
     void SwitchWorkspace(int nNavId);
+    void ApplyLogFilter();
 
 public:
     DWORD               m_dw8C;
@@ -82,6 +90,13 @@ public:
 
     CSMNavSidebar       m_NavSidebar;
     CSMDashboardView    m_DashboardView;
+
+    // Docked log console filter toolbar controls
+    HWND                m_hLogSevCombo;
+    HWND                m_hLogSearchEdit;
+    HWND                m_hBtnLogSave;
+    HWND                m_hBtnLogClear;
+
     bool                m_bShowSidebar;
     bool                m_bShowLog;
     bool                m_bPluginsLoaded;

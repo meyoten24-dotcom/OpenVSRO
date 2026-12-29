@@ -35,10 +35,16 @@ enum
     ID_LOG_SAVE             = 0x101,
     ID_LOG_CLEAR            = 0x102,
 
+    IDC_LOG_SEV_COMBO       = 5201,
+    IDC_LOG_SEARCH_EDIT     = 5202,
+    IDC_LOG_SAVE_BTN        = 5203,
+    IDC_LOG_CLEAR_BTN       = 5204,
+
     SMC_UI_TIMER_ID         = 0x7701,
     SMC_TOPBAR_HEIGHT       = 44,
-    SMC_SIDEBAR_WIDTH       = 232,
-    SMC_LOG_HEIGHT          = 168,
+    SMC_SIDEBAR_WIDTH       = 236,
+    SMC_LOG_HEADER_HEIGHT   = 30,
+    SMC_LOG_HEIGHT          = 186,
 };
 
 static void StripColorCodes(const char* pszSrc, char* pszDst, size_t cbDst)
@@ -60,6 +66,10 @@ static void StripColorCodes(const char* pszSrc, char* pszDst, size_t cbDst)
 
 CFrameWindow::CFrameWindow()
     : m_dw8C(0),
+      m_hLogSevCombo(NULL),
+      m_hLogSearchEdit(NULL),
+      m_hBtnLogSave(NULL),
+      m_hBtnLogClear(NULL),
       m_bShowSidebar(true),
       m_bShowLog(true),
       m_bPluginsLoaded(false),
@@ -121,6 +131,33 @@ bool CFrameWindow::Create(HINSTANCE hInstance)
         return false;
     }
 
+    // Docked log console filter toolbar controls
+    m_hLogSevCombo = CreateWindowExA(0, "COMBOBOX", "",
+                                     WS_CHILD | WS_VISIBLE | CBS_DROPDOWNLIST | WS_VSCROLL,
+                                     0, 0, 108, 160, m_hWnd, (HMENU)(INT_PTR)IDC_LOG_SEV_COMBO, hInstance, NULL);
+    SendMessageA(m_hLogSevCombo, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontSmall, TRUE);
+    SendMessageA(m_hLogSevCombo, CB_ADDSTRING, 0, (LPARAM)"All Levels");
+    SendMessageA(m_hLogSevCombo, CB_ADDSTRING, 0, (LPARAM)"Notify Only");
+    SendMessageA(m_hLogSevCombo, CB_ADDSTRING, 0, (LPARAM)"Warnings Only");
+    SendMessageA(m_hLogSevCombo, CB_ADDSTRING, 0, (LPARAM)"Fatal Only");
+    SendMessageA(m_hLogSevCombo, CB_SETCURSEL, 0, 0);
+
+    m_hLogSearchEdit = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
+                                       WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL,
+                                       0, 0, 210, 22, m_hWnd, (HMENU)(INT_PTR)IDC_LOG_SEARCH_EDIT, hInstance, NULL);
+    SendMessageA(m_hLogSearchEdit, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontSmall, TRUE);
+    SendMessageA(m_hLogSearchEdit, 0x1501 /*EM_SETCUEBANNER*/, FALSE, (LPARAM)L"Filter console logs...");
+
+    m_hBtnLogSave = CreateWindowExA(0, "BUTTON", "Save Log",
+                                    WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+                                    0, 0, 72, 22, m_hWnd, (HMENU)(INT_PTR)IDC_LOG_SAVE_BTN, hInstance, NULL);
+    SendMessageA(m_hBtnLogSave, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontSmall, TRUE);
+
+    m_hBtnLogClear = CreateWindowExA(0, "BUTTON", "Clear",
+                                     WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+                                     0, 0, 58, 22, m_hWnd, (HMENU)(INT_PTR)IDC_LOG_CLEAR_BTN, hInstance, NULL);
+    SendMessageA(m_hBtnLogClear, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontSmall, TRUE);
+
     InsertCommandHandler(ID_APP_EXIT,           &CFrameWindow::OnExit);
     InsertCommandHandler(ID_APP_LOADPLUGINS,    &CFrameWindow::OnLoadPlugins);
     InsertCommandHandler(ID_VIEW_DASHBOARD,     &CFrameWindow::OnViewDashboard);
@@ -131,10 +168,20 @@ bool CFrameWindow::Create(HINSTANCE hInstance)
     InsertCommandHandler(ID_VIEW_EXPORT_AUDIT,  &CFrameWindow::OnViewExportAudit);
     InsertCommandHandler(ID_HELP_ABOUT,         &CFrameWindow::OnHelpAbout);
 
+    // Note: CWindowBase::DispatchCommandHandler indexes m_mapCmdHandler by the full wParam
+    // (MAKEWPARAM(id, notifyCode)); register the exact notification WPARAMs for toolbar controls.
+    m_mapCmdHandler.insert(std::make_pair((UINT)MAKEWPARAM(IDC_LOG_SEV_COMBO, CBN_SELCHANGE),
+                                          static_cast<PFN_WINDOW_HANDLER>(&CFrameWindow::OnLogFilterChanged)));
+    m_mapCmdHandler.insert(std::make_pair((UINT)MAKEWPARAM(IDC_LOG_SEARCH_EDIT, EN_CHANGE),
+                                          static_cast<PFN_WINDOW_HANDLER>(&CFrameWindow::OnLogSearchChanged)));
+    InsertCommandHandler(IDC_LOG_SAVE_BTN,      &CFrameWindow::OnLogSaveBtn);
+    InsertCommandHandler(IDC_LOG_CLEAR_BTN,     &CFrameWindow::OnLogClearBtn);
+
     InsertMsgHandler(WM_SIZE,               &CFrameWindow::OnSize);
     InsertMsgHandler(WM_PAINT,              &CFrameWindow::OnPaint);
     InsertMsgHandler(WM_TIMER,              &CFrameWindow::OnTimer);
     InsertMsgHandler(WM_ERASEBKGND,         &CFrameWindow::OnEraseBkgnd);
+    InsertMsgHandler(WM_CTLCOLOREDIT,       &CFrameWindow::OnCtlColorEdit);
     InsertMsgHandler(WM_NOTIFY,             &CFrameWindow::OnNotify);
     InsertMsgHandler(WM_SM_NAV_SELECT,      &CFrameWindow::OnNavSelect);
     InsertMsgHandler(WM_SM_LOG,             &CFrameWindow::OnLog);
@@ -201,15 +248,38 @@ void CFrameWindow::LayoutShell()
         m_TabWindow.LayoutTabs();
     }
 
-    if (IsWindow(m_LogWindow.m_hWnd))
+    int nLogTop = nWorkY + nWorkH;
+    bool bLogVis = m_bShowLog && (nLogH > SMC_LOG_HEADER_HEIGHT + 10);
+    auto showLogCtrl = [&](HWND h)
     {
-        ShowWindow(m_LogWindow.m_hWnd, m_bShowLog ? SW_SHOW : SW_HIDE);
-        if (m_bShowLog)
-            MoveWindow(m_LogWindow.m_hWnd, nWorkX, nWorkY + nWorkH + 1, nWorkW, nLogH - 1, TRUE);
+        if (IsWindow(h))
+            ShowWindow(h, bLogVis ? SW_SHOW : SW_HIDE);
+    };
+    showLogCtrl(m_hLogSevCombo);
+    showLogCtrl(m_hLogSearchEdit);
+    showLogCtrl(m_hBtnLogSave);
+    showLogCtrl(m_hBtnLogClear);
+    showLogCtrl(m_LogWindow.m_hWnd);
+
+    if (bLogVis)
+    {
+        int nBtnClearX = nWorkX + nWorkW - 66;
+        int nBtnSaveX  = nBtnClearX - 78;
+        int nSearchX   = nBtnSaveX - 218;
+        int nComboX    = nSearchX - 116;
+
+        if (nComboX > nWorkX + 120)
+        {
+            MoveWindow(m_hLogSevCombo,   nComboX,    nLogTop + 4, 110, 160, TRUE);
+            MoveWindow(m_hLogSearchEdit, nSearchX,   nLogTop + 4, 212,  22, TRUE);
+            MoveWindow(m_hBtnLogSave,    nBtnSaveX,  nLogTop + 4,  72,  22, TRUE);
+            MoveWindow(m_hBtnLogClear,   nBtnClearX, nLogTop + 4,  58,  22, TRUE);
+        }
+        MoveWindow(m_LogWindow.m_hWnd, nWorkX, nLogTop + SMC_LOG_HEADER_HEIGHT,
+                   nWorkW, nLogH - SMC_LOG_HEADER_HEIGHT, TRUE);
     }
 
-    RECT rcBar = { 0, 0, nW, SMC_TOPBAR_HEIGHT };
-    InvalidateRect(m_hWnd, &rcBar, FALSE);
+    InvalidateRect(m_hWnd, NULL, FALSE);
 }
 
 void CFrameWindow::PaintTopBar(HDC hdc, int nW)
@@ -220,7 +290,6 @@ void CFrameWindow::PaintTopBar(HDC hdc, int nW)
     RECT rcDiv = { 0, SMC_TOPBAR_HEIGHT - 1, nW, SMC_TOPBAR_HEIGHT };
     FillSolidRect(hdc, rcDiv, CLR_BORDER);
 
-    // Brand accent dot + title
     RECT rcBrandMark = { 14, 15, 22, 29 };
     DrawRoundedCard(hdc, rcBrandMark, CLR_ACCENT, CLR_ACCENT, 4);
 
@@ -230,15 +299,13 @@ void CFrameWindow::PaintTopBar(HDC hdc, int nW)
     RECT rcBrand = { 30, 0, 224, SMC_TOPBAR_HEIGHT };
     DrawTextA(hdc, "OpenVSRO SMC", -1, &rcBrand, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
-    // Breadcrumb
     char szCrumb[192] = { 0 };
     m_NavSidebar.GetItemBreadcrumb(m_nActiveNavId, szCrumb, sizeof(szCrumb));
     SelectObject(hdc, g_SMTheme.m_hFontBody);
     SetTextColor(hdc, CLR_TEXT_SECONDARY);
-    RECT rcCrumb = { 244, 0, nW - 410, SMC_TOPBAR_HEIGHT };
+    RECT rcCrumb = { 244, 0, nW - 510, SMC_TOPBAR_HEIGHT };
     DrawTextA(hdc, szCrumb, -1, &rcCrumb, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
-    // Right-side live status pills: Division + Operator + Connection state
     CERT_DIVISION* pDiv = g_ServerArchitecture.GetCurrentDivision();
     CERT_DATA_GROUP* pGrp = g_ServerArchitecture.FindSecurityGroup(g_SMCSetting.bySecurityGroup);
 
@@ -250,19 +317,50 @@ void CFrameWindow::PaintTopBar(HDC hdc, int nW)
     char szDiv[96];
     sprintf_s(szDiv, sizeof(szDiv), "Div: %s", pDiv ? pDiv->szName : "--");
 
-    RECT rcConn = { nW - 118, 10, nW - 14, SMC_TOPBAR_HEIGHT - 10 };
+    char szAlert[48];
+    int nWarn = m_LogWindow.GetWarningCount();
+    int nFatal = m_LogWindow.GetFatalCount();
+    sprintf_s(szAlert, sizeof(szAlert), "W:%d  F:%d", nWarn, nFatal);
+
+    RECT rcConn = { nW - 114, 10, nW - 14, SMC_TOPBAR_HEIGHT - 10 };
     DrawStatusPill(hdc, rcConn,
                    m_bConnected ? "CONNECTED" : "OFFLINE",
                    m_bConnected ? CLR_SUCCESS_BG : CLR_DANGER_BG,
                    m_bConnected ? CLR_SUCCESS : CLR_DANGER,
                    g_SMTheme.m_hFontSmall);
 
-    RECT rcOp = { nW - 280, 10, nW - 126, SMC_TOPBAR_HEIGHT - 10 };
+    RECT rcOp = { nW - 274, 10, nW - 122, SMC_TOPBAR_HEIGHT - 10 };
     DrawStatusPill(hdc, rcOp, szOp, CLR_BG_CARD, CLR_TEXT_PRIMARY, g_SMTheme.m_hFontSmall);
 
-    RECT rcDivPill = { nW - 404, 10, nW - 288, SMC_TOPBAR_HEIGHT - 10 };
+    RECT rcDivPill = { nW - 398, 10, nW - 282, SMC_TOPBAR_HEIGHT - 10 };
     DrawStatusPill(hdc, rcDivPill, szDiv, CLR_INFO_BG, CLR_INFO, g_SMTheme.m_hFontSmall);
 
+    RECT rcAlert = { nW - 498, 10, nW - 406, SMC_TOPBAR_HEIGHT - 10 };
+    COLORREF clrABg = (nFatal > 0) ? CLR_DANGER_BG : ((nWarn > 0) ? CLR_WARNING_BG : CLR_BG_CARD);
+    COLORREF clrAFg = (nFatal > 0) ? CLR_DANGER    : ((nWarn > 0) ? CLR_WARNING    : CLR_TEXT_SECONDARY);
+    DrawStatusPill(hdc, rcAlert, szAlert, clrABg, clrAFg, g_SMTheme.m_hFontSmall);
+
+    SelectObject(hdc, hOldFont);
+}
+
+void CFrameWindow::PaintLogHeader(HDC hdc, int nX, int nY, int nW)
+{
+    RECT rcHdr = { nX, nY, nX + nW, nY + SMC_LOG_HEADER_HEIGHT };
+    FillSolidRect(hdc, rcHdr, CLR_BG_TOOLBAR);
+
+    RECT rcTopSep = { nX, nY, nX + nW, nY + 1 };
+    FillSolidRect(hdc, rcTopSep, CLR_BORDER);
+    RECT rcBotSep = { nX, nY + SMC_LOG_HEADER_HEIGHT - 1, nX + nW, nY + SMC_LOG_HEADER_HEIGHT };
+    FillSolidRect(hdc, rcBotSep, CLR_BORDER);
+
+    SetBkMode(hdc, TRANSPARENT);
+    HGDIOBJ hOldFont = SelectObject(hdc, g_SMTheme.m_hFontSmall);
+    SetTextColor(hdc, CLR_TEXT_SECONDARY);
+    char szLbl[96];
+    sprintf_s(szLbl, sizeof(szLbl), "CONSOLE LOG  (%d total | %d warnings | %d fatal)",
+              m_LogWindow.GetTotalCount(), m_LogWindow.GetWarningCount(), m_LogWindow.GetFatalCount());
+    RECT rcLbl = { nX + 12, nY, nX + 340, nY + SMC_LOG_HEADER_HEIGHT };
+    DrawTextA(hdc, szLbl, -1, &rcLbl, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
     SelectObject(hdc, hOldFont);
 }
 
@@ -283,12 +381,26 @@ void CFrameWindow::SyncSidebarPluginsAndBadges()
             ++nRunBodies;
     }
 
+    int nTotCords = 0, nUpCords = 0;
+    ServerCordList* pCords = g_ServerArchitecture.GetServerCordList();
+    for (ServerCordList::iterator it = pCords->begin(); it != pCords->end(); ++it)
+    {
+        if (!*it) continue;
+        ++nTotCords;
+        if ((*it)->dwStatus != 0 && (*it)->dwStatus != SM_CORD_STATUS_DOWN)
+            ++nUpCords;
+    }
+
     int nShards = (int)g_ServerArchitecture.GetShardList()->size();
-    char szSrv[24], szShd[24], szPlg[24];
+    char szSrv[24], szShd[24], szCrd[24], szPlg[24];
     sprintf_s(szSrv, sizeof(szSrv), "%d/%d", nRunBodies, nTotBodies);
     sprintf_s(szShd, sizeof(szShd), "%d", nShards);
+    sprintf_s(szCrd, sizeof(szCrd), "%d/%d", nUpCords, nTotCords);
     sprintf_s(szPlg, sizeof(szPlg), "%u", (unsigned)vecNames.size());
-    m_NavSidebar.SetStatusBadges(nTotBodies ? szSrv : "", nShards ? szShd : "", szPlg);
+    m_NavSidebar.SetStatusBadges(nTotBodies ? szSrv : "",
+                                 nShards ? szShd : "",
+                                 nTotCords ? szCrd : "",
+                                 szPlg);
 }
 
 void CFrameWindow::SwitchWorkspace(int nNavId)
@@ -333,6 +445,22 @@ void CFrameWindow::SwitchWorkspace(int nNavId)
     InvalidateRect(m_hWnd, &rcBar, FALSE);
 }
 
+void CFrameWindow::ApplyLogFilter()
+{
+    int nSev = -1;
+    if (IsWindow(m_hLogSevCombo))
+    {
+        LRESULT sel = SendMessageA(m_hLogSevCombo, CB_GETCURSEL, 0, 0);
+        if (sel == 1) nSev = 0;
+        else if (sel == 2) nSev = 1;
+        else if (sel == 3) nSev = 2;
+    }
+    char szSearch[128] = { 0 };
+    if (IsWindow(m_hLogSearchEdit))
+        GetWindowTextA(m_hLogSearchEdit, szSearch, sizeof(szSearch));
+    m_LogWindow.SetFilter(nSev, szSearch);
+}
+
 void CFrameWindow::ClearPlugins()
 {
     m_listPlugin.clear();
@@ -343,6 +471,8 @@ bool CFrameWindow::LoadPlugins()
     if (m_bPluginsLoaded)
         return true;
 
+    std::vector<SM_PLUGIN_INFO_ROW> vecInv;
+
     char szPattern[MAX_PATH];
     if (StringCchPrintfA(szPattern, MAX_PATH, ".\\SMPlugins\\*.dll") != S_OK)
         return false;
@@ -351,6 +481,7 @@ bool CFrameWindow::LoadPlugins()
     if (hFind == INVALID_HANDLE_VALUE)
     {
         m_bPluginsLoaded = true;
+        m_DashboardView.SetPluginInventory(vecInv);
         SyncSidebarPluginsAndBadges();
         return true;
     }
@@ -368,10 +499,19 @@ bool CFrameWindow::LoadPlugins()
             szName[strlen(szName) - 1] = 0;
             sprintf_s(szSecurityDesc, MAX_PATH, "SMC_Plugin_%s", szName);
         }
+
+        SM_PLUGIN_INFO_ROW row;
+        row.strFileName      = fd.cFileName;
+        row.strTabName       = szName;
+        row.strPermissionKey = szSecurityDesc;
+        row.nNavId           = -1;
+
         if (!g_ServerArchitecture.HasPermission(szSecurityDesc))
         {
             SMLog(SM_LOG_WARNING, "permission denied, plugin: %s, SecurityDesc: %s",
                   fd.cFileName, szSecurityDesc);
+            row.strStatus = "DENIED";
+            vecInv.push_back(row);
             continue;
         }
         char szPath[MAX_PATH];
@@ -381,6 +521,8 @@ bool CFrameWindow::LoadPlugins()
         {
             SMLog(SM_LOG_WARNING, "LoadLibrary failed for plugin: %s (err=%lu)",
                   fd.cFileName, (unsigned long)GetLastError());
+            row.strStatus = "Failed";
+            vecInv.push_back(row);
             continue;
         }
         PFN_CREATE_PLUGIN pfnCreatePlugin =
@@ -388,6 +530,8 @@ bool CFrameWindow::LoadPlugins()
         if (!pfnCreatePlugin)
         {
             FreeLibrary(hModule);
+            row.strStatus = "Failed";
+            vecInv.push_back(row);
             continue;
         }
         sPluginCreateInfo info;
@@ -405,6 +549,8 @@ bool CFrameWindow::LoadPlugins()
         if (!pfnCreatePlugin(&info))
         {
             FreeLibrary(hModule);
+            row.strStatus = "Failed";
+            vecInv.push_back(row);
             continue;
         }
         SMLog(SM_LOG_NOTIFY, "plugin loaded : ^4%s", fd.cFileName);
@@ -413,13 +559,20 @@ bool CFrameWindow::LoadPlugins()
         pPlugin->hModule = hModule;
         pPlugin->pPlugin = info.pPlugin;
         pPlugin->strName = info.pszName ? info.pszName : szName;
+        int nPlugIdx = (int)m_listPlugin.size();
         m_listPlugin.push_back(pPlugin);
         m_TabWindow.AddTab(pPlugin->strName.c_str(), info.pPlugin->GetHWnd());
+
+        row.strTabName = pPlugin->strName;
+        row.strStatus  = "Loaded";
+        row.nNavId     = SM_PAGE_PLUGIN_BASE + nPlugIdx;
+        vecInv.push_back(row);
     } while (FindNextFileA(hFind, &fd));
     FindClose(hFind);
 
     m_bPluginsLoaded = true;
     EnableMenuItem(GetMenu(m_hWnd), ID_APP_LOADPLUGINS, MF_GRAYED | MF_DISABLED);
+    m_DashboardView.SetPluginInventory(vecInv);
     SyncSidebarPluginsAndBadges();
     return true;
 }
@@ -494,14 +647,42 @@ LRESULT CFrameWindow::OnHelpAbout(WPARAM, LPARAM)
               "Protocol Version: %d\n"
               "Division Manager: %s:%u\n"
               "Loaded Native Plugins: %u\n"
-              "Audit Entries (Session): %u\n\n"
+              "Audit Entries (Session): %u\n"
+              "Console Warnings / Fatal: %d / %d\n\n"
               "100%% Native Win32 C++ — Full SMPlugins ABI Compatibility.",
               SMC_PROTOCOL_VERSION,
               g_SMCSetting.szDivisionManagerIP[0] ? g_SMCSetting.szDivisionManagerIP : "(unset)",
               (unsigned)g_SMCSetting.wDivisionManagerPort,
               (unsigned)m_listPlugin.size(),
-              (unsigned)g_SMAuditLog.GetCount());
+              (unsigned)g_SMAuditLog.GetCount(),
+              m_LogWindow.GetWarningCount(),
+              m_LogWindow.GetFatalCount());
     MessageBoxA(m_hWnd, szAbout, "About OpenVSRO SMC", MB_ICONINFORMATION);
+    return 0;
+}
+
+LRESULT CFrameWindow::OnLogFilterChanged(WPARAM, LPARAM)
+{
+    ApplyLogFilter();
+    return 0;
+}
+
+LRESULT CFrameWindow::OnLogSearchChanged(WPARAM, LPARAM)
+{
+    ApplyLogFilter();
+    return 0;
+}
+
+LRESULT CFrameWindow::OnLogSaveBtn(WPARAM, LPARAM)
+{
+    m_LogWindow.Save();
+    return 0;
+}
+
+LRESULT CFrameWindow::OnLogClearBtn(WPARAM, LPARAM)
+{
+    m_LogWindow.Clear();
+    InvalidateRect(m_hWnd, NULL, FALSE);
     return 0;
 }
 
@@ -522,13 +703,12 @@ LRESULT CFrameWindow::OnPaint(WPARAM, LPARAM)
     if (nW > 0 && nH > 0)
     {
         PaintTopBar(hdc, nW);
-        // 1px horizontal divider above docked log console
         if (m_bShowLog)
         {
             int nSideW = m_bShowSidebar ? SMC_SIDEBAR_WIDTH : 0;
             int nLogH  = (SMC_LOG_HEIGHT > nH / 2) ? (nH / 2) : SMC_LOG_HEIGHT;
-            RECT rcLogSep = { nSideW, nH - nLogH, nW, nH - nLogH + 1 };
-            FillSolidRect(hdc, rcLogSep, CLR_BORDER);
+            if (nLogH > SMC_LOG_HEADER_HEIGHT + 10)
+                PaintLogHeader(hdc, nSideW, nH - nLogH, nW - nSideW);
         }
     }
     EndPaint(m_hWnd, &ps);
@@ -549,6 +729,14 @@ LRESULT CFrameWindow::OnTimer(WPARAM wParam, LPARAM)
 LRESULT CFrameWindow::OnEraseBkgnd(WPARAM, LPARAM)
 {
     return 1;
+}
+
+LRESULT CFrameWindow::OnCtlColorEdit(WPARAM wParam, LPARAM)
+{
+    HDC hdcEdit = (HDC)wParam;
+    SetTextColor(hdcEdit, CLR_TEXT_PRIMARY);
+    SetBkColor(hdcEdit, CLR_BG_SURFACE);
+    return (LRESULT)g_SMTheme.m_hBrSurface;
 }
 
 LRESULT CFrameWindow::OnNavSelect(WPARAM wParam, LPARAM)
@@ -574,12 +762,14 @@ LRESULT CFrameWindow::OnNotify(WPARAM wParam, LPARAM lParam)
         case ID_LOG_SAVE_AND_CLEAR:
             m_LogWindow.Save();
             m_LogWindow.Clear();
+            InvalidateRect(m_hWnd, NULL, FALSE);
             break;
         case ID_LOG_SAVE:
             m_LogWindow.Save();
             break;
         case ID_LOG_CLEAR:
             m_LogWindow.Clear();
+            InvalidateRect(m_hWnd, NULL, FALSE);
             break;
         }
         return 0;
@@ -658,6 +848,20 @@ LRESULT CFrameWindow::OnLog(WPARAM, LPARAM lParam)
     *pMsg >> strText;
     m_LogWindow.AddLog(dwFlags, strText.c_str());
     g_pBSNet->ReleaseMsg(pMsg);
+
+    // Repaint top alert pill + log header counts
+    RECT rc;
+    GetClientRect(&rc);
+    RECT rcBar = { 0, 0, rc.right - rc.left, SMC_TOPBAR_HEIGHT };
+    InvalidateRect(m_hWnd, &rcBar, FALSE);
+    if (m_bShowLog)
+    {
+        int nSideW = m_bShowSidebar ? SMC_SIDEBAR_WIDTH : 0;
+        int nH = rc.bottom - rc.top;
+        int nLogH = (SMC_LOG_HEIGHT > nH / 2) ? (nH / 2) : SMC_LOG_HEIGHT;
+        RECT rcHdr = { nSideW, nH - nLogH, nSideW + 340, nH - nLogH + SMC_LOG_HEADER_HEIGHT };
+        InvalidateRect(m_hWnd, &rcHdr, FALSE);
+    }
     return 0;
 }
 
@@ -724,11 +928,17 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
                 SMLog(SM_LOG_FATAL, "fresh security data failed ..!!");
             }
         }
+        bool bHandled = false;
         for (SMPluginList::iterator it = m_listPlugin.begin(); it != m_listPlugin.end(); ++it)
         {
             if ((*it)->pPlugin->OnMsg(NULL, pMassive))
+            {
+                bHandled = true;
                 break;
+            }
         }
+        if (!bHandled)
+            m_DashboardView.HandleFallbackMassiveReply(pMassive);
         pMassive->Free();
     }
     return 0;
@@ -756,7 +966,6 @@ LRESULT CFrameWindow::OnArchReady(WPARAM, LPARAM)
 {
     g_SMAuditLog.Record("Session", "Architecture Ready", "DivisionManager", 0xB002, "Success", "Server topology loaded");
 
-    // Automatically load all authorized native SMPlugins\*.dll once architecture is ready.
     LoadPlugins();
 
     SyncSidebarPluginsAndBadges();

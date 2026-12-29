@@ -1,6 +1,8 @@
 #pragma once
 
 #include <windows.h>
+#include <string>
+#include <vector>
 
 #include "ServerFramework/WindowBase.h"
 
@@ -10,27 +12,43 @@ enum
     SMC_LOG_LIST_ID     = 0x100,
 };
 
-// The console's log list (vftable 0x494EB8, 112 bytes: no members of its own), the bottom pane
-// of the frame window: a report list view with the columns Type, Log and Time.
+struct SM_LOG_ENTRY
+{
+    DWORD       dwFlags;
+    std::string strText;
+    std::string strTime;
+};
+
+// The console's log list: a dark-themed report ListView with severity filtering,
+// live search, warning/fatal counters, and full-history export.
 class CLogWindow : public ServerFramework::CWindowBase
 {
 public:
-    // 0x4042C0
     CLogWindow();
-    // 0x404340 (deleting 0x404320)
     virtual ~CLogWindow();
 
-    // 0x404390: the list view (child 0x100 of hParent) with its columns and the font of the
-    // user's language.
     bool Create(HWND hParent, HINSTANCE hInstance);
-    // 0x404460: appends a line (type from the severity of dwFlags, the text, the local time)
-    // and scrolls to it. The item data is dwFlags.
     void AddLog(DWORD dwFlags, const char* pszText);
-    // 0x404620: every line to <exe folder>\SMCReportLog_[<date> <time>].txt.
     void Save();
-    // 0x404A60
     void Clear();
 
-    // 0x404440: "notify", "warnning", "fatal", "unknown" for severities 0..3 (dwFlags >> 24).
+    // Severity filter: -1 = All, 0 = Notify, 1 = Warning, 2 = Fatal.
+    void SetFilter(int nSeverityFilter, const char* pszSearch);
+    int  GetWarningCount() const { return m_nWarnCount; }
+    int  GetFatalCount() const   { return m_nFatalCount; }
+    int  GetTotalCount() const   { return (int)m_vecEntries.size(); }
+
     static const char* GetSeverityName(DWORD dwFlags);
+
+private:
+    bool MatchesFilter(const SM_LOG_ENTRY& entry) const;
+    void AppendEntryToList(const SM_LOG_ENTRY& entry);
+    void RebuildFilteredView();
+
+private:
+    std::vector<SM_LOG_ENTRY>   m_vecEntries;
+    int                         m_nSeverityFilter;
+    std::string                 m_strSearchFilter;
+    int                         m_nWarnCount;
+    int                         m_nFatalCount;
 };

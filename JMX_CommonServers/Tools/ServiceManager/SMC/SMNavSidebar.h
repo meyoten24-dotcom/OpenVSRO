@@ -15,6 +15,9 @@ enum SM_NAV_PAGE
     SM_PAGE_SECURITY        = 5,
     SM_PAGE_CONFIG          = 6,
     SM_PAGE_AUDIT           = 7,
+    SM_PAGE_TOPOLOGY        = 8,
+    SM_PAGE_USERS           = 9,
+    SM_PAGE_PLUGINS         = 10,
     SM_PAGE_PLUGIN_BASE     = 100,  // SM_PAGE_PLUGIN_BASE + plugin index
 };
 
@@ -28,7 +31,7 @@ enum
 struct SM_NAV_ITEM
 {
     int         nId;            // SM_NAV_PAGE or -1 for category header
-    int         nCategoryIdx;   // parent category index
+    int         nCategoryIdx;   // 0..5
     bool        bIsCategory;
     bool        bCollapsed;
     std::string strLabel;
@@ -37,7 +40,7 @@ struct SM_NAV_ITEM
 };
 
 // Modern dark collapsible navigation sidebar with live search filter and
-// automatic plugin discovery entries. Pure Win32 + double-buffered GDI.
+// domain-grouped native SMPlugins\*.dll discovery. Pure Win32 + double-buffered GDI.
 class CSMNavSidebar
 {
 public:
@@ -51,16 +54,17 @@ public:
     void SetActiveItem(int nId);
     int  GetActiveItem() const { return m_nActiveId; }
 
-    // Synchronizes the "NATIVE PLUGINS" section with loaded SMPlugins\*.dll names.
+    // Synchronizes loaded SMPlugins\*.dll entries into their matching operational categories.
     void SetPluginNames(const std::vector<std::string>& vecNames);
-    // Updates the live online/total badge on Dashboard/Servers items.
+    // Updates live operational badges on sidebar items.
     void SetStatusBadges(const char* pszServerBadge, const char* pszShardBadge,
-                         const char* pszPluginBadge);
+                         const char* pszCordBadge, const char* pszPluginBadge);
 
     const char* GetItemLabel(int nId) const;
     const char* GetItemBreadcrumb(int nId, char* pszOut, size_t cbOut) const;
 
 private:
+    static int ClassifyPluginCategory(const std::string& strName);
     void RebuildItems();
     void ComputeVisibleLayout();
     void Paint(HDC hdc);
@@ -71,6 +75,8 @@ private:
     LRESULT HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 private:
+    enum { NAV_CAT_COUNT = 6 };
+
     HWND                        m_hWnd;
     HWND                        m_hParent;
     HWND                        m_hSearchEdit;
@@ -79,10 +85,11 @@ private:
     int                         m_nHoverIndex;
     int                         m_nScrollY;
     bool                        m_bTrackingMouse;
-    bool                        m_abCatCollapsed[3];
+    bool                        m_abCatCollapsed[NAV_CAT_COUNT];
     std::string                 m_strFilter;
     std::string                 m_strServerBadge;
     std::string                 m_strShardBadge;
+    std::string                 m_strCordBadge;
     std::string                 m_strPluginBadge;
     std::vector<std::string>    m_vecPlugins;
     std::vector<SM_NAV_ITEM>    m_vecAllItems;
