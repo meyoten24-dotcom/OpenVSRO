@@ -28,6 +28,8 @@
 
 using ServerFramework::CMassiveMsg;
 
+extern sSMCSetting g_SMCSetting;
+
 static int g_nFailed = 0;
 static int g_nLogLines = 0;
 static std::string g_strLastLog;
@@ -51,11 +53,6 @@ static void WriteOneRecordList(CMassiveMsg* pMsg, const T& rec)
 {
     WriteByte(pMsg, 1);
     pMsg->Write(&rec, (int)sizeof(T));
-    WriteByte(pMsg, 0);
-}
-
-static void WriteEmptyRecordList(CMassiveMsg* pMsg)
-{
     WriteByte(pMsg, 0);
 }
 
@@ -247,9 +244,10 @@ static void TestArchitectureSecurityAndLiveUpdates()
     pStRead->Free();
 
     CHECK(g_ServerArchitecture.FindServerBody(9)->nState == SM_BODY_STATE_RUNNING);
-    DWORD nCords = 0, nConn = 0;
-    g_ServerArchitecture.CountServerCords(9, &nCords, &nConn);
-    CHECK(nCords == 1 && nConn == 1);
+    WORD wQueryBody = 9;
+    DWORD nCords = 0, nUp = 0, nDown = 0;
+    g_ServerArchitecture.CountServerCords(&wQueryBody, &nCords, &nUp, &nDown);
+    CHECK(nCords == 1 && nUp == 1 && nDown == 0);
 
     // 4. Exercise 0xB204 live user count update
     CMsg* pUc = g_pBSNet->AllocMsg(FALSE);
@@ -263,7 +261,7 @@ static void TestArchitectureSecurityAndLiveUpdates()
     SM_DIVISION_STATUS* pDivSt = g_ServerArchitecture.GetDivisionStatus(1);
     SM_SHARD_STATUS* pShSt = g_ServerArchitecture.GetShardStatus(64);
     CHECK(pDivSt && pDivSt->dwUserCount == 42 && pDivSt->dwDailyVisitors == 120 && pDivSt->dwTotalVisitors == 9999);
-    CHECK(pShSt && pShSt->wUserCount == 42);
+    CHECK(pShSt && pShSt->dwUserCount == 42);
 
     // 5. Exercise shard service type updates (0xB012 / 0xB011)
     g_ServerArchitecture.SetShardServiceType(64, SM_SHARD_SERVICE_OPERATING);
