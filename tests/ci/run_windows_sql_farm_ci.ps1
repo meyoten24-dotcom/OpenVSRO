@@ -8,7 +8,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$BinDir,
     [string]$SqlPass = "OpenVsroCi#2026!",
-    [string]$WorkDir = ""
+    [string]$WorkDir = "",
+    [string]$StampFile = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -134,6 +135,19 @@ $smokePy = Join-Path $RepoRoot "tests\ci\windows_farm_smoke_test.py"
 
 if ($LASTEXITCODE -ne 0) {
     throw "windows_farm_smoke_test.py failed with exit code $LASTEXITCODE"
+}
+
+if (-not [string]::IsNullOrWhiteSpace($StampFile)) {
+    $stampDir = Split-Path -Parent $StampFile
+    if (-not [string]::IsNullOrWhiteSpace($stampDir)) {
+        New-Item -ItemType Directory -Force -Path $stampDir | Out-Null
+    }
+    $summaryJson = Join-Path $WorkDir "run\reports\integration_summary.json"
+    if (Test-Path $summaryJson) {
+        Copy-Item $summaryJson $StampFile -Force
+    } else {
+        "PASSED" | Out-File -FilePath $StampFile -Encoding utf8
+    }
 }
 
 Write-Host "=== [BLK-01 & BLK-03] ALL LIVE SQL SERVER + WINDOWS FARM + NATIVE SMC CHECKS PASSED ==="

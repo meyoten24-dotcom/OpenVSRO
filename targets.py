@@ -751,8 +751,8 @@ def describe(b, o):
             'tests\\ci\\windows_farm_smoke_test.py',
             'tests\\ci\\bootstrap_sql.sql',
         ],
-        'powershell -NoProfile -ExecutionPolicy Bypass -File tests\\ci\\run_windows_sql_farm_ci.ps1 '
-        '-BinDir %s && echo PASSED > %s' % (BIN, farm_test_stamp),
+        'cmd /c powershell -NoProfile -ExecutionPolicy Bypass -File tests\\ci\\run_windows_sql_farm_ci.ps1 '
+        '-BinDir %s -StampFile %s' % (BIN, farm_test_stamp),
         'TEST',
     )
     b.alias('win_sql_farm_test', farm_test_stamp)
