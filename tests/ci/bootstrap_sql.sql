@@ -154,11 +154,14 @@ INSERT INTO dbo.ServerMachine (ID, DivisionID, Name, PublicIP, PrivateIP) VALUES
     (1, 22, 'CI-WIN-01', '$(PUBLIC_IP)', '$(PUBLIC_IP)');
 
 -- Standard vSRO body IDs matching tests/service_manager.py:
---   1=Certification(15882), 2=GlobalManager(15880), 3=MachineManager(15883),
+--   1=Certification(15882, DivisionID=0 — root certifier sits outside divisions so
+--     CertArch_OnCertificationRequest sets bCertData=0 instead of dereferencing GlobalManager's
+--     uninitialized security-description lists!),
+--   2=GlobalManager(15880), 3=MachineManager(15883),
 --   4=GatewayServer(15779), 5=DownloadServer(15881), 6=FarmManager(15884)
 --   (Shard/Agent/Game bodies 7,8,9 registered in architecture for topology & shard controls)
 INSERT INTO dbo.ServerBody (ID, DivisionID, FarmID, ShardID, MachineID, ModuleID, ModuleType, CertifierID, BindPort) VALUES
-    (1, 22, 0,  0, 1, 1, 0, 0, 15882),
+    (1,  0, 0,  0, 1, 1, 0, 0, 15882),
     (2, 22, 0,  0, 1, 2, 0, 1, 15880),
     (3, 22, 0,  0, 1, 9, 0, 2, 15883),
     (4, 22, 0,  0, 1, 4, 0, 2, 15779),
