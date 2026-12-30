@@ -12,6 +12,7 @@
 #include "BSNet/security/MD5.h"
 #include "ServerFramework/ServerConfig.h"
 #include "Tools/ServiceManager/Framework/SMCSetting.h"
+#include "Tools/ServiceManager/Framework/SMLog.h"
 #include "FrameWindow.h"
 #include "LoginDlg.h"
 #include "ServerArchitecture.h"
@@ -148,10 +149,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR lpCmdLine, int)
         strcpy_s(g_SMCSetting.szSSNumber2MD5, MAX_PATH, md5.GetHexDigest());
 
         MSG msg;
-        if (frame.Create(hInstance) && GetMessageA(&msg, NULL, 0, 0))
+        if (frame.Create(hInstance))
         {
-            do
+            while (IsWindow(frame.m_hWnd))
             {
+                BOOL bRet = GetMessageA(&msg, NULL, 0, 0);
+                if (bRet < 0)
+                    break;
+                if (bRet == 0)
+                {
+                    // Any non-dialog child/plugin CWindowBase calls PostQuitMessage(0) on
+                    // WM_DESTROY (WindowBase.cpp). Only exit the message loop when the main
+                    // SMC frame itself has been destroyed.
+                    if (!IsWindow(frame.m_hWnd))
+                        break;
+                    SMLog(SM_LOG_WARNING, "ignored stray WM_QUIT while main SMC frame is open");
+                    continue;
+                }
                 // Tab moves the focus between the controls of the plugin pages.
                 if (IsWindow(msg.hwnd) && msg.message == WM_KEYDOWN && msg.wParam == VK_TAB)
                 {
@@ -170,7 +184,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR lpCmdLine, int)
                     TranslateMessage(&msg);
                     DispatchMessageA(&msg);
                 }
-            } while (GetMessageA(&msg, NULL, 0, 0));
+            }
         }
         // Not in the original (fix): WM_QUIT also comes from any plugin window that is not a dialog
         // (CWindowBase posts it on WM_DESTROY), so the frame and the plugin windows can outlive

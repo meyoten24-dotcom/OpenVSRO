@@ -621,18 +621,18 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
             raise RuntimeError(f'Timed out waiting for SMC main frame. Windows: {enum_pid_windows(proc.pid)}')
 
         print(f'  [PASS] Main frame created (hwnd=0x{frame_hwnd:X}); waiting for 0xB001/0xB002 login + plugin load...', flush=True)
-        time.sleep(3.5)
+        settle_end = time.time() + 3.5
+        while time.time() < settle_end:
+            if proc.poll() is not None:
+                files = sorted(os.listdir(smc_dir))
+                raise RuntimeError(f'smc.exe crashed or closed after connecting (rc={proc.returncode}); files={files}')
+            for hwnd, cls, txt, vis in enum_pid_windows(proc.pid):
+                if cls == '#32770' and vis:
+                    body = get_dialog_message_text(hwnd)
+                    raise RuntimeError(f'SMC displayed unexpected dialog after login: title="{txt}" body="{body}"')
+            time.sleep(0.25)
 
-        if proc.poll() is not None:
-            raise RuntimeError(f'smc.exe crashed or closed after connecting (rc={proc.returncode})')
-
-        # Check for any error MessageBoxes
-        for hwnd, cls, txt, vis in enum_pid_windows(proc.pid):
-            if cls == '#32770' and vis:
-                body = get_dialog_message_text(hwnd)
-                raise RuntimeError(f'SMC displayed unexpected dialog after login: title="{txt}" body="{body}"')
-
-        # 3. Cycle through all 12 built-in Dark Operations pages (0..11) via WM_SM_NAV_SELECT
+        # 3. Cycle through all 12 built-in Dark Operations pages (0..11) + a loaded legacy plugin (100) via WM_SM_NAV_SELECT
         page_names = [
             'Dashboard', 'Servers', 'Shards', 'Machines', 'Notice', 'Security',
             'Config', 'Audit', 'Topology', 'Users', 'Plugins', 'Events'
@@ -642,7 +642,13 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
             time.sleep(0.35)
             if proc.poll() is not None:
                 raise RuntimeError(f'smc.exe crashed while rendering page {page_id} ({pname}), rc={proc.returncode}')
-        print(f'  [PASS] Cycled all 12 built-in Dark Operations pages ({", ".join(page_names)}) with 0 crashes', flush=True)
+        user32.PostMessageA(frame_hwnd, WM_SM_NAV_SELECT, 100, 0)
+        time.sleep(0.4)
+        user32.PostMessageA(frame_hwnd, WM_SM_NAV_SELECT, 0, 0)
+        time.sleep(0.3)
+        if proc.poll() is not None:
+            raise RuntimeError(f'smc.exe crashed while switching legacy plugin tab (100), rc={proc.returncode}')
+        print(f'  [PASS] Cycled all 12 built-in Dark Operations pages ({", ".join(page_names)}) + legacy plugin tab with 0 crashes', flush=True)
 
         # 4. Trigger Refresh (ID_VIEW_REFRESH=40104), Poll Telemetry (40103), Export Audit TSV (40105)
         user32.PostMessageA(frame_hwnd, WM_COMMAND, 40104, 0)
@@ -650,7 +656,21 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
         user32.PostMessageA(frame_hwnd, WM_COMMAND, 40103, 0)
         time.sleep(0.5)
         user32.PostMessageA(frame_hwnd, WM_COMMAND, 40105, 0)
-        time.sleep(1.0)
+        # OnViewExportAudit displays an "OpenVSRO SMC" MB_ICONINFORMATION confirmation dialog; dismiss it (IDOK=1)
+        exp_deadline = time.time() + 6.0
+        while time.time() < exp_deadline:
+            dismissed = False
+            for hwnd, cls, txt, vis in enum_pid_windows(proc.pid):
+                if cls == '#32770' and vis:
+                    body = get_dialog_message_text(hwnd)
+                    print(f'  [INFO] Dismissing export confirmation dialog: title="{txt}" body="{body.splitlines()[0] if body else ""}"', flush=True)
+                    user32.PostMessageA(hwnd, WM_COMMAND, 1, 0)  # IDOK
+                    dismissed = True
+                    break
+            if dismissed:
+                time.sleep(0.3)
+                break
+            time.sleep(0.2)
 
         # 5. Cleanly close SMC via WM_CLOSE
         user32.PostMessageA(frame_hwnd, WM_CLOSE, 0, 0)
