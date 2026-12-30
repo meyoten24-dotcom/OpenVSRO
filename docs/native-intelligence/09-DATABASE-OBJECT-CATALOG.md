@@ -374,3 +374,28 @@
 - `_guildmember`
 - `_timedjob`
 - `sr_member1`
+
+---
+
+## 6. Commercial vSRO 1.188 Backup Reconciliation (`inventory/live_db_audit.json`)
+
+Direct 8 KB page-level catalog extraction across the 4 real SQL Server 2022 (`MSSQL16.VSRO_TESTIN`) `.bak` databases confirms **100% presence** of every C++ reference/instance/certification/account/log table and exposes the full live object inventory:
+
+| Database | Total Tables (`Game` + `dtproperties`) | Total Procs (`Game` + `dt_*`) | Views | Triggers | Scalar Functions | Foreign Keys | Total Rows |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `SRO_CERTIFICATION` | 9 (`9` + `0`) | 0 (`0` + `0`) | 0 | 0 | 0 | 15 | 90 |
+| `SRO_VT_ACCOUNT` | 50 (`49` + `1`) | 97 (`66` + `31`) | 1 (`VIEW1`) | 1 (`trgPaygate_Trans_Log` on `tb_paygate_trans`) | 8 | 0 | 59,788 |
+| `SRO_VT_SHARD` | 210 (`209` + `1`) | 383 (`352` + `31`) | 1 (`TimItemOnChar`) | 0 | 9 | 101 | 194,447 |
+| `SRO_VT_LOG` | 7 (`6` + `1`) | 46 (`15` + `31`) | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **276 (`273` + `3`)** | **526 (`433` + `93`)** | **2** | **1** | **17** | **116** | **254,325** |
+
+### Top Populated Tables Verified in the Real vSRO 1.188 Backups
+- **`SRO_VT_ACCOUNT`:** `_ModuleVersionFile` (`59,319` rows), `_ModuleVersion` (`166`), `_SecurityDescriptionGroupAssign` (`94`), `_SMCLog` (`67`), `TB_Ref_ItemName` (`67`), `_SecurityDescription` (`35`), `_ShardCurrentUser` (`17`), `_SecurityDescriptionGroup` (`8`), `SK_SilkGoods` (`5`), `_PrivilegedIP` (`2`).
+- **`SRO_VT_SHARD`:** `_RefObjCommon` (`35,818` rows, 58 cols), `_RefSkill` (`33,787`, 118 cols), `_RefObjItem` (`21,332`, 105 cols), `Tab_RefNest` (`16,563`, 17 cols), `_RefObjChar` (`14,405`, 81 cols), `_RefSiegeFortressGuard` (`11,200`, 3 cols), `_RefDropItemAssign` (`8,966`, 6 cols), `_RefInstance_World_Region` (`4,754`, 2 cols), `_RefGachaItemSet` (`3,888`, 15 cols), `_RefTriggerActionParam` (`3,243`, 6 cols), `_RefPricePolicyOfItem` (`3,113`, 14 cols), `_RefShopGoods` (`2,874`, 13 cols), `_Log_SEEK_N_DESTROY_ITEM_FAST` (`2,503`, 8 cols), `_RefRegion` (`2,462`, 21 cols), `_RefTriggerAction` (`2,219`, 5 cols).
+- **`SRO_VT_LOG` (`6` game tables):** `_LogCashItem`, `_LogEventChar`, `_LogEventItem`, `_LogEventSiegeFortress`, `_LogSchedule`, `_LogServerEvent` (all `0` rows in clean backup; paired with `15` log/reporting stored procedures).
+- **Views, Triggers & Functions Not Referenced by C++:**
+  - `SRO_VT_ACCOUNT.dbo.VIEW1` (2008-03-23 VDC-Net2E silk package sales summary), `trgPaygate_Trans_Log` (`FOR INSERT` trigger on `tb_paygate_trans` updating `tb_partnerInfo.balance`), and 8 helper functions (`checkAuthUserPass`, `checkAuthUserPass1`, `getSilkGift`, `getSilkOwn`, `getSilkPoint`, `getUserJID`, `make_ip`, `split_ip`), plus VTC/VDC-Net2E billing procedures (`CGI_VTCWebPurchaseSilk`, `CGI_SubtractSilk_VAS`, `CGI_WebPurchaseSilk`, `CGI_WebGetTotalSilk`, `CGI_WebRefundSilk`, `pg_*`, `usp_*`).
+  - `SRO_VT_SHARD.dbo.TimItemOnChar` (Vietnamese operator inventory inspection view), 9 helper functions (`CalcWithdrwaGold_Skill_n_Mastery`, `FN_*FromString`), `SP_*Ref*` spawn-tool procedures, and operator utilities (`InitializeShardDB`, `DeleteDuplicatedItem`, `Find_Charname`, `Find_ItemChest`, `ItemOnChar_TNET`, `TimItemChest_TNET`, `CompansateItemSellingPriceByRefItemID`).
+
+See `inventory/live_db_audit.json` for exact per-column SQL data types, nullability, identity flags, defaults, indexes, and foreign keys for all **276 tables** and all **526 stored procedures**.
+

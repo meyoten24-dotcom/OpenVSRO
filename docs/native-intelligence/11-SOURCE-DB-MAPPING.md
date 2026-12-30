@@ -208,3 +208,33 @@
 | `Server/SR_ShardManager` | `SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:78` | `SRO_VT_SHARD / SHARDLOG` | `_guild` | TBL | Source-verified ODBC call |
 | `Server/SR_ShardManager` | `SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:113` | `SRO_VT_SHARD / SHARDLOG` | `_guildmember` | TBL | Source-verified ODBC call |
 | `Server/SR_ShardManager` | `SilkroadOnline/Server/SR_ShardManager/CharDataEditor.cpp:109` | `SRO_VT_SHARD / SHARDLOG` | `_timedjob` | TBL | Source-verified ODBC call |
+
+---
+
+## 2. Commercial vSRO 1.188 `.bak` Cross-Check Summary (`inventory/live_db_audit.json`)
+
+Cross-checking every C++ ODBC query in `OpenVSRO` against the 4 real commercial vSRO 1.188 SQL Server 2022 `.bak` databases (`276` tables, `526` stored procedures):
+- **Tables:** **100%** of real C++ referenced Certification, Account, Shard Reference, Shard Instance, and ShardLog tables exist in the commercial backup with exact matching ODBC column widths.
+- **Stored Procedures (`199` distinct C++ references):** **`183` PRESENT** in the commercial backup, **`16` MISSING**, classified cleanly below:
+
+| Stored Procedure | C++ Caller | Classification |
+|---|---|---|
+| `_InsertSchedule_AllShard` | `SR_ShardManager/AQScheduleJobs.cpp` | **Resolved by `sql/SQL-009`** |
+| `_SMC_DEL_TimedJob` | `SR_ShardManager/CharDataEditor.cpp` | **Resolved by `sql/SQL-010`** |
+| `_SMC_EDIT_GUILDNICK` | `SR_ShardManager/CharDataEditor.cpp` | **Resolved by `sql/SQL-011`** |
+| `_GetUserSecurityGroup` | `GatewayServer/CertifyDB.cpp` | **Resolved by `sql/SQL-012`** |
+| `_CertifyTB_User_Portal` | `GatewayServer/CertifyDB.cpp` | **Resolved by `sql/SQL-013`** |
+| `_SomeProc` | `BSLib/DB/DBQuery.h` | Documentation comment example only (not a runtime call) |
+| `_CertifyUser_SU` | `GatewayServer/CertifyDB.cpp` | Korea Yahoo `#$` portal-only auth path (unused in vSRO) |
+| `_CertifyUser_For_SMC` | `GlobalManager/ServiceManagerAccount.cpp` | Optional portal SMC auth variant (vSRO uses `_CertifyUser`) |
+| `_AddLoginHistory` | `GlobalManager/GlobalManagerJobs.cpp` | Optional custom login-history telemetry job |
+| `_CheckCharName` | `GlobalManager/GlobalManagerJobs.cpp` | Optional global cross-shard character name check (`0x620B`) |
+| `_Query_Statistics_RentItem` | `SR_ShardManager/AQStatementJobs.cpp` | Optional SMC rent-item statistics report |
+| `_STRG_RESTORE_SOLDITEM_SPECIALTY` | `SR_GameServer/AsyncQuery_Storage.cpp` | Optional specialty sold-item restore path |
+| `_InsertQuestinCharByName` | `SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp` | GM special command `#27` (QA quest injection) |
+| `_ResetQuestByCharName` | `SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp` | GM special command `#28` (QA quest reset) |
+| `_InsertEndQuestinCharByName` | `SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp` | GM special command `#29` (QA quest completion) |
+| `_RemoveQuestByCharName` | `SR_GameServer/Object/GObjPC_MsgHandler_SpecialCommand.cpp` | GM special command `#30` (QA quest removal) |
+
+> Plus `_ExistsServiceOffRentItem` (`SQL-001`), `_WriteOutResetPlayTime` seed row (`SQL-002`), `sr_member1` view (`SQL-003`), `_SMC_EDIT_TRIJOB` (`SQL-005`), `_ClearCOSInvItems` (`SQL-007`), and `_DeleteGPHistory` (`SQL-008`) — all 11/11 `sql/SQL-*.sql` scripts are confirmed necessary and sufficient for running OpenVSRO against these commercial vSRO 1.188 backups.
+
