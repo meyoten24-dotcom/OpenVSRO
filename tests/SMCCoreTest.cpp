@@ -68,8 +68,9 @@ static CMassiveMsg* LoopbackMassive(CMassiveMsg* pWrite)
         CMsg* pSrc = pWrite->m_MsgList[i];
         CMsg* pCopy = g_pBSNet->AllocMsg(FALSE);
         pCopy->SetOpcode(ServerFramework::MASSIVE_MSG_OPCODE);
-        if (pSrc->m_wWritePos > 0)
-            pCopy->WriteBytes(pSrc->m_pData, pSrc->m_wWritePos);
+        WORD wPayload = pSrc->GetPayloadSize();
+        if (wPayload > 0)
+            pCopy->WriteBytes(pSrc->m_pData + MSG_HEADER_SIZE, wPayload);
         BYTE byPartFlag = 0;
         *pCopy >> byPartFlag; // OnMsg_600D consumes the leading 0 part byte before AddRecvPart
         CHECK(byPartFlag == 0);
