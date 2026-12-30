@@ -579,12 +579,26 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
         if not dlg_hwnd:
             raise RuntimeError(f'Timed out waiting for SMC CLoginDlg. Windows: {enum_pid_windows(proc.pid)}')
 
-        user32.SetWindowTextA(user32.GetDlgItem(dlg_hwnd, 1001), b'smc')
-        user32.SetWindowTextA(user32.GetDlgItem(dlg_hwnd, 1002), b'test')
-        user32.SetWindowTextA(user32.GetDlgItem(dlg_hwnd, 1003), b'0')
+        WM_SETTEXT = 0x000C
+        user32.SendMessageA.argtypes = [W.HWND, W.UINT, W.WPARAM, ctypes.c_void_p]
+        buf_id = ctypes.create_string_buffer(b'smc')
+        buf_pw = ctypes.create_string_buffer(b'test')
+        buf_key = ctypes.create_string_buffer(b'0')
+        user32.SendMessageA(user32.GetDlgItem(dlg_hwnd, 1001), WM_SETTEXT, 0, ctypes.addressof(buf_id))
+        user32.SendMessageA(user32.GetDlgItem(dlg_hwnd, 1002), WM_SETTEXT, 0, ctypes.addressof(buf_pw))
+        user32.SendMessageA(user32.GetDlgItem(dlg_hwnd, 1003), WM_SETTEXT, 0, ctypes.addressof(buf_key))
         time.sleep(0.2)
         user32.PostMessageA(dlg_hwnd, WM_COMMAND, 1, 0)  # IDOK
-        print('  [PASS] Submitted credentials to native Win32 CLoginDlg (IDOK)', flush=True)
+        print('  [PASS] Submitted credentials to native Win32 CLoginDlg (IDOK via WM_SETTEXT)', flush=True)
+
+        def get_dialog_message_text(hwnd):
+            # Standard MessageBox static text control ID is 0xFFFF (65535)
+            h_static = user32.GetDlgItem(hwnd, 0xFFFF)
+            if h_static:
+                buf = ctypes.create_string_buffer(512)
+                user32.GetWindowTextA(h_static, buf, 512)
+                return buf.value.decode('latin1', 'ignore')
+            return ''
 
         # 2. Wait for main frame window (class="SMC", title="OpenVSRO Service Manager Console")
         frame_hwnd = None
@@ -598,7 +612,8 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
                     frame_hwnd = hwnd
                     break
                 if cls == '#32770' and hwnd != dlg_hwnd and vis:
-                    raise RuntimeError(f'Unexpected modal dialog from smc.exe: title="{txt}"')
+                    body = get_dialog_message_text(hwnd)
+                    raise RuntimeError(f'Unexpected modal dialog from smc.exe: title="{txt}" body="{body}"')
             if frame_hwnd:
                 break
             time.sleep(0.25)
@@ -614,7 +629,8 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
         # Check for any error MessageBoxes
         for hwnd, cls, txt, vis in enum_pid_windows(proc.pid):
             if cls == '#32770' and vis:
-                raise RuntimeError(f'SMC displayed unexpected dialog after login: "{txt}"')
+                body = get_dialog_message_text(hwnd)
+                raise RuntimeError(f'SMC displayed unexpected dialog after login: title="{txt}" body="{body}"')
 
         # 3. Cycle through all 12 built-in Dark Operations pages (0..11) via WM_SM_NAV_SELECT
         page_names = [
