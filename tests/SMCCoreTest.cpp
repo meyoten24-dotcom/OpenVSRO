@@ -356,7 +356,7 @@ static void TestWireFormatFraming()
         CHECK(nSeen == 1 && wOutSh == 64 && byOutType == SM_SHARD_SERVICE_OPERATING && pMsg->GetUnreadSize() == 0);
         g_pBSNet->ReleaseMsg(pMsg);
     }
-    // Verify 0xB200 massive online user list framing + BeginRead() rewind for dual consumption
+    // Verify 0xB200 massive online user list framing + AppendFrom/BeginRead clone for dual consumption
     {
         CMassiveMsg* pWrite = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
         pWrite->SetOpcode(0xB200);
@@ -376,24 +376,31 @@ static void TestWireFormatFraming()
         WriteByte(pWrite, 0); // more = 0
 
         CMassiveMsg* pRead = LoopbackMassive(pWrite);
+        // Clone via AppendFrom + BeginRead (exact technique used by FrameWindow::OnDispatch)
+        CMassiveMsg* pMirror = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
+        pMirror->SetOpcode(pRead->m_wOpcode);
+        CHECK(pMirror->AppendFrom(pRead, TRUE));
+        pMirror->BeginRead();
+
+        CMassiveMsg* apStreams[2] = { pMirror, pRead };
         for (int pass = 0; pass < 2; ++pass)
         {
+            CMassiveMsg* pCur = apStreams[pass];
             BYTE byRes = 0, byMore = 0, byIPT = 0, byCid = 0;
             DWORD rIP = 0, rJID = 0; WORD rSh = 0, wLen = 0;
             SYSTEMTIME rSt; memset(&rSt, 0, sizeof(rSt));
-            pRead->Read(&byRes, 1);
-            pRead->Read(&byMore, 1);
+            pCur->Read(&byRes, 1);
+            pCur->Read(&byMore, 1);
             CHECK(byRes == 1 && byMore == 1);
-            pRead->Read(&rIP, 4); pRead->Read(&rJID, 4); pRead->Read(&byIPT, 1);
-            pRead->Read(&wLen, 2);
+            pCur->Read(&rIP, 4); pCur->Read(&rJID, 4); pCur->Read(&byIPT, 1);
+            pCur->Read(&wLen, 2);
             std::vector<char> buf((size_t)wLen + 1, 0);
-            pRead->Read(&buf[0], wLen);
-            pRead->Read(&byCid, 1); pRead->Read(&rSh, 2); pRead->Read(&rSt, (int)sizeof(rSt));
-            pRead->Read(&byMore, 1);
+            pCur->Read(&buf[0], wLen);
+            pCur->Read(&byCid, 1); pCur->Read(&rSh, 2); pCur->Read(&rSt, (int)sizeof(rSt));
+            pCur->Read(&byMore, 1);
             CHECK(rIP == dwIP && rJID == 777 && strcmp(&buf[0], "gm_tester") == 0 && rSh == 64 && rSt.wYear == 2026 && byMore == 0);
-            if (pass == 0)
-                pRead->BeginRead(); // verify rewind works for UserControl.dll
         }
+        pMirror->Free();
         pRead->Free();
     }
 }

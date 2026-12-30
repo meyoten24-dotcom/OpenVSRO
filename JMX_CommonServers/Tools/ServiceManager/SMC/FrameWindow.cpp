@@ -942,11 +942,18 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
             }
         }
         // Mirror 0xB200 (Online User Query) to the native Online Users page BEFORE plugins
-        // consume the massive stream, then rewind so UserControl.dll receives the exact same payload.
+        // consume the massive stream, then clone/rewind the read cursors (CMassiveMsg::BeginRead
+        // asserts MASSIVE_MODE_WRITE) so UserControl.dll receives the exact same unread payload.
         if (pMassive->m_wOpcode == 0xB200)
         {
-            m_DashboardView.HandleFallbackMassiveReply(pMassive);
-            pMassive->BeginRead();
+            CMassiveMsg* pCopy = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
+            pCopy->SetOpcode(pMassive->m_wOpcode);
+            if (pCopy->AppendFrom(pMassive, TRUE))
+            {
+                pCopy->BeginRead();
+                m_DashboardView.HandleFallbackMassiveReply(pCopy);
+            }
+            pCopy->Free();
         }
         bool bHandled = false;
         for (SMPluginList::iterator it = m_listPlugin.begin(); it != m_listPlugin.end(); ++it)
