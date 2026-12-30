@@ -1,0 +1,2209 @@
+{
+  "package_source": "VSRO_Client.rar (vSRO 1.188 official client distribution)",
+  "sv_t_client_version": 188,
+  "type_txt": {
+    "Language": "English",
+    "Country": "Vietnam",
+    "GameType": "Silkroad_TestIn"
+  },
+  "divisioninfo_txt": {
+    "locale": 22,
+    "divisions": [
+      {
+        "name": "DIV01",
+        "gateways": [
+          "192.168.1.121"
+        ]
+      }
+    ]
+  },
+  "gateport_txt": 15779,
+  "totals": {
+    "pk2_archives": 5,
+    "total_files": 86657,
+    "total_payload_bytes": 3893422467
+  },
+  "archives": {
+    "Media.pk2": {
+      "archive_size_bytes": 732082176,
+      "version_hex": "0x01000002",
+      "encrypted": true,
+      "blowfish_key": "169841",
+      "file_count": 19499,
+      "payload_bytes": 701211804,
+      "extensions": {
+        "(none)": {
+          "files": 1,
+          "bytes": 2196
+        },
+        ".2dt": {
+          "files": 42,
+          "bytes": 2256680
+        },
+        ".dat": {
+          "files": 106,
+          "bytes": 2593583
+        },
+        ".ddj": {
+          "files": 18908,
+          "bytes": 497963438
+        },
+        ".t": {
+          "files": 1,
+          "bytes": 1024
+        },
+        ".tga": {
+          "files": 3,
+          "bytes": 12368
+        },
+        ".ttf": {
+          "files": 3,
+          "bytes": 1667376
+        },
+        ".txt": {
+          "files": 435,
+          "bytes": 196715139
+        }
+      },
+      "top_directories": {
+        "(root)": {
+          "files": 7,
+          "bytes": 3108
+        },
+        "config": {
+          "files": 7,
+          "bytes": 141095
+        },
+        "cursor": {
+          "files": 1,
+          "bytes": 4140
+        },
+        "effect": {
+          "files": 26,
+          "bytes": 351880
+        },
+        "fonts": {
+          "files": 6,
+          "bytes": 1667688
+        },
+        "icon": {
+          "files": 4067,
+          "bytes": 15181310
+        },
+        "icon64": {
+          "files": 425,
+          "bytes": 5879736
+        },
+        "interface": {
+          "files": 7785,
+          "bytes": 235033064
+        },
+        "launcher": {
+          "files": 44,
+          "bytes": 1342204
+        },
+        "launcher_europe": {
+          "files": 4,
+          "bytes": 620208
+        },
+        "launcher_wpf": {
+          "files": 55,
+          "bytes": 501417
+        },
+        "minimap": {
+          "files": 4482,
+          "bytes": 159915816
+        },
+        "minimap_d": {
+          "files": 2120,
+          "bytes": 72173984
+        },
+        "res_ui": {
+          "files": 42,
+          "bytes": 2256680
+        },
+        "resinfo": {
+          "files": 247,
+          "bytes": 3444399
+        },
+        "script": {
+          "files": 20,
+          "bytes": 9629244
+        },
+        "server_dep": {
+          "files": 161,
+          "bytes": 193065831
+        }
+      }
+    },
+    "Data.pk2": {
+      "archive_size_bytes": 2136580096,
+      "version_hex": "0x01000002",
+      "encrypted": true,
+      "blowfish_key": "169841",
+      "file_count": 49467,
+      "payload_bytes": 2126129628,
+      "extensions": {
+        "(none)": {
+          "files": 2,
+          "bytes": 0
+        },
+        ".ban": {
+          "files": 3564,
+          "bytes": 142187527
+        },
+        ".bms": {
+          "files": 16853,
+          "bytes": 374184821
+        },
+        ".bmt": {
+          "files": 3133,
+          "bytes": 1601141
+        },
+        ".bsk": {
+          "files": 810,
+          "bytes": 3083167
+        },
+        ".bsr": {
+          "files": 5563,
+          "bytes": 9511641
+        },
+        ".c": {
+          "files": 38,
+          "bytes": 132979
+        },
+        ".cpd": {
+          "files": 70,
+          "bytes": 19456
+        },
+        ".dat": {
+          "files": 18,
+          "bytes": 71148144
+        },
+        ".ddj": {
+          "files": 12163,
+          "bytes": 702287696
+        },
+        ".dof": {
+          "files": 21,
+          "bytes": 3577348
+        },
+        ".ifo": {
+          "files": 4,
+          "bytes": 246319
+        },
+        ".mfo": {
+          "files": 1,
+          "bytes": 8216
+        },
+        ".nvm": {
+          "files": 5040,
+          "bytes": 643466514
+        },
+        ".psh": {
+          "files": 14,
+          "bytes": 18374
+        },
+        ".tga": {
+          "files": 3,
+          "bytes": 820787
+        },
+        ".txt": {
+          "files": 3,
+          "bytes": 77964
+        },
+        ".vsh": {
+          "files": 8,
+          "bytes": 27704
+        },
+        ".wav": {
+          "files": 2159,
+          "bytes": 173729830
+        }
+      },
+      "top_directories": {
+        "(root)": {
+          "files": 27,
+          "bytes": 67406
+        },
+        "compound": {
+          "files": 68,
+          "bytes": 18834
+        },
+        "dungeon": {
+          "files": 22,
+          "bytes": 3578349
+        },
+        "media": {
+          "files": 2,
+          "bytes": 8488
+        },
+        "navmesh": {
+          "files": 5063,
+          "bytes": 714869193
+        },
+        "prim": {
+          "files": 38610,
+          "bytes": 1396697757
+        },
+        "res": {
+          "files": 5554,
+          "bytes": 9691260
+        },
+        "shader": {
+          "files": 73,
+          "bytes": 658044
+        },
+        "shader_maptool": {
+          "files": 18,
+          "bytes": 44337
+        },
+        "water": {
+          "files": 30,
+          "bytes": 495960
+        }
+      }
+    },
+    "Map.pk2": {
+      "archive_size_bytes": 929021952,
+      "version_hex": "0x01000002",
+      "encrypted": true,
+      "blowfish_key": "169841",
+      "file_count": 14354,
+      "payload_bytes": 925876557,
+      "extensions": {
+        ".dat": {
+          "files": 1,
+          "bytes": 46
+        },
+        ".ddj": {
+          "files": 724,
+          "bytes": 114183104
+        },
+        ".ifo": {
+          "files": 7,
+          "bytes": 312122
+        },
+        ".m": {
+          "files": 3442,
+          "bytes": 319333784
+        },
+        ".mfo": {
+          "files": 2,
+          "bytes": 16432
+        },
+        ".o": {
+          "files": 3442,
+          "bytes": 2435672
+        },
+        ".o2": {
+          "files": 3300,
+          "bytes": 5521590
+        },
+        ".t": {
+          "files": 3432,
+          "bytes": 481976352
+        },
+        ".tga": {
+          "files": 2,
+          "bytes": 2097188
+        },
+        ".txt": {
+          "files": 2,
+          "bytes": 267
+        }
+      },
+      "top_directories": {
+        "(root)": {
+          "files": 12,
+          "bytes": 328867
+        },
+        "0": {
+          "files": 6,
+          "bytes": 411068
+        },
+        "1": {
+          "files": 4,
+          "bytes": 272712
+        },
+        "100": {
+          "files": 438,
+          "bytes": 25758940
+        },
+        "101": {
+          "files": 434,
+          "bytes": 25509424
+        },
+        "102": {
+          "files": 403,
+          "bytes": 23820012
+        },
+        "103": {
+          "files": 359,
+          "bytes": 21220352
+        },
+        "104": {
+          "files": 478,
+          "bytes": 28076854
+        },
+        "105": {
+          "files": 468,
+          "bytes": 27570388
+        },
+        "106": {
+          "files": 464,
+          "bytes": 27313514
+        },
+        "107": {
+          "files": 356,
+          "bytes": 20982424
+        },
+        "108": {
+          "files": 312,
+          "bytes": 18366420
+        },
+        "109": {
+          "files": 268,
+          "bytes": 15833218
+        },
+        "110": {
+          "files": 232,
+          "bytes": 13659842
+        },
+        "111": {
+          "files": 128,
+          "bytes": 7534100
+        },
+        "112": {
+          "files": 160,
+          "bytes": 9409296
+        },
+        "113": {
+          "files": 184,
+          "bytes": 10832352
+        },
+        "114": {
+          "files": 184,
+          "bytes": 10827026
+        },
+        "115": {
+          "files": 184,
+          "bytes": 10799192
+        },
+        "116": {
+          "files": 184,
+          "bytes": 10777294
+        },
+        "117": {
+          "files": 184,
+          "bytes": 10759454
+        },
+        "118": {
+          "files": 60,
+          "bytes": 3506220
+        },
+        "119": {
+          "files": 32,
+          "bytes": 1869984
+        },
+        "120": {
+          "files": 108,
+          "bytes": 6312906
+        },
+        "121": {
+          "files": 140,
+          "bytes": 8210466
+        },
+        "122": {
+          "files": 140,
+          "bytes": 8220992
+        },
+        "123": {
+          "files": 144,
+          "bytes": 8442388
+        },
+        "124": {
+          "files": 88,
+          "bytes": 5159108
+        },
+        "125": {
+          "files": 128,
+          "bytes": 7536158
+        },
+        "126": {
+          "files": 72,
+          "bytes": 4292574
+        },
+        "127": {
+          "files": 72,
+          "bytes": 4242410
+        },
+        "35": {
+          "files": 9,
+          "bytes": 700344
+        },
+        "36": {
+          "files": 12,
+          "bytes": 933792
+        },
+        "37": {
+          "files": 12,
+          "bytes": 933792
+        },
+        "38": {
+          "files": 9,
+          "bytes": 700344
+        },
+        "39": {
+          "files": 30,
+          "bytes": 2334480
+        },
+        "40": {
+          "files": 30,
+          "bytes": 2334480
+        },
+        "41": {
+          "files": 21,
+          "bytes": 1634136
+        },
+        "42": {
+          "files": 18,
+          "bytes": 1400688
+        },
+        "49": {
+          "files": 9,
+          "bytes": 700128
+        },
+        "50": {
+          "files": 9,
+          "bytes": 700128
+        },
+        "51": {
+          "files": 9,
+          "bytes": 703168
+        },
+        "52": {
+          "files": 9,
+          "bytes": 700128
+        },
+        "54": {
+          "files": 6,
+          "bytes": 466824
+        },
+        "55": {
+          "files": 9,
+          "bytes": 700272
+        },
+        "56": {
+          "files": 21,
+          "bytes": 1634136
+        },
+        "57": {
+          "files": 45,
+          "bytes": 3048492
+        },
+        "58": {
+          "files": 45,
+          "bytes": 3047698
+        },
+        "59": {
+          "files": 45,
+          "bytes": 3053946
+        },
+        "60": {
+          "files": 45,
+          "bytes": 3057142
+        },
+        "61": {
+          "files": 84,
+          "bytes": 6081648
+        },
+        "62": {
+          "files": 45,
+          "bytes": 3052268
+        },
+        "63": {
+          "files": 36,
+          "bytes": 2361984
+        },
+        "64": {
+          "files": 24,
+          "bytes": 1413154
+        },
+        "66": {
+          "files": 52,
+          "bytes": 3048284
+        },
+        "67": {
+          "files": 52,
+          "bytes": 3073840
+        },
+        "68": {
+          "files": 52,
+          "bytes": 3071418
+        },
+        "69": {
+          "files": 52,
+          "bytes": 3077756
+        },
+        "70": {
+          "files": 52,
+          "bytes": 3077970
+        },
+        "71": {
+          "files": 52,
+          "bytes": 3044384
+        },
+        "72": {
+          "files": 80,
+          "bytes": 4676748
+        },
+        "73": {
+          "files": 80,
+          "bytes": 4689632
+        },
+        "74": {
+          "files": 80,
+          "bytes": 4691894
+        },
+        "75": {
+          "files": 80,
+          "bytes": 4689384
+        },
+        "76": {
+          "files": 80,
+          "bytes": 4688096
+        },
+        "77": {
+          "files": 80,
+          "bytes": 4675560
+        },
+        "81": {
+          "files": 56,
+          "bytes": 3272622
+        },
+        "82": {
+          "files": 60,
+          "bytes": 3519792
+        },
+        "83": {
+          "files": 196,
+          "bytes": 11458934
+        },
+        "84": {
+          "files": 216,
+          "bytes": 12663114
+        },
+        "85": {
+          "files": 236,
+          "bytes": 13897588
+        },
+        "86": {
+          "files": 240,
+          "bytes": 14159704
+        },
+        "87": {
+          "files": 272,
+          "bytes": 16018976
+        },
+        "88": {
+          "files": 348,
+          "bytes": 20422712
+        },
+        "89": {
+          "files": 340,
+          "bytes": 20023722
+        },
+        "90": {
+          "files": 340,
+          "bytes": 20101124
+        },
+        "91": {
+          "files": 356,
+          "bytes": 21033666
+        },
+        "92": {
+          "files": 352,
+          "bytes": 20800270
+        },
+        "93": {
+          "files": 356,
+          "bytes": 21017098
+        },
+        "94": {
+          "files": 394,
+          "bytes": 23266766
+        },
+        "95": {
+          "files": 370,
+          "bytes": 21857194
+        },
+        "96": {
+          "files": 428,
+          "bytes": 25271838
+        },
+        "97": {
+          "files": 412,
+          "bytes": 24325604
+        },
+        "98": {
+          "files": 412,
+          "bytes": 24311958
+        },
+        "99": {
+          "files": 444,
+          "bytes": 26119490
+        },
+        "skybox": {
+          "files": 5,
+          "bytes": 2429668
+        },
+        "sun": {
+          "files": 38,
+          "bytes": 972280
+        },
+        "tile2d": {
+          "files": 639,
+          "bytes": 112169352
+        },
+        "water": {
+          "files": 34,
+          "bytes": 676776
+        },
+        "weather": {
+          "files": 10,
+          "bytes": 32216
+        }
+      }
+    },
+    "Music.pk2": {
+      "archive_size_bytes": 62140416,
+      "version_hex": "0x01000002",
+      "encrypted": true,
+      "blowfish_key": "169841",
+      "file_count": 45,
+      "payload_bytes": 60069905,
+      "extensions": {
+        ".ogg": {
+          "files": 45,
+          "bytes": 60069905
+        }
+      },
+      "top_directories": {
+        "(root)": {
+          "files": 45,
+          "bytes": 60069905
+        }
+      }
+    },
+    "Particles.pk2": {
+      "archive_size_bytes": 81129472,
+      "version_hex": "0x01000002",
+      "encrypted": true,
+      "blowfish_key": "169841",
+      "file_count": 3292,
+      "payload_bytes": 80134573,
+      "extensions": {
+        ".ban": {
+          "files": 102,
+          "bytes": 170989
+        },
+        ".bms": {
+          "files": 233,
+          "bytes": 726458
+        },
+        ".bsk": {
+          "files": 1,
+          "bytes": 4929
+        },
+        ".c": {
+          "files": 2,
+          "bytes": 1734
+        },
+        ".ddj": {
+          "files": 868,
+          "bytes": 44522184
+        },
+        ".efp": {
+          "files": 2086,
+          "bytes": 34708279
+        }
+      },
+      "top_directories": {
+        "(root)": {
+          "files": 1,
+          "bytes": 3182
+        },
+        "animations": {
+          "files": 104,
+          "bytes": 208834
+        },
+        "battle": {
+          "files": 70,
+          "bytes": 477106
+        },
+        "cos": {
+          "files": 7,
+          "bytes": 43497
+        },
+        "dun": {
+          "files": 168,
+          "bytes": 2777682
+        },
+        "hiteffect": {
+          "files": 82,
+          "bytes": 999393
+        },
+        "item": {
+          "files": 5,
+          "bytes": 66612
+        },
+        "map": {
+          "files": 139,
+          "bytes": 1498771
+        },
+        "meshes": {
+          "files": 233,
+          "bytes": 726458
+        },
+        "monster": {
+          "files": 630,
+          "bytes": 12109939
+        },
+        "npc": {
+          "files": 3,
+          "bytes": 21107
+        },
+        "shader": {
+          "files": 2,
+          "bytes": 1734
+        },
+        "skill": {
+          "files": 706,
+          "bytes": 11517022
+        },
+        "system": {
+          "files": 275,
+          "bytes": 5193968
+        },
+        "textures": {
+          "files": 867,
+          "bytes": 44489268
+        }
+      }
+    }
+  },
+  "media_define_flags": [
+    "WHISPER_BLOCKING_SYSTEM",
+    "ITEM_MALL_ADD_TABS",
+    "HISTORY_FOR_BUYING_SILK",
+    "RENEWAL_SHOP_SYSTEM",
+    "EUROPE_SYSTEM",
+    "RESTORE_SOLDITEM_INSHOP",
+    "APPLY_MENTOR_SYSTEM",
+    "APPLY_AVATAR_SYSTEM",
+    "IMAGE_BASED_USER_VALIDATION",
+    "PET_SKILL_ITEM",
+    "APPLY_SIEGE_FORTRESS_SYSTEM",
+    "AVATAR_SPECIAL_ITEM",
+    "APPLY_UI_4TH",
+    "GACHA_SECOND_VER",
+    "UI_UPDATE_2009_FIRST",
+    "APPLY_EXCHANGE_UPDATE_1TH",
+    "NEW_ITEMMALL",
+    "TRIJOB_SYSTEM_IMPROVEMENT",
+    "CHATTING_BLOCKING_SYSTEM",
+    "SIEGE_FORTRESS_SYSTEM_IMPROVEMENT_1",
+    "RENEWAL_NEWBIE_SUPPORT",
+    "ADD_HELPWND_EXTEND"
+  ],
+  "media_client_commands_count": 47,
+  "media_client_commands": [
+    {
+      "id": 0,
+      "command": "/PlayerCount"
+    },
+    {
+      "id": 1,
+      "command": "/Debug"
+    },
+    {
+      "id": 2,
+      "command": "/MsgClear"
+    },
+    {
+      "id": 3,
+      "command": "/Pos %s"
+    },
+    {
+      "id": 4,
+      "command": "/GetPos"
+    },
+    {
+      "id": 5,
+      "command": "/null"
+    },
+    {
+      "id": 99,
+      "command": "/power %d"
+    },
+    {
+      "id": 100,
+      "command": "/timeoff"
+    },
+    {
+      "id": 101,
+      "command": "/timeon"
+    },
+    {
+      "id": 102,
+      "command": "/time %d"
+    },
+    {
+      "id": 103,
+      "command": "/day"
+    },
+    {
+      "id": 104,
+      "command": "/night"
+    },
+    {
+      "id": 105,
+      "command": "/rain %d"
+    },
+    {
+      "id": 106,
+      "command": "/snow %d"
+    },
+    {
+      "id": 107,
+      "command": "/clear"
+    },
+    {
+      "id": 108,
+      "command": "/+"
+    },
+    {
+      "id": 109,
+      "command": "/-"
+    },
+    {
+      "id": 110,
+      "command": "/zoom"
+    },
+    {
+      "id": 111,
+      "command": "/fast"
+    },
+    {
+      "id": 112,
+      "command": "/showme"
+    },
+    {
+      "id": 113,
+      "command": "/hideme"
+    },
+    {
+      "id": 114,
+      "command": "/camera"
+    },
+    {
+      "id": 115,
+      "command": "/uioff"
+    },
+    {
+      "id": 116,
+      "command": "/uion"
+    },
+    {
+      "id": 117,
+      "command": "/frame"
+    },
+    {
+      "id": 118,
+      "command": "/colon"
+    },
+    {
+      "id": 119,
+      "command": "/coloff"
+    },
+    {
+      "id": 130,
+      "command": "/cwclear"
+    },
+    {
+      "id": 131,
+      "command": "/cwpop"
+    },
+    {
+      "id": 132,
+      "command": "/cwgo"
+    },
+    {
+      "id": 133,
+      "command": "/cwstop"
+    },
+    {
+      "id": 134,
+      "command": "/cwsave"
+    },
+    {
+      "id": 135,
+      "command": "/ms"
+    },
+    {
+      "id": 136,
+      "command": "/cs %d"
+    },
+    {
+      "id": 137,
+      "command": "/id"
+    },
+    {
+      "id": 150,
+      "command": "/wire"
+    },
+    {
+      "id": 151,
+      "command": "/ground"
+    },
+    {
+      "id": 152,
+      "command": "/sky"
+    },
+    {
+      "id": 153,
+      "command": "/mobj"
+    },
+    {
+      "id": 154,
+      "command": "/char"
+    },
+    {
+      "id": 155,
+      "command": "/lod"
+    },
+    {
+      "id": 400,
+      "command": "/Item %d"
+    },
+    {
+      "id": 500,
+      "command": "/setfov %d"
+    },
+    {
+      "id": 600,
+      "command": "/setspeed %d"
+    },
+    {
+      "id": 601,
+      "command": "/equip %d"
+    },
+    {
+      "id": 602,
+      "command": "/makeobj %d"
+    },
+    {
+      "id": 603,
+      "command": "/snd %s"
+    }
+  ],
+  "media_resinfo_count": 247,
+  "media_textdata_file_count": 155,
+  "media_textdata_files": {
+    "aaa.txt": {
+      "bytes": 180,
+      "encoding": "utf-16-le",
+      "active_rows": 3,
+      "sample_columns": 5
+    },
+    "abusefilter.txt": {
+      "bytes": 247842,
+      "encoding": "utf-16-le",
+      "active_rows": 1507,
+      "sample_columns": 36
+    },
+    "actionwnddata.txt": {
+      "bytes": 3744,
+      "encoding": "utf-16-le",
+      "active_rows": 24,
+      "sample_columns": 7
+    },
+    "atstructeffect.txt": {
+      "bytes": 131146,
+      "encoding": "utf-16-le",
+      "active_rows": 965,
+      "sample_columns": 9
+    },
+    "characterdata.txt": {
+      "bytes": 450,
+      "encoding": "utf-16-le",
+      "active_rows": 9,
+      "sample_columns": 1
+    },
+    "characterdata_10000.txt": {
+      "bytes": 1579600,
+      "encoding": "utf-16-le",
+      "active_rows": 2281,
+      "sample_columns": 104
+    },
+    "characterdata_15000.txt": {
+      "bytes": 368156,
+      "encoding": "utf-16-le",
+      "active_rows": 493,
+      "sample_columns": 104
+    },
+    "characterdata_20000.txt": {
+      "bytes": 3517580,
+      "encoding": "utf-16-le",
+      "active_rows": 4845,
+      "sample_columns": 104
+    },
+    "characterdata_25000.txt": {
+      "bytes": 2840532,
+      "encoding": "utf-16-le",
+      "active_rows": 3735,
+      "sample_columns": 104
+    },
+    "characterdata_30000.txt": {
+      "bytes": 125384,
+      "encoding": "utf-16-le",
+      "active_rows": 177,
+      "sample_columns": 104
+    },
+    "characterdata_35000.txt": {
+      "bytes": 2030,
+      "encoding": "utf-16-le",
+      "active_rows": 3,
+      "sample_columns": 104
+    },
+    "characterdata_40000.txt": {
+      "bytes": 355098,
+      "encoding": "utf-16-le",
+      "active_rows": 477,
+      "sample_columns": 104
+    },
+    "characterdata_45000.txt": {
+      "bytes": 2742,
+      "encoding": "utf-16-le",
+      "active_rows": 4,
+      "sample_columns": 104
+    },
+    "characterdata_5000.txt": {
+      "bytes": 1107230,
+      "encoding": "utf-16-le",
+      "active_rows": 1698,
+      "sample_columns": 104
+    },
+    "charactervisualchange.txt": {
+      "bytes": 51710,
+      "encoding": "utf-16-le",
+      "active_rows": 181,
+      "sample_columns": 21
+    },
+    "collectionbook_item.txt": {
+      "bytes": 11132,
+      "encoding": "utf-16-le",
+      "active_rows": 32,
+      "sample_columns": 8
+    },
+    "collectionbook_theme.txt": {
+      "bytes": 956,
+      "encoding": "utf-16-le",
+      "active_rows": 4,
+      "sample_columns": 7
+    },
+    "dg.txt": {
+      "bytes": 3362,
+      "encoding": "utf-16-le",
+      "active_rows": 140,
+      "sample_columns": 3
+    },
+    "dungeoninfo.txt": {
+      "bytes": 668,
+      "encoding": "ascii/cp949",
+      "active_rows": 17,
+      "sample_columns": 2
+    },
+    "effectenvsnd.txt": {
+      "bytes": 21346,
+      "encoding": "ascii/cp949",
+      "active_rows": 715,
+      "sample_columns": 6
+    },
+    "effectsound.txt": {
+      "bytes": 681357,
+      "encoding": "ascii/cp949",
+      "active_rows": 5674,
+      "sample_columns": 13
+    },
+    "erasablemastery.txt": {
+      "bytes": 142,
+      "encoding": "utf-16-le",
+      "active_rows": 7,
+      "sample_columns": 2
+    },
+    "erasableskill.txt": {
+      "bytes": 3896,
+      "encoding": "utf-16-le",
+      "active_rows": 205,
+      "sample_columns": 2
+    },
+    "eventdata.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "eventguidedata.txt": {
+      "bytes": 4002,
+      "encoding": "utf-16-le",
+      "active_rows": 56,
+      "sample_columns": 7
+    },
+    "eventword.txt": {
+      "bytes": 130,
+      "encoding": "utf-16-le",
+      "active_rows": 2,
+      "sample_columns": 3
+    },
+    "eventzonedata.txt": {
+      "bytes": 59276,
+      "encoding": "utf-16-le",
+      "active_rows": 286,
+      "sample_columns": 14
+    },
+    "fmncategorytreedata.txt": {
+      "bytes": 8758,
+      "encoding": "utf-16-le",
+      "active_rows": 72,
+      "sample_columns": 6
+    },
+    "fmntidgroupmapdata.txt": {
+      "bytes": 3962,
+      "encoding": "utf-16-le",
+      "active_rows": 138,
+      "sample_columns": 6
+    },
+    "force_addobject.txt": {
+      "bytes": 11306,
+      "encoding": "utf-16-le",
+      "active_rows": 53,
+      "sample_columns": 12
+    },
+    "gachaitemset.txt": {
+      "bytes": 513292,
+      "encoding": "utf-16-le",
+      "active_rows": 3344,
+      "sample_columns": 15
+    },
+    "gachanpcmap.txt": {
+      "bytes": 26,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 4
+    },
+    "gameguidedata.txt": {
+      "bytes": 151644,
+      "encoding": "utf-16-le",
+      "active_rows": 1023,
+      "sample_columns": 7
+    },
+    "gameworldconfigdata.txt": {
+      "bytes": 92650,
+      "encoding": "utf-16-le",
+      "active_rows": 634,
+      "sample_columns": 4
+    },
+    "gameworlddata.txt": {
+      "bytes": 9556,
+      "encoding": "utf-16-le",
+      "active_rows": 94,
+      "sample_columns": 6
+    },
+    "groupworld_config_forclient.txt": {
+      "bytes": 466,
+      "encoding": "utf-16-le",
+      "active_rows": 4,
+      "sample_columns": 3
+    },
+    "hwanleveldata.txt": {
+      "bytes": 828,
+      "encoding": "utf-16-le",
+      "active_rows": 7,
+      "sample_columns": 3
+    },
+    "item_grouping.txt": {
+      "bytes": 32532,
+      "encoding": "utf-16-le",
+      "active_rows": 299,
+      "sample_columns": 7
+    },
+    "itemdata.txt": {
+      "bytes": 360,
+      "encoding": "utf-16-le",
+      "active_rows": 9,
+      "sample_columns": 1
+    },
+    "itemdata_10000.txt": {
+      "bytes": 3415036,
+      "encoding": "utf-16-le",
+      "active_rows": 2207,
+      "sample_columns": 160
+    },
+    "itemdata_15000.txt": {
+      "bytes": 5966376,
+      "encoding": "utf-16-le",
+      "active_rows": 3917,
+      "sample_columns": 160
+    },
+    "itemdata_20000.txt": {
+      "bytes": 107542,
+      "encoding": "utf-16-le",
+      "active_rows": 74,
+      "sample_columns": 160
+    },
+    "itemdata_25000.txt": {
+      "bytes": 1387996,
+      "encoding": "utf-16-le",
+      "active_rows": 984,
+      "sample_columns": 160
+    },
+    "itemdata_30000.txt": {
+      "bytes": 2377004,
+      "encoding": "utf-16-le",
+      "active_rows": 1532,
+      "sample_columns": 160
+    },
+    "itemdata_35000.txt": {
+      "bytes": 155362,
+      "encoding": "utf-16-le",
+      "active_rows": 110,
+      "sample_columns": 160
+    },
+    "itemdata_40000.txt": {
+      "bytes": 377666,
+      "encoding": "utf-16-le",
+      "active_rows": 267,
+      "sample_columns": 160
+    },
+    "itemdata_45000.txt": {
+      "bytes": 14432,
+      "encoding": "utf-16-le",
+      "active_rows": 10,
+      "sample_columns": 160
+    },
+    "itemdata_5000.txt": {
+      "bytes": 4204484,
+      "encoding": "utf-16-le",
+      "active_rows": 2822,
+      "sample_columns": 160
+    },
+    "itemeffect.txt": {
+      "bytes": 6092,
+      "encoding": "utf-16-le",
+      "active_rows": 44,
+      "sample_columns": 4
+    },
+    "learnablemastery.txt": {
+      "bytes": 282,
+      "encoding": "utf-16-le",
+      "active_rows": 14,
+      "sample_columns": 2
+    },
+    "learnableskill.txt": {
+      "bytes": 3896,
+      "encoding": "utf-16-le",
+      "active_rows": 205,
+      "sample_columns": 2
+    },
+    "leveldata.txt": {
+      "bytes": 10356,
+      "encoding": "utf-16-le",
+      "active_rows": 140,
+      "sample_columns": 9
+    },
+    "levelgold.txt": {
+      "bytes": 3396,
+      "encoding": "utf-16-le",
+      "active_rows": 140,
+      "sample_columns": 3
+    },
+    "magicoption.txt": {
+      "bytes": 140112,
+      "encoding": "utf-16-le",
+      "active_rows": 391,
+      "sample_columns": 49
+    },
+    "magicoptionassign.txt": {
+      "bytes": 25202,
+      "encoding": "utf-16-le",
+      "active_rows": 74,
+      "sample_columns": 29
+    },
+    "mallitemmenulistdata.txt": {
+      "bytes": 2838,
+      "encoding": "utf-16-le",
+      "active_rows": 17,
+      "sample_columns": 2
+    },
+    "maxtradescaledata.txt": {
+      "bytes": 64,
+      "encoding": "utf-16-le",
+      "active_rows": 6,
+      "sample_columns": 1
+    },
+    "messagetipdata.txt": {
+      "bytes": 10770,
+      "encoding": "utf-16-le",
+      "active_rows": 175,
+      "sample_columns": 7
+    },
+    "npcchat.txt": {
+      "bytes": 59946,
+      "encoding": "utf-16-le",
+      "active_rows": 406,
+      "sample_columns": 4
+    },
+    "npcpos.txt": {
+      "bytes": 952252,
+      "encoding": "utf-16-le",
+      "active_rows": 12367,
+      "sample_columns": 5
+    },
+    "optimize_clothes.txt": {
+      "bytes": 1122,
+      "encoding": "utf-16-le",
+      "active_rows": 12,
+      "sample_columns": 7
+    },
+    "questcontentsdata.txt": {
+      "bytes": 233674,
+      "encoding": "utf-16-le",
+      "active_rows": 985,
+      "sample_columns": 17
+    },
+    "questdata.txt": {
+      "bytes": 225470,
+      "encoding": "utf-16-le",
+      "active_rows": 712,
+      "sample_columns": 11
+    },
+    "refabilitybyitemoptleveldata.txt": {
+      "bytes": 2520,
+      "encoding": "utf-16-le",
+      "active_rows": 90,
+      "sample_columns": 4
+    },
+    "refaccesspermissionofshop.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refconditiontobuyscrapitem.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refconditiontosellpackageitem.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refconditiontosellscrapitem.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refeventreward.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refeventrewarditems.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refgachatreeforclientuidata.txt": {
+      "bytes": 9450,
+      "encoding": "utf-16-le",
+      "active_rows": 65,
+      "sample_columns": 10
+    },
+    "refmagicoptbyitemoptleveldata.txt": {
+      "bytes": 8306,
+      "encoding": "utf-16-le",
+      "active_rows": 250,
+      "sample_columns": 5
+    },
+    "refmagicoptgroup.txt": {
+      "bytes": 8778,
+      "encoding": "utf-16-le",
+      "active_rows": 87,
+      "sample_columns": 11
+    },
+    "refmappingshopgroup.txt": {
+      "bytes": 8078,
+      "encoding": "utf-16-le",
+      "active_rows": 91,
+      "sample_columns": 4
+    },
+    "refmappingshopwithtab.txt": {
+      "bytes": 8032,
+      "encoding": "utf-16-le",
+      "active_rows": 88,
+      "sample_columns": 4
+    },
+    "refoptionalteleport.txt": {
+      "bytes": 5924,
+      "encoding": "utf-16-le",
+      "active_rows": 38,
+      "sample_columns": 19
+    },
+    "refpackageitem.txt": {
+      "bytes": 670994,
+      "encoding": "utf-16-le",
+      "active_rows": 1726,
+      "sample_columns": 17
+    },
+    "refpricepolicyofitem.txt": {
+      "bytes": 450032,
+      "encoding": "utf-16-le",
+      "active_rows": 2868,
+      "sample_columns": 14
+    },
+    "refquestrewarditems.txt": {
+      "bytes": 48376,
+      "encoding": "utf-16-le",
+      "active_rows": 339,
+      "sample_columns": 12
+    },
+    "refqusetreward.txt": {
+      "bytes": 118350,
+      "encoding": "utf-16-le",
+      "active_rows": 701,
+      "sample_columns": 25
+    },
+    "refregion.txt": {
+      "bytes": 481566,
+      "encoding": "utf-16-le",
+      "active_rows": 2462,
+      "sample_columns": 21
+    },
+    "refrentitem.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refrewardpolicytobuyscrapitem.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refrewardpolicytosellpackageitem.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refrewardpolicytosellscrapitem.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "refscrapofpackageitem.txt": {
+      "bytes": 464088,
+      "encoding": "utf-16-le",
+      "active_rows": 1726,
+      "sample_columns": 29
+    },
+    "refservereventid.txt": {
+      "bytes": 58,
+      "encoding": "utf-16-le",
+      "active_rows": 4,
+      "sample_columns": 1
+    },
+    "refsetitemgroup.txt": {
+      "bytes": 8332,
+      "encoding": "utf-16-le",
+      "active_rows": 42,
+      "sample_columns": 18
+    },
+    "refshop.txt": {
+      "bytes": 8100,
+      "encoding": "utf-16-le",
+      "active_rows": 74,
+      "sample_columns": 12
+    },
+    "refshopgoods.txt": {
+      "bytes": 424546,
+      "encoding": "utf-16-le",
+      "active_rows": 2293,
+      "sample_columns": 13
+    },
+    "refshopgroup.txt": {
+      "bytes": 14316,
+      "encoding": "utf-16-le",
+      "active_rows": 92,
+      "sample_columns": 13
+    },
+    "refshopitemstockperiod.txt": {
+      "bytes": 26910,
+      "encoding": "utf-16-le",
+      "active_rows": 137,
+      "sample_columns": 7
+    },
+    "refshoptab.txt": {
+      "bytes": 31286,
+      "encoding": "utf-16-le",
+      "active_rows": 207,
+      "sample_columns": 7
+    },
+    "refshoptabgroup.txt": {
+      "bytes": 10274,
+      "encoding": "utf-16-le",
+      "active_rows": 87,
+      "sample_columns": 5
+    },
+    "refsiegeblessbuff.txt": {
+      "bytes": 396,
+      "encoding": "utf-16-le",
+      "active_rows": 8,
+      "sample_columns": 6
+    },
+    "refsiegedungeon.txt": {
+      "bytes": 134,
+      "encoding": "utf-16-le",
+      "active_rows": 3,
+      "sample_columns": 6
+    },
+    "refskillbyitemoptleveldata.txt": {
+      "bytes": 3052,
+      "encoding": "utf-16-le",
+      "active_rows": 154,
+      "sample_columns": 2
+    },
+    "reftreatitemofshop.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "regioncode.txt": {
+      "bytes": 76140,
+      "encoding": "ascii/cp949",
+      "active_rows": 2591,
+      "sample_columns": 4
+    },
+    "regioninfo.txt": {
+      "bytes": 44252,
+      "encoding": "ascii/cp949",
+      "active_rows": 2616,
+      "sample_columns": 7
+    },
+    "shopdata.txt": {
+      "bytes": 7608,
+      "encoding": "utf-16-le",
+      "active_rows": 57,
+      "sample_columns": 18
+    },
+    "shopgroupdata.txt": {
+      "bytes": 6754,
+      "encoding": "utf-16-le",
+      "active_rows": 64,
+      "sample_columns": 4
+    },
+    "shopitemdata.txt": {
+      "bytes": 106402,
+      "encoding": "utf-16-le",
+      "active_rows": 1392,
+      "sample_columns": 16
+    },
+    "shopitemstockquantity.txt": {
+      "bytes": 2,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "shoptabdata.txt": {
+      "bytes": 15136,
+      "encoding": "utf-16-le",
+      "active_rows": 161,
+      "sample_columns": 5
+    },
+    "siegefortress.txt": {
+      "bytes": 740,
+      "encoding": "utf-16-le",
+      "active_rows": 3,
+      "sample_columns": 14
+    },
+    "siegefortressbattlerank.txt": {
+      "bytes": 580,
+      "encoding": "utf-16-le",
+      "active_rows": 6,
+      "sample_columns": 6
+    },
+    "siegefortressguard.txt": {
+      "bytes": 80082,
+      "encoding": "utf-16-le",
+      "active_rows": 3640,
+      "sample_columns": 3
+    },
+    "siegefortressitemforge.txt": {
+      "bytes": 1546,
+      "encoding": "utf-16-le",
+      "active_rows": 32,
+      "sample_columns": 6
+    },
+    "siegefortressreward.txt": {
+      "bytes": 578,
+      "encoding": "utf-16-le",
+      "active_rows": 4,
+      "sample_columns": 7
+    },
+    "siegestructupgradedata.txt": {
+      "bytes": 12966,
+      "encoding": "utf-16-le",
+      "active_rows": 62,
+      "sample_columns": 7
+    },
+    "skilldata.txt": {
+      "bytes": 294,
+      "encoding": "utf-16-le",
+      "active_rows": 7,
+      "sample_columns": 1
+    },
+    "skilldata_10000.txt": {
+      "bytes": 3421884,
+      "encoding": "utf-16-le",
+      "active_rows": 3973,
+      "sample_columns": 118
+    },
+    "skilldata_10000enc.txt": {
+      "bytes": 3930088,
+      "encoding": "ascii/cp949",
+      "active_rows": 118298,
+      "sample_columns": 1
+    },
+    "skilldata_15000.txt": {
+      "bytes": 3835040,
+      "encoding": "utf-16-le",
+      "active_rows": 4532,
+      "sample_columns": 118
+    },
+    "skilldata_15000enc.txt": {
+      "bytes": 4053690,
+      "encoding": "ascii/cp949",
+      "active_rows": 121603,
+      "sample_columns": 1
+    },
+    "skilldata_20000.txt": {
+      "bytes": 3498896,
+      "encoding": "utf-16-le",
+      "active_rows": 5000,
+      "sample_columns": 118
+    },
+    "skilldata_20000enc.txt": {
+      "bytes": 3498918,
+      "encoding": "ascii/cp949",
+      "active_rows": 105395,
+      "sample_columns": 1
+    },
+    "skilldata_25000.txt": {
+      "bytes": 3526764,
+      "encoding": "utf-16-le",
+      "active_rows": 4817,
+      "sample_columns": 118
+    },
+    "skilldata_25000enc.txt": {
+      "bytes": 3544408,
+      "encoding": "ascii/cp949",
+      "active_rows": 106818,
+      "sample_columns": 1
+    },
+    "skilldata_30000.txt": {
+      "bytes": 3697512,
+      "encoding": "utf-16-le",
+      "active_rows": 4993,
+      "sample_columns": 118
+    },
+    "skilldata_30000enc.txt": {
+      "bytes": 3702346,
+      "encoding": "ascii/cp949",
+      "active_rows": 111726,
+      "sample_columns": 1
+    },
+    "skilldata_35000.txt": {
+      "bytes": 945974,
+      "encoding": "utf-16-le",
+      "active_rows": 1234,
+      "sample_columns": 118
+    },
+    "skilldata_35000enc.txt": {
+      "bytes": 1929648,
+      "encoding": "ascii/cp949",
+      "active_rows": 58202,
+      "sample_columns": 1
+    },
+    "skilldata_5000.txt": {
+      "bytes": 3722400,
+      "encoding": "utf-16-le",
+      "active_rows": 4785,
+      "sample_columns": 118
+    },
+    "skilldata_5000enc.txt": {
+      "bytes": 3760908,
+      "encoding": "ascii/cp949",
+      "active_rows": 113535,
+      "sample_columns": 1
+    },
+    "skilldata_virtual.txt": {
+      "bytes": 6,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 1
+    },
+    "skilldataenc.txt": {
+      "bytes": 336,
+      "encoding": "utf-16-le",
+      "active_rows": 7,
+      "sample_columns": 1
+    },
+    "skilleffect.txt": {
+      "bytes": 3537174,
+      "encoding": "utf-16-le",
+      "active_rows": 8684,
+      "sample_columns": 16
+    },
+    "skillgroup.txt": {
+      "bytes": 19042,
+      "encoding": "utf-16-le",
+      "active_rows": 107,
+      "sample_columns": 7
+    },
+    "skillmasterydata.txt": {
+      "bytes": 5618,
+      "encoding": "utf-16-le",
+      "active_rows": 22,
+      "sample_columns": 8
+    },
+    "specialnpcdata.txt": {
+      "bytes": 604,
+      "encoding": "utf-16-le",
+      "active_rows": 13,
+      "sample_columns": 2
+    },
+    "teleportbuilding.txt": {
+      "bytes": 24980,
+      "encoding": "utf-16-le",
+      "active_rows": 59,
+      "sample_columns": 58
+    },
+    "teleportdata.txt": {
+      "bytes": 28494,
+      "encoding": "utf-16-le",
+      "active_rows": 199,
+      "sample_columns": 13
+    },
+    "teleportlink.txt": {
+      "bytes": 22250,
+      "encoding": "utf-16-le",
+      "active_rows": 238,
+      "sample_columns": 21
+    },
+    "testsml.txt": {
+      "bytes": 842,
+      "encoding": "utf-16-le",
+      "active_rows": 12,
+      "sample_columns": 1
+    },
+    "textdata_equip&skill.txt": {
+      "bytes": 9179578,
+      "encoding": "utf-16-le",
+      "active_rows": 9586,
+      "sample_columns": 15
+    },
+    "textdata_new.txt": {
+      "bytes": 326,
+      "encoding": "utf-16-le",
+      "active_rows": 1,
+      "sample_columns": 15
+    },
+    "textdata_object.txt": {
+      "bytes": 12156290,
+      "encoding": "utf-16-le",
+      "active_rows": 12393,
+      "sample_columns": 15
+    },
+    "textdataname.txt": {
+      "bytes": 132,
+      "encoding": "utf-16-le",
+      "active_rows": 3,
+      "sample_columns": 1
+    },
+    "textevent.txt": {
+      "bytes": 1815360,
+      "encoding": "utf-16-le",
+      "active_rows": 673,
+      "sample_columns": 15
+    },
+    "texthelp.txt": {
+      "bytes": 2897156,
+      "encoding": "utf-16-le",
+      "active_rows": 484,
+      "sample_columns": 15
+    },
+    "textquest.txt": {
+      "bytes": 164,
+      "encoding": "utf-16-le",
+      "active_rows": 3,
+      "sample_columns": 1
+    },
+    "textquest_otherstring.txt": {
+      "bytes": 34824018,
+      "encoding": "utf-16-le",
+      "active_rows": 4821,
+      "sample_columns": 15
+    },
+    "textquest_queststring.txt": {
+      "bytes": 33330898,
+      "encoding": "utf-16-le",
+      "active_rows": 12470,
+      "sample_columns": 15
+    },
+    "textquest_speech&name.txt": {
+      "bytes": 5683708,
+      "encoding": "utf-16-le",
+      "active_rows": 7053,
+      "sample_columns": 15
+    },
+    "texttooltipdata.txt": {
+      "bytes": 1460,
+      "encoding": "utf-16-le",
+      "active_rows": 15,
+      "sample_columns": 11
+    },
+    "textuisystem.txt": {
+      "bytes": 5636050,
+      "encoding": "utf-16-le",
+      "active_rows": 6266,
+      "sample_columns": 15
+    },
+    "textzonename.txt": {
+      "bytes": 1613530,
+      "encoding": "utf-16-le",
+      "active_rows": 4338,
+      "sample_columns": 15
+    },
+    "usableresobjiddata.txt": {
+      "bytes": 1776,
+      "encoding": "utf-16-le",
+      "active_rows": 104,
+      "sample_columns": 2
+    },
+    "worldmap_instanceinfo.txt": {
+      "bytes": 1536,
+      "encoding": "utf-16-le",
+      "active_rows": 12,
+      "sample_columns": 11
+    },
+    "worldmap_localinfo.txt": {
+      "bytes": 220836,
+      "encoding": "utf-16-le",
+      "active_rows": 1141,
+      "sample_columns": 22
+    },
+    "worldmap_mapinfo.txt": {
+      "bytes": 15626,
+      "encoding": "utf-16-le",
+      "active_rows": 54,
+      "sample_columns": 23
+    },
+    "worldmapguidedata.txt": {
+      "bytes": 138550,
+      "encoding": "utf-16-le",
+      "active_rows": 758,
+      "sample_columns": 7
+    },
+    "worldmapguidedata_region.txt": {
+      "bytes": 44294,
+      "encoding": "utf-16-le",
+      "active_rows": 268,
+      "sample_columns": 2
+    }
+  },
+  "media_event_files": [
+    "event_interface.txt",
+    "event_npc_look.txt",
+    "mall_notify.txt",
+    "pcroom_event_interface.txt",
+    "unity_server.txt",
+    "winter_event_interface.txt"
+  ],
+  "map_pk2_root_files": [
+    "AAAA.TXT",
+    "camera_path.txt",
+    "config.ifo",
+    "environment.ifo",
+    "mapinfo.mfo",
+    "object.ifo",
+    "objectstring.ifo",
+    "objext.ifo",
+    "plugin.dat",
+    "tile2d.ifo",
+    "tile3d.ifo",
+    "_mapinfo.mfo"
+  ],
+  "data_pk2_root_files": [
+    "asiaminor_theate06r_brokenwall01.bsr",
+    "asiaminor_theater01_brokenwall01.bsr",
+    "asiaminor_theater02_brokenwall01.bsr",
+    "asiaminor_theater03_brokenwall01.bsr",
+    "asiaminor_theater04_brokenwall01.bsr",
+    "asiaminor_theater05_brokenwall01.bsr",
+    "asiaminor_theater_column01_01.bsr",
+    "asiaminor_theater_column01_02.bsr",
+    "asiaminor_theater_column01_03.bsr",
+    "asiaminor_theater_column01_04.bsr",
+    "asiaminor_theater_column01_07.bsr",
+    "asiaminor_theater_column02_01.bsr",
+    "asiaminor_theater_column02_02.bsr",
+    "asiaminor_theater_column02_03.bsr",
+    "asiaminor_theater_column02_04.bsr",
+    "asiaminor_theater_column02_05.bsr",
+    "asiaminor_theater_column03_01.bsr",
+    "asiaminor_theater_column03_02.bsr",
+    "asiaminor_theater_column04_01.bsr",
+    "asiaminor_theater_column04_02.bsr",
+    "asiaminor_theater_column07.bsr",
+    "asiaminor_theater_gate01_brokenwall01.bsr",
+    "asiaminor_theater_gate02_brokenwall01.bsr",
+    "asiaminor_theater_gate03_brokenwall01.bsr",
+    "asiaminor_theater_gate04_brokenwall01.bsr",
+    "easteuropequest_soldier_masimus.bsr",
+    "regioninfo.txt"
+  ],
+  "music_pk2_tracks_count": 45,
+  "leveldata_range": {
+    "min_level": 2,
+    "max_level": 140,
+    "rows": 139
+  },
+  "gameworlddata_count": 94,
+  "gameworlddata_sample": [
+    [
+      "\ufeff1",
+      "INS_DEFAULT",
+      "0",
+      "1"
+    ],
+    [
+      "2",
+      "INS_FORT_JA",
+      "0",
+      "1"
+    ],
+    [
+      "3",
+      "INS_FORT_DW",
+      "0",
+      "1"
+    ],
+    [
+      "4",
+      "INS_FORT_HT",
+      "0",
+      "1"
+    ],
+    [
+      "5",
+      "INS_FORT_CT",
+      "0",
+      "1"
+    ],
+    [
+      "6",
+      "INS_FORT_SK",
+      "0",
+      "1"
+    ],
+    [
+      "7",
+      "INS_FORT_BJ",
+      "0",
+      "1"
+    ],
+    [
+      "8",
+      "INS_FORT_HM",
+      "0",
+      "1"
+    ],
+    [
+      "9",
+      "INS_FORT_ER",
+      "0",
+      "1"
+    ],
+    [
+      "10",
+      "INS_QNO_RM_OLDWOMAN_6",
+      "1",
+      "100"
+    ],
+    [
+      "11",
+      "INS_QNO_EU_EASTEU_21",
+      "1",
+      "100"
+    ],
+    [
+      "12",
+      "INS_QNO_EU_IVY_3",
+      "1",
+      "100"
+    ],
+    [
+      "13",
+      "INS_QNO_CA_GORIA_7",
+      "1",
+      "100"
+    ],
+    [
+      "14",
+      "INS_QINSHI_FLOOR_5",
+      "1",
+      "5"
+    ],
+    [
+      "15",
+      "INS_QINSHI_FLOOR_6",
+      "1",
+      "5"
+    ]
+  ],
+  "cpp_cross_check": {
+    "total_unique_refs_in_client_cpp": 858,
+    "matched_exact_path": 27,
+    "matched_by_basename": 783,
+    "unmatched_count": 48,
+    "unmatched_sample": [
+      "..._off.ddj",
+      "..._on.ddj",
+      "_f.bsr",
+      "_focus.ddj",
+      "_l.bsr",
+      "_next.ddj",
+      "_off.ddj",
+      "_press.ddj",
+      "_prev.ddj",
+      "_r.bsr",
+      "_thumb.ddj",
+      "bar_mid.ddj",
+      "chatstring.txt",
+      "disable.ddj",
+      "efffile_error.txt",
+      "fort_worldmap_iconbox1/2.ddj",
+      "gmwp.dat",
+      "gmwpfort.dat",
+      "icon//etc//e060607_worldcup_effect.ddj",
+      "interface//conversation//chatbubblewindow.ddj",
+      "interface//conversation//chatbubblewindowback.ddj",
+      "interface//conversation//chatbubblewindowfront.ddj",
+      "interface//icon//moneyicon.ddj",
+      "interface//ifcommon//hscrolldown.ddj",
+      "interface//ifcommon//hscrollthumb.ddj",
+      "interface//ifcommon//hscrollup.ddj",
+      "interface//loading//custumize_china_loading.ddj",
+      "interface//option//option_bigbtn_disable.ddj",
+      "interface//outer//pre_logo.ddj",
+      "left.ddj"
+    ]
+  },
+  "sample_resinfo": {
+    "ginterface.txt": [
+      "Interface Text",
+      "Section = Create,\"0,0,0,0\",\"0\"",
+      "{",
+      "\tGDR_QUICK_STATE_HARF:CIFQuickStateHalfWnd",
+      "\t{",
+      "\t\tClientRect=RECT,\"0,0,0,0\"",
+      "\t\tColor=COLOR,\"255,255,255,255\"",
+      "\t\tDDJ=STRING,\"\"",
+      "\t\tFontColor=COLOR,\"255,255,255,255\"",
+      "\t\tFontIndex=INTEGER,\"0\"",
+      "\t\tHAlign=INTEGER,\"1\"",
+      "\t\tID=INTEGER,\"421\""
+    ],
+    "ifmainpopup.txt": [
+      "Interface Text",
+      "Section = Create,\"0,0,0,0\",\"0\"",
+      "{",
+      "#ifdef APPLY_MENTOR_SYSTEM",
+      "\tGDR_APPRENTICESHIP:CIFApprenticeShip",
+      "\t{",
+      "\t\tClientRect=RECT,\"0,0,0,0\"",
+      "\t\tColor=COLOR,\"255,13,87,235\"",
+      "\t\tDDJ=STRING,\"\"",
+      "\t\tFontColor=COLOR,\"255,255,255,255\"",
+      "\t\tFontIndex=INTEGER,\"0\"",
+      "\t\tHAlign=INTEGER,\"1\""
+    ],
+    "ifinventory.txt": [
+      "Interface Text",
+      "Section = Create,\"0,0,0,0\",\"0\"",
+      "{",
+      "\tGDR_INVENTORY_STA_GOLD:CIFStatic",
+      "\t{",
+      "\t\tClientRect=RECT,\"0,0,0,0\"",
+      "\t\tColor=COLOR,\"255,163,140,152\"",
+      "\t\tDDJ=STRING,\"\"",
+      "\t\tFontColor=COLOR,\"255,255,255,255\"",
+      "\t\tFontIndex=INTEGER,\"0\"",
+      "\t\tHAlign=INTEGER,\"2\"",
+      "\t\tID=INTEGER,\"12\""
+    ],
+    "if_npcwindow.txt": [
+      "Interface Text",
+      "Section = Create,\"0,0,0,0\",\"0\"",
+      "{",
+      "\tGDR_NW_NPCTALK:CIF_NPCTalk",
+      "\t{",
+      "\t\tClientRect=RECT,\"0,0,0,0\"",
+      "\t\tColor=COLOR,\"255,244,213,212\"",
+      "\t\tDDJ=STRING,\"interface\\\\npc\\\\npc_conversation_window_\"",
+      "\t\tFontColor=COLOR,\"255,255,255,255\"",
+      "\t\tFontIndex=INTEGER,\"0\"",
+      "\t\tHAlign=INTEGER,\"0\"",
+      "\t\tID=INTEGER,\"10\""
+    ]
+  },
+  "resinfo_ui_reconciliation": {
+    "widget_declarations": 3740,
+    "unique_ui_classes_in_resinfo": 220,
+    "matched_in_client_cpp_headers": 209,
+    "unmatched_in_client_cpp_headers": [
+      "CIFAllianceGuild",
+      "CIFGuild",
+      "CIFGuildGrantPower",
+      "CIFGuildRelations",
+      "CIFHostileGuild",
+      "CIFLetter",
+      "CIFLetterRead",
+      "CIFLetterWrite",
+      "CIFMultiLetter",
+      "CIFTeleportAreaSlot",
+      "CIFWarState"
+    ]
+  }
+}

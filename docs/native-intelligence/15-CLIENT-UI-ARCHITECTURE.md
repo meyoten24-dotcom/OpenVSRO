@@ -100,3 +100,14 @@
 | `CIFEInputChatBox` | `public CIFEdit` | `SilkroadOnline/Client/client/CIFEInputChatBox.h` |
 | `CIFEdit` | `public CIFStatic` | `SilkroadOnline/Client/client/CIFEdit.h` |
 | `CIFEquipSkillSlotWnd` | `public CIFWnd` | `SilkroadOnline/Client/client/CIFEquipSkillSlotWnd.h` |
+
+---
+
+## Live `Media.pk2/resinfo/*.txt` UI Layout Reconciliation (Verified)
+
+- **Total `resinfo/*.txt` Layout Files**: `247`
+- **Total Widget Declarations**: `3,740` (format `WIDGET_ID:CIFClassName` with `Rect`, `ClientRect`, `DDJ`, `UV_*`, `FontIndex`, `Color`, `Style`)
+- **Unique UI Classes Referenced in `Media.pk2`**: `220`
+- **Exact Matches in OpenVSRO `SilkroadOnline/Client/client/*.h`**: **`209 / 220` (`95.0%`)**
+- **Legacy Layout-Only Classes (11)**: `CIFAllianceGuild, CIFGuild, CIFGuildGrantPower, CIFGuildRelations, CIFHostileGuild, CIFLetter, CIFLetterRead, CIFLetterWrite, CIFMultiLetter, CIFTeleportAreaSlot, CIFWarState`
+- **Active Client UI/Feature Flags (`Media.pk2/config/define.txt`, 22)**: `WHISPER_BLOCKING_SYSTEM, ITEM_MALL_ADD_TABS, HISTORY_FOR_BUYING_SILK, RENEWAL_SHOP_SYSTEM, EUROPE_SYSTEM, RESTORE_SOLDITEM_INSHOP, APPLY_MENTOR_SYSTEM, APPLY_AVATAR_SYSTEM, IMAGE_BASED_USER_VALIDATION, PET_SKILL_ITEM, APPLY_SIEGE_FORTRESS_SYSTEM, AVATAR_SPECIAL_ITEM, APPLY_UI_4TH, GACHA_SECOND_VER, UI_UPDATE_2009_FIRST, APPLY_EXCHANGE_UPDATE_1TH, NEW_ITEMMALL, TRIJOB_SYSTEM_IMPROVEMENT, CHATTING_BLOCKING_SYSTEM, SIEGE_FORTRESS_SYSTEM_IMPROVEMENT_1, RENEWAL_NEWBIE_SUPPORT, ADD_HELPWND_EXTEND`

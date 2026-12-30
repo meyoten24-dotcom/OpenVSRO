@@ -47,3 +47,57 @@
 | `48` | `GObjPC_MsgHandler_SpecialCommand.cpp:1033` | `{ ;  // 0x74B0 {3, DWORD of the BYTE} to the shard manager. ;  BYTE byValue = 0; ;  *pMsg >> byValue; ;  DWORD dwValue = byValue; ` | Source-Verified (Operational) |
 | `50` | `GObjPC_MsgHandler_SpecialCommand.cpp:1048` | `{ ;  // {kind, mode below 4, [BYTE for the kinds 6 / 7]}: 0x74D0 {3, kind, ...} to the shard ;  // manager; kind 6 adds the party ` | Source-Verified (Operational) |
 | `55` | `GObjPC_MsgHandler_SpecialCommand.cpp:1103` | `{ ;  // {name}: sub_5F9A20 of the game world manager with the GM's world and JID. ;  std::string strName; ;  *pMsg >> strName; ;  ` | Source-Verified (Operational) |
+
+---
+
+## Verified Client-Side Slash Commands (`Media.pk2/config/command.txt` — 47 Commands)
+
+| ID | Command Syntax | Source |
+|---:|---|---|
+| `0` | `/PlayerCount` | `Media.pk2/config/command.txt` |
+| `1` | `/Debug` | `Media.pk2/config/command.txt` |
+| `2` | `/MsgClear` | `Media.pk2/config/command.txt` |
+| `3` | `/Pos %s` | `Media.pk2/config/command.txt` |
+| `4` | `/GetPos` | `Media.pk2/config/command.txt` |
+| `5` | `/null` | `Media.pk2/config/command.txt` |
+| `99` | `/power %d` | `Media.pk2/config/command.txt` |
+| `100` | `/timeoff` | `Media.pk2/config/command.txt` |
+| `101` | `/timeon` | `Media.pk2/config/command.txt` |
+| `102` | `/time %d` | `Media.pk2/config/command.txt` |
+| `103` | `/day` | `Media.pk2/config/command.txt` |
+| `104` | `/night` | `Media.pk2/config/command.txt` |
+| `105` | `/rain %d` | `Media.pk2/config/command.txt` |
+| `106` | `/snow %d` | `Media.pk2/config/command.txt` |
+| `107` | `/clear` | `Media.pk2/config/command.txt` |
+| `108` | `/+` | `Media.pk2/config/command.txt` |
+| `109` | `/-` | `Media.pk2/config/command.txt` |
+| `110` | `/zoom` | `Media.pk2/config/command.txt` |
+| `111` | `/fast` | `Media.pk2/config/command.txt` |
+| `112` | `/showme` | `Media.pk2/config/command.txt` |
+| `113` | `/hideme` | `Media.pk2/config/command.txt` |
+| `114` | `/camera` | `Media.pk2/config/command.txt` |
+| `115` | `/uioff` | `Media.pk2/config/command.txt` |
+| `116` | `/uion` | `Media.pk2/config/command.txt` |
+| `117` | `/frame` | `Media.pk2/config/command.txt` |
+| `118` | `/colon` | `Media.pk2/config/command.txt` |
+| `119` | `/coloff` | `Media.pk2/config/command.txt` |
+| `130` | `/cwclear` | `Media.pk2/config/command.txt` |
+| `131` | `/cwpop` | `Media.pk2/config/command.txt` |
+| `132` | `/cwgo` | `Media.pk2/config/command.txt` |
+| `133` | `/cwstop` | `Media.pk2/config/command.txt` |
+| `134` | `/cwsave` | `Media.pk2/config/command.txt` |
+| `135` | `/ms` | `Media.pk2/config/command.txt` |
+| `136` | `/cs %d` | `Media.pk2/config/command.txt` |
+| `137` | `/id` | `Media.pk2/config/command.txt` |
+| `150` | `/wire` | `Media.pk2/config/command.txt` |
+| `151` | `/ground` | `Media.pk2/config/command.txt` |
+| `152` | `/sky` | `Media.pk2/config/command.txt` |
+| `153` | `/mobj` | `Media.pk2/config/command.txt` |
+| `154` | `/char` | `Media.pk2/config/command.txt` |
+| `155` | `/lod` | `Media.pk2/config/command.txt` |
+| `400` | `/Item %d` | `Media.pk2/config/command.txt` |
+| `500` | `/setfov %d` | `Media.pk2/config/command.txt` |
+| `600` | `/setspeed %d` | `Media.pk2/config/command.txt` |
+| `601` | `/equip %d` | `Media.pk2/config/command.txt` |
+| `602` | `/makeobj %d` | `Media.pk2/config/command.txt` |
+| `603` | `/snd %s` | `Media.pk2/config/command.txt` |

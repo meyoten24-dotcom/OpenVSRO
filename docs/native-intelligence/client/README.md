@@ -2,6 +2,7 @@
 
 - **Verified Client UI Classes**: `423` (see `../15-CLIENT-UI-ARCHITECTURE.md`)
 - **Verified PK2 / Data Readers**: `53` (see `../16-CLIENT-RESOURCE-SYSTEM.md`)
+- **Verified Commercial vSRO 1.188 PK2 Audit (`BLK-04` RESOLVED)**: `86,657` files (`3.63 GiB`) across `Media.pk2` (`19,499`), `Data.pk2` (`49,467`), `Map.pk2` (`14,354`), `Music.pk2` (`45`), `Particles.pk2` (`3,292`); `SV.T = 188`; `247` `resinfo/*.txt` UI files (`3,740` widgets; `209/220` classes matched in `SilkroadOnline/Client/client/*.h`); `155` `textdata/*.txt` tables; `22` `config/define.txt` flags; `47` `config/command.txt` commands (`../inventory/pk2_client_audit.json`).
 - **Primary Client Source Directory**: `SilkroadOnline/Client/client/` (`client.exe` + `Landscape`, `Launcher`, `Replacer`)
 
 ## Verified Client Data Readers (Sampled & Indexed)

@@ -34,7 +34,7 @@
 All environment-blocked items are recorded transparently in `32-UNKNOWN-AND-BLOCKED.md`:
 1. **Live SQL Server (`127.0.0.1:1433`)**: Not reachable in this Linux sandbox; schema/stored-procedure inventory is 100% source-verified from C++ `RefRecords`/`InstanceRecords`/ODBC call sites and `repo/sql/*.sql`, with live T-SQL inspection queries prepared in `09-DATABASE-OBJECT-CATALOG.md` and `11-SOURCE-DB-MAPPING.md`.
 2. **Live Windows Server Farm Runtime Smoke Test**: `smc.exe` + all `16` `SMPlugins\*.dll` compile and link cleanly on GitHub Actions `windows-2025` (MSVC v145 x64 C++20 `/W3`, 0 SMC warnings), while live interactive smoke testing against running `Certification` + `GlobalManager` + `SR_ShardManager` + `SR_GameServer` + SQL Server must execute on the Windows host.
-3. **Commercial `.pk2` Archives**: Not bundled in the repository; all client resource/UI code paths are verified from C++ source (`15-CLIENT-UI-ARCHITECTURE.md`, `16-CLIENT-RESOURCE-SYSTEM.md`).
+3. **Commercial `.pk2` Archives (`BLK-04` — RESOLVED)**: All 5 official vSRO 1.188 client `.pk2` containers (`Media.pk2`, `Data.pk2`, `Map.pk2`, `Music.pk2`, `Particles.pk2` — `86,657` files / `3.63 GiB`, `SV.T = 188`) were decrypted via OpenVSRO's native `CBlowFish` (`"169841"`) and reconciled end-to-end against C++ UI classes and resource paths in `16-CLIENT-RESOURCE-SYSTEM.md` and `inventory/pk2_client_audit.json`.
 
 ---
 
