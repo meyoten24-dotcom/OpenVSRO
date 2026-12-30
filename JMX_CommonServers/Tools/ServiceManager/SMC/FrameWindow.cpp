@@ -548,6 +548,14 @@ bool CFrameWindow::LoadPlugins()
         info.pfnWireHandleToPtr = BSWireHandle_ToPtr;
         if (!pfnCreatePlugin(&info))
         {
+            // A plugin whose CreatePlugin fails after creating a non-dialog CWindowBase
+            // (e.g. SR_UserLog calling ::DestroyWindow on partial cleanup) triggers
+            // CWindowBase::WndProc(WM_DESTROY) -> PostQuitMessage(0)! Drain any stray
+            // WM_QUIT so a single failed optional plugin never terminates the SMC console.
+            MSG quitMsg;
+            while (PeekMessageA(&quitMsg, NULL, WM_QUIT, WM_QUIT, PM_REMOVE))
+                ;
+            SMLog(SM_LOG_WARNING, "CreatePlugin returned false for plugin: %s", fd.cFileName);
             FreeLibrary(hModule);
             row.strStatus = "Failed";
             vecInv.push_back(row);
