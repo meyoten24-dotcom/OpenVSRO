@@ -125,15 +125,16 @@ DECLARE @ShardConn VARCHAR(256) = 'DRIVER={$(ODBC_DRIVER)};SERVER=$(SQL_SERVER);
 DECLARE @LogConn   VARCHAR(256) = 'DRIVER={$(ODBC_DRIVER)};SERVER=$(SQL_SERVER);DATABASE=SRO_VT_SHARDLOG;UID=$(SQL_USER);PWD=$(SQL_PASS);';
 
 INSERT INTO dbo.Module (ID, Name) VALUES
-    (1, 'Certification'),
-    (2, 'GlobalManager'),
-    (3, 'DownloadServer'),
-    (4, 'GatewayServer'),
-    (5, 'FarmManager'),
-    (6, 'AgentServer'),
-    (7, 'SR_ShardManager'),
-    (8, 'SR_GameServer'),
-    (9, 'MachineManager');
+    (1,  'Certification'),
+    (2,  'GlobalManager'),
+    (3,  'DownloadServer'),
+    (4,  'GatewayServer'),
+    (5,  'FarmManager'),
+    (6,  'AgentServer'),
+    (7,  'SR_ShardManager'),
+    (8,  'SR_GameServer'),
+    (9,  'MachineManager'),
+    (10, 'ServiceManager');
 
 INSERT INTO dbo.Content (ID, Name) VALUES
     (22, 'Silkroad_Vietnam_Official');
