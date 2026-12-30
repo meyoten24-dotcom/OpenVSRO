@@ -1,4 +1,4 @@
-"""Automated SQL Server + Windows Server Farm + Native SMC Integration Smoke Test (BLK-01 & BLK-03).
+r"""Automated SQL Server + Windows Server Farm + Native SMC Integration Smoke Test (BLK-01 & BLK-03).
 
 Runs on a Windows host (including GitHub Actions `windows-2025` with SQL Server LocalDB/Express/Developer):
   1. Verifies live SQL Server connectivity (TCP 127.0.0.1:1433) and ODBC 64-bit driver.
@@ -113,12 +113,13 @@ def detect_odbc_driver() -> str:
 
 def run_sqlcmd(server: str, user: str, password: str, database: str = None,
                script_file: str = None, query: str = None, variables: dict = None) -> str:
-    cmd = ['sqlcmd', '-S', server, '-U', user, '-P', password, '-b', '-C']
+    cmd = ['sqlcmd', '-S', server, '-U', user, '-P', password, '-b', '-C', '-h', '-1']
     if database:
         cmd += ['-d', database]
     if variables:
         for k, v in variables.items():
-            cmd += ['-v', f'{k}={v}']
+            # Pass via environment variables so sqlcmd $(VAR) substitution handles spaces safely
+            os.environ[k] = str(v)
     if script_file:
         cmd += ['-i', script_file]
     if query:
