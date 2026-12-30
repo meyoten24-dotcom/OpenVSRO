@@ -870,16 +870,17 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
     if (wParam == 0)
     {
         CMsg* pMsg = (CMsg*)lParam;
+        WORD wOp = pMsg->GetOpcode();
         bool bHandled = false;
         for (SMPluginList::iterator it = m_listPlugin.begin(); it != m_listPlugin.end(); ++it)
         {
-            if ((*it)->pPlugin->OnMsg(pMsg, NULL) && pMsg->GetOpcode() != 0xB203)
+            if ((*it)->pPlugin->OnMsg(pMsg, NULL) && wOp != 0xB203)
             {
                 bHandled = true;
                 break;
             }
         }
-        if (pMsg->GetOpcode() == 0xB204)
+        if (wOp == 0xB204)
         {
             g_ServerArchitecture.OnUserCount(pMsg);
             if (m_nActiveNavId == SM_PAGE_DASHBOARD || m_nActiveNavId == SM_PAGE_SHARDS)
@@ -890,7 +891,19 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
             if (!m_DashboardView.HandleFallbackReply(pMsg))
             {
                 pMsg->SkipRemaining();
-                SMLog(SM_LOG_WARNING, "unhandled msg : ^20x%x", pMsg->GetOpcode());
+                SMLog(SM_LOG_WARNING, "unhandled msg : ^20x%x", wOp);
+            }
+        }
+        else
+        {
+            // When ServerControl.dll or UserControl.dll handled a reply that mutates shared
+            // g_ServerArchitecture state (faculty latency, machine counters, shard mode/name/MaxUser),
+            // refresh the native dashboard view immediately if it is active.
+            if (m_nActiveNavId < SM_PAGE_PLUGIN_BASE &&
+                (wOp == 0xB005 || wOp == 0xB009 || wOp == 0xB010 || wOp == 0xB011 || wOp == 0xB012 ||
+                 wOp == 0xB006 || wOp == 0xB007 || wOp == 0xB008 || wOp == 0xB308 || wOp == 0xB201))
+            {
+                m_DashboardView.RefreshLiveData();
             }
         }
         if (pMsg->GetUnreadSize())
@@ -928,6 +941,13 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
                 SMLog(SM_LOG_FATAL, "fresh security data failed ..!!");
             }
         }
+        // Mirror 0xB200 (Online User Query) to the native Online Users page BEFORE plugins
+        // consume the massive stream, then rewind so UserControl.dll receives the exact same payload.
+        if (pMassive->m_wOpcode == 0xB200)
+        {
+            m_DashboardView.HandleFallbackMassiveReply(pMassive);
+            pMassive->BeginRead();
+        }
         bool bHandled = false;
         for (SMPluginList::iterator it = m_listPlugin.begin(); it != m_listPlugin.end(); ++it)
         {
@@ -937,7 +957,7 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
                 break;
             }
         }
-        if (!bHandled)
+        if (!bHandled && pMassive->m_wOpcode != 0xB200)
             m_DashboardView.HandleFallbackMassiveReply(pMassive);
         pMassive->Free();
     }

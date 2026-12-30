@@ -1587,13 +1587,9 @@ void CSMDashboardView::ActionBatchShardBodies(bool bStart)
         if (!bStart && pB->pModule && !_stricmp(pB->pModule->szName, "SR_GameServer"))
             wOp = OP_SHUTDOWN_SAVE_REQ;
 
+        // GlobalManager OnMsg_7006 / OnMsg_7007 / OnMsg_7308 each read strictly WORD wBodyID.
         CMsg* pMsg = g_pSMNet->AllocMsg(wOp);
         *pMsg << pB->wID;
-        if (bStart)
-        {
-            BYTE byAutoStart = g_SMCSetting.bApplyAutoStartService ? 1 : 0;
-            *pMsg << byAutoStart;
-        }
         g_pSMNet->SendMsg(pMsg);
         ++nSent;
     }
@@ -1734,7 +1730,7 @@ void CSMDashboardView::ActionSelectedShardRename()
     }
     std::string strNew(szName);
     CMsg* pMsg = g_pSMNet->AllocMsg(OP_CHANGE_SHARD_DATA_REQ);
-    BYTE byChange = 1; // SC_CHANGE_SHARD_NAME
+    BYTE byChange = 0; // SC_CHANGE_SHARD_NAME (GlobalManager OnMsg_7010: 0 = rename, non-zero = MaxUser)
     *pMsg << wShardID;
     *pMsg << byChange;
     *pMsg << strNew;
@@ -1766,7 +1762,7 @@ void CSMDashboardView::ActionSelectedShardMaxUser()
     }
     WORD wMaxUser = (WORD)nVal;
     CMsg* pMsg = g_pSMNet->AllocMsg(OP_CHANGE_SHARD_DATA_REQ);
-    BYTE byChange = 2; // SC_CHANGE_SHARD_MAX_USER
+    BYTE byChange = 1; // SC_CHANGE_SHARD_MAX_USER (GlobalManager OnMsg_7010)
     *pMsg << wShardID;
     *pMsg << byChange;
     *pMsg << wMaxUser;
@@ -2052,14 +2048,25 @@ bool CSMDashboardView::HandleFallbackReply(CMsg* pMsg)
     }
     case OP_QUERY_SHARD_SERVICE_ACK:
     {
-        BYTE byCount = 0;
-        *pMsg >> byCount;
-        for (BYTE i = 0; i < byCount; ++i)
+        // GlobalManager OnMsg_7012: {BYTE result(1/2), (BYTE 1, WORD wShardID, BYTE byType)..., BYTE 0}
+        BYTE byRes = 0;
+        *pMsg >> byRes;
+        if (byRes == 1)
         {
-            WORD wShardID = 0;
-            BYTE byType = 0;
-            *pMsg >> wShardID >> byType;
-            g_ServerArchitecture.SetShardServiceType(wShardID, byType);
+            BYTE byMore = 0;
+            *pMsg >> byMore;
+            while (byMore)
+            {
+                WORD wShardID = 0;
+                BYTE byType = 0;
+                *pMsg >> wShardID >> byType >> byMore;
+                g_ServerArchitecture.SetShardServiceType(wShardID, byType);
+            }
+        }
+        else
+        {
+            pMsg->SkipRemaining();
+            SMLog(SM_LOG_WARNING, "query shard service types failed (0xB012)");
         }
         RefreshLiveData();
         return true;
@@ -2108,6 +2115,46 @@ bool CSMDashboardView::HandleFallbackReply(CMsg* pMsg)
         return true;
     }
     case OP_CHANGE_SHARD_DATA_ACK:
+    {
+        // GlobalManager OnMsg_A310: {BYTE 2} or {BYTE 1, WORD wShardID, BYTE byType, (WORD wMaxUser | string strName)}
+        BYTE byRes = 0;
+        *pMsg >> byRes;
+        if (byRes == 1)
+        {
+            WORD wShardID = 0;
+            BYTE byType = 0;
+            *pMsg >> wShardID >> byType;
+            CERT_SHARD* pShard = g_ServerArchitecture.FindShard(wShardID);
+            if (byType)
+            {
+                WORD wMaxUser = 0;
+                *pMsg >> wMaxUser;
+                if (pShard)
+                    pShard->w548 = wMaxUser;
+                char szDetail[64];
+                sprintf_s(szDetail, sizeof(szDetail), "MaxUser -> %u", (unsigned)wMaxUser);
+                SMLog(SM_LOG_NOTIFY, "shard %u MaxUser updated -> ^4%u", (unsigned)wShardID, (unsigned)wMaxUser);
+                g_SMAuditLog.Record("Shards", "Shard Data Ack", pShard ? pShard->szName : "Shard", wOp, "Success", szDetail);
+            }
+            else
+            {
+                std::string strName;
+                *pMsg >> strName;
+                if (pShard && strName.size() < sizeof(pShard->szName))
+                    strcpy_s(pShard->szName, sizeof(pShard->szName), strName.c_str());
+                SMLog(SM_LOG_NOTIFY, "shard %u renamed -> ^4%s", (unsigned)wShardID, strName.c_str());
+                g_SMAuditLog.Record("Shards", "Shard Data Ack", strName.c_str(), wOp, "Success", "Renamed");
+            }
+        }
+        else
+        {
+            pMsg->SkipRemaining();
+            SMLog(SM_LOG_WARNING, "change shard data rejected (0xB010)");
+            g_SMAuditLog.Record("Shards", "Shard Data Ack", "Shard", wOp, "Failed", "Server refused");
+        }
+        RefreshLiveData();
+        return true;
+    }
     case OP_LAUNCH_ACK:
     case OP_SHUTDOWN_ACK:
     case OP_SHUTDOWN_SAVE_ACK:

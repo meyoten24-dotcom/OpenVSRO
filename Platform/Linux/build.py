@@ -120,6 +120,17 @@ def main():
         exe = n.build('link', '%s/tests/%s' % (OUT, name),
                       n.cc(['tests/%s.cpp' % name]) + base + ['|'] + libs, libs=group)
         tests.append(n.build('test', exe + '.txt', [exe]))
+    smc_test_srcs = [
+        'tests/SMCCoreTest.cpp',
+        'JMX_CommonServers/Tools/ServiceManager/Framework/SMLog.cpp',
+        'JMX_CommonServers/Tools/ServiceManager/SMC/SMCSetting.cpp',
+        'JMX_CommonServers/Tools/ServiceManager/SMC/SMAuditLog.cpp',
+        'JMX_CommonServers/Tools/ServiceManager/SMC/ServerArchitecture.cpp',
+    ]
+    smc_exe = n.build('link', OUT + '/tests/SMCCoreTest',
+                      n.cc(smc_test_srcs, '-IJMX_CommonServers/Tools/ServiceManager/SMC', 'obj/smc_test')
+                      + base + ['|'] + libs, libs=group)
+    tests.append(n.build('test', smc_exe + '.txt', [smc_exe]))
     main_objs = n.cc(['Platform/Linux/' + f for f in SERVER_ONLY], '-IPlatform/Linux')
 
     def exe(name, objs):
