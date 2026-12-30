@@ -1,41 +1,46 @@
-# 00 — OpenVSRO Native Intelligence Audit & SMC Transformation Status
+# OpenVSRO Native Intelligence & Native SMC Transformation — Audit Status
 
-> **Last Updated**: 2026-12-29 (Phases 1–16 Complete; Windows MSVC v145 `build (smc_all)` **VERIFIED PASSING** on GitHub Actions CI; Live Farm Runtime & Live SQL Server Verification Tagged `BLOCKED`)  
-> **Repository**: OpenVSRO (vSRO 1.188) — Git Commit `26961b4d`  
-> **Total Inventory**: `5,217` non-`.git` files (`4,338` first-party, `879` third-party, `33` binaries), `132` subdirectories (`133` directory entries including root).
+> **Last Updated**: 2026-12-29 (Phases 1–16 Complete; Windows MSVC v145 `build (smc_all)` **VERIFIED PASSING** on GitHub Actions CI — Releases `v0.0.1` & `v0.0.2`; Live Farm Runtime & Live SQL Server Verification Tagged `BLOCKED`)  
+> **Repository**: `OpenVSRO` (vSRO 1.188 native C++20 / x64 modernization)  
+> **Audit Scope**: Complete repository inventory (`5,217` files), build/toolchain analysis, server/client/shared-library architecture, database source-to-schema mapping, network packet catalog (`461` named opcodes), gameplay/UI/resource/AI/GM systems, native SMC + `16` plugin DLLs audit, and in-place native Win32 SMC transformation.
 
 ---
 
-## Master Phase Tracker (Phases 1–16)
+## 1. Phase-by-Phase Completion Ledger
 
-| Phase | Scope | Status | Primary Persisted Artifacts |
+| Phase | Title | Status | Primary Deliverables |
 |---|---|---|---|
-| **Phase 1** | Environment Check, Full Recursive Discovery & Classification | **COMPLETE** | `01-EXECUTIVE-SUMMARY.md`, `02-REPOSITORY-INVENTORY.md`, `inventory/{files.json,files.csv,directories.json,binaries.json,summary.json}` |
-| **Phase 2** | Build System, Toolchain, Targets & Shared Frameworks | **COMPLETE** | `03-BUILD-AND-TOOLCHAIN.md`, `04-SOLUTION-AND-PROJECTS.md`, `05-SYSTEM-ARCHITECTURE.md` |
-| **Phase 3** | Server-Side Complete Audit (Common Servers, GS, ShardManager, ServerCommon) | **COMPLETE** | `06-SERVER-SUBSYSTEMS.md`, `07-NETWORK-AND-PACKETS.md`, `server/README.md`, `inventory/server_handlers.json` |
-| **Phase 4** | Client-Side Complete Audit (Engine, UI, Media/Data Readers, Shaders, Resources) | **COMPLETE** | `08-CLIENT-SUBSYSTEMS.md`, `09-CLIENT-UI-AND-RESOURCES.md`, `client/README.md` |
-| **Phase 5** | Database Audit (Source ODBC/SP Extraction + SQL Scripts; Live SQL Server `BLOCKED`) | **COMPLETE (Live DB `BLOCKED`)** | `10-DATABASE-INVENTORY.md`, `11-DATABASE-SCHEMA-AND-PROCS.md`, `12-CODE-TO-DATABASE-MAP.md`, `database/SQL-SCRIPTS-AUDIT.md` |
-| **Phase 6** | Gameplay Systems, Mechanics & End-to-End Execution Flows | **COMPLETE** | `13-GAMEPLAY-SYSTEMS-CATALOG.md`, `14-END-TO-END-FLOWS.md`, `15-CHARACTER-AND-COMBAT.md`, `16-ITEMS-ECONOMY-AND-CRAFTING.md`, `flows/{01,02,05}-*.md`, `systems/README.md` |
-| **Phase 7** | AI, Monsters, NPCs, Spawns, Quests & World Events | **COMPLETE** | `17-AI-NPC-AND-WORLD-SYSTEMS.md` |
-| **Phase 8** | GM Console, Commands, Permissions & Admin Infrastructure | **COMPLETE** | `18-GM-CONSOLE-AND-COMMANDS.md`, `inventory/opcodes_gm_smc.json` |
-| **Phase 9** | Original Native SMC Complete Audit (Core, Framework, 16 Plugins, Protocols) | **COMPLETE** | `19-ORIGINAL-SMC-AUDIT.md`, `20-SMC-PROTOCOL-AND-INTEGRATION.md`, `smc/README.md`, `inventory/smc_gm_audit.json` |
-| **Phase 10** | Native Coding Standards & Resource Style Guides (C++, DB, Client UI) | **COMPLETE** | `21-NATIVE-CPP-CODING-STYLE.md`, `22-NATIVE-DB-CODING-STYLE.md`, `23-CLIENT-UI-AND-RESOURCE-STYLE.md`, `24-CONFIG-AND-ASSET-STANDARDS.md` |
-| **Phase 11** | Complete Feature Catalog, Dependency Matrix & SMC Integration Matrix | **COMPLETE** | `25-FEATURE-CATALOG.md`, `26-DEPENDENCY-MATRIX.md`, `27-SMC-INTEGRATION-MATRIX.md`, `features/README.md`, `matrices/README.md` |
-| **Phase 12** | Native Extension Points, Feature Blueprints & Implementation Guidelines | **COMPLETE** | `28-NATIVE-EXTENSION-POINTS.md`, `29-FUTURE-FEATURE-BLUEPRINTS.md`, `33-IMPLEMENTATION-GUIDELINES.md` |
-| **Phase 13** | Native SMC Redesign Architecture Plan | **COMPLETE** | `30-SMC-REDESIGN-ARCHITECTURE.md` |
-| **Phase 14** | Native SMC Implementation (Dark Operations Shell, 6-Category Sidebar, 11 Live Pages, Filterable Log Console, Audit Log) | **COMPLETE** | `JMX_CommonServers/Tools/ServiceManager/SMC/{SMTheme,SMAuditLog,SMNavSidebar,SMDashboardView}.{h,cpp}`, upgraded `FrameWindow`, `LogWindow`, `SMProcess`, `resource.h`, `SMC.rc`, `targets.py`, `ide/SMC.vcxproj*` |
-| **Phase 15** | Build, Static Verification & Integration Validation | **BUILD PASSED / LIVE RUNTIME `BLOCKED`** | Static checks + `tools/check_reinvention.py` + Framework ABI diff **PASSED**. GitHub Actions Windows MSVC v145 `build (smc_all)` **PASSED (0 errors, 0 SMC warnings, Release `v0.0.1`+)**. Live farm runtime & SQL Server tests **BLOCKED** in Linux sandbox. |
-| **Phase 16** | Final Documentation Reconciliation & Audit Sign-off | **COMPLETE** | `00-AUDIT-STATUS.md`, `31-SMC-REDESIGN-AND-IMPLEMENTATION-REPORT.md`, `32-UNKNOWN-AND-BLOCKED.md` |
+| **Phase 1** | Complete Repository Discovery & Environment Verification | **COMPLETE** | `01-REPOSITORY-INVENTORY.md`, `02-PROJECT-ARCHITECTURE.md`, `inventory/files.json`, `inventory/files.csv`, `inventory/directories.json`, `inventory/binaries.json`, `inventory/summary.json` |
+| **Phase 2** | Solution, Project, Build System & Toolchain Audit | **COMPLETE** | `03-BUILD-AND-TOOLCHAIN.md`, `inventory/summary.json` |
+| **Phase 3** | Native C++ Architecture & Shared Libraries | **COMPLETE** | `04-NATIVE-CODING-STYLE.md`, `05-SERVER-ARCHITECTURE.md`, `06-CLIENT-ARCHITECTURE.md`, `07-SHARED-LIBRARIES.md`, `inventory/deep_extraction.json` |
+| **Phase 4** | Database Architecture, Source-Extracted Schema & Mapping | **COMPLETE (Live SQL `BLOCKED`)** | `08-DATABASE-ARCHITECTURE.md`, `09-DATABASE-OBJECT-CATALOG.md`, `10-DATABASE-CODING-STYLE.md`, `11-SOURCE-DB-MAPPING.md`, `inventory/deep_extraction_v2.json`, `database/*` |
+| **Phase 5** | Network Protocol & Packet Catalog | **COMPLETE** | `12-NETWORK-ARCHITECTURE.md`, `13-PACKET-CATALOG.md`, `inventory/opcodes_gm_smc.json`, `inventory/server_handlers.json` |
+| **Phase 6** | Gameplay Systems, Client UI, Resources & AI/NPC | **COMPLETE** | `14-GAMEPLAY-SYSTEMS.md`, `15-CLIENT-UI-ARCHITECTURE.md`, `16-CLIENT-RESOURCE-SYSTEM.md`, `17-AI-AND-NPC-SYSTEMS.md`, `systems/*`, `client/*`, `server/*` |
+| **Phase 7** | GM Console & In-Game Administration | **COMPLETE** | `18-GM-CONSOLE-AND-COMMANDS.md`, `inventory/smc_gm_audit.json` |
+| **Phase 8** | Original Native SMC & Plugin Architecture Audit | **COMPLETE** | `19-SMC-ARCHITECTURE.md`, `20-SMC-FEATURE-CATALOG.md`, `21-SMC-UI-UX-SPECIFICATION.md`, `22-SMC-INTEGRATION-MATRIX.md`, `23-SMC-PLUGIN-ARCHITECTURE.md`, `smc/*` |
+| **Phase 9** | Configuration Systems & Feature Inventory | **COMPLETE** | `24-CONFIGURATION-SYSTEMS.md`, `25-FEATURE-CATALOG.md`, `features/*`, `inventory/deep_extraction_v3.json` |
+| **Phase 10** | Dependency Matrix & Native Extension Points | **COMPLETE** | `26-DEPENDENCY-MATRIX.md`, `27-NATIVE-EXTENSION-POINTS.md`, `matrices/*` |
+| **Phase 11** | End-to-End Gameplay & Operations Execution Flows | **COMPLETE** | `28-GAMEPLAY-FLOW-INDEX.md`, `flows/01-LOGIN-AND-WORLD-ENTRY.md`, `flows/02-NPC-SHOP-BUY-AND-ITEM-PERSISTENCE.md`, `flows/03-COMBAT-SKILL-AND-AI-RESPONSE.md`, `flows/04-OPEN-MARKET-CONSIGNMENT.md`, `flows/05-SMC-SERVER-CONTROL-AND-SHARD-RELAY.md`, `flows/06-GM-CONSOLE-AND-SHARD-RELAY.md` |
+| **Phase 12** | Future Feature Blueprints, Live Config & Legacy Audit | **COMPLETE** | `29-FUTURE-FEATURE-BLUEPRINTS.md`, `30-LIVE-CONFIGURATION-CAPABILITIES.md`, `31-INCOMPLETE-AND-LEGACY-SYSTEMS.md`, `33-IMPLEMENTATION-GUIDELINES.md` |
+| **Phase 13** | Native SMC Redesign Architecture | **COMPLETE** | `21-SMC-UI-UX-SPECIFICATION.md`, `34-SMC-REDESIGN-AND-IMPLEMENTATION-REPORT.md` |
+| **Phase 14** | Native SMC Implementation (Dark Operations Shell, 6-Category Sidebar, 11 Live Pages, Batch Shard Ops, `ServiceManager.cfg` Editor, Filterable Log Console, Audit Log) | **COMPLETE** | `JMX_CommonServers/Tools/ServiceManager/SMC/{SMTheme,SMAuditLog,SMNavSidebar,SMDashboardView}.{h,cpp}`, upgraded `FrameWindow`, `LogWindow`, `SMProcess`, `resource.h`, `SMC.rc`, `targets.py`, `ide/SMC.vcxproj*` |
+| **Phase 15** | Build, Static Verification & Integration Validation | **BUILD PASSED / LIVE RUNTIME `BLOCKED`** | Static checks + `tools/check_reinvention.py` + Framework ABI diff **PASSED**. GitHub Actions Windows MSVC v145 `build (smc_all)` **PASSED (0 errors, 0 SMC warnings; Releases `v0.0.1` & `v0.0.2`)**. Live farm runtime & SQL Server tests **BLOCKED** in Linux sandbox. |
+| **Phase 16** | Final Documentation Reconciliation & Audit Sign-off | **COMPLETE** | `00-AUDIT-STATUS.md`, `34-SMC-REDESIGN-AND-IMPLEMENTATION-REPORT.md`, `32-UNKNOWN-AND-BLOCKED.md`, `28-GAMEPLAY-FLOW-INDEX.md` |
 
 ---
 
-## Key Verified Metrics
+## 2. Explicit Environment Blockers (`BLOCKED`)
 
-- **Repository Files**: `5,217` total (`4,338` first-party, `879` third-party, `33` binary artifacts with SHA-256 & file magic recorded in `inventory/binaries.json`).
-- **Source-Extracted Game & Server Artifacts**:
-  - `461` named opcodes audited (`inventory/opcodes_gm_smc.json`).
-  - `114` `RefRecords` tables + `59` `InstanceRecords` tables + `123+` stored procedures extracted from C++ ODBC calls + `6` SQL fix scripts in `repo/sql/`.
-  - `53` client `Data/` binary/text readers, `423` client UI classes (`CIF*`), `433` `SR_GameServer` classes, `349` quest Lua/C++ files, `35` GM server command handlers, and `16` native SMC plugin DLLs audited.
-- **Native SMC Upgrade**:
-  - `4` new native C++ modules (`SMTheme`, `SMAuditLog`, `SMNavSidebar`, `SMDashboardView`) + `7` upgraded existing files (`FrameWindow.h/.cpp`, `LogWindow.cpp`, `SMProcess.h/.cpp`, `resource.h`, `SMC.rc`) + `3` build files synchronized (`targets.py`, `ide/SMC.vcxproj`, `ide/SMC.vcxproj.filters`).
-  - `0` breaking changes to `Tools/ServiceManager/Framework/` plugin ABI.
+All environment-blocked items are recorded transparently in `32-UNKNOWN-AND-BLOCKED.md`:
+1. **Live SQL Server (`127.0.0.1:1433`)**: Not reachable in this Linux sandbox; schema/stored-procedure inventory is 100% source-verified from C++ `RefRecords`/`InstanceRecords`/ODBC call sites and `repo/sql/*.sql`, with live T-SQL inspection queries prepared in `09-DATABASE-OBJECT-CATALOG.md` and `11-SOURCE-DB-MAPPING.md`.
+2. **Live Windows Server Farm Runtime Smoke Test**: `smc.exe` + all `16` `SMPlugins\*.dll` compile and link cleanly on GitHub Actions `windows-2025` (MSVC v145 x64 C++20 `/W3`, 0 SMC warnings), while live interactive smoke testing against running `Certification` + `GlobalManager` + `SR_ShardManager` + `SR_GameServer` + SQL Server must execute on the Windows host.
+3. **Commercial `.pk2` Archives**: Not bundled in the repository; all client resource/UI code paths are verified from C++ source (`15-CLIENT-UI-ARCHITECTURE.md`, `16-CLIENT-RESOURCE-SYSTEM.md`).
+
+---
+
+## 3. Native SMC Transformation Highlights
+
+- **100% Original Native Win32 Desktop SMC**: Built directly inside `JMX_CommonServers/Tools/ServiceManager/SMC/` — zero web/Electron/external replacement.
+- **100% `SMPlugins\*.dll` ABI Preservation**: Zero modifications to `JMX_CommonServers/Tools/ServiceManager/Framework/`. All `16` native plugins compile, link, load automatically on `WM_SM_ARCH_READY`, and auto-classify into their matching operational sidebar categories.
+- **11 Real Data-Backed Native Pages**: Live Dashboard (6 KPI cards + quick telemetry actions), Server Processes (shard/text filters + single-body and safe single-shard batch Start/Stop controls), Shards & Live Config (`0x7011`, `0x7010` -> Cert `0x6310`), Machines Telemetry (`0x7009` -> `0xB009`), Topology & Cords (`SERVER_CORD`), Online Users & Live Kick/Ban (`0x7200`/`0xB200` + `0x7201`/`0xB201`), Broadcast Notice (`0x7203` -> `0x4004`), Security & Roles (`0xB001`/`0x3306`), Configuration Inspector & Safe `ServiceManager.cfg` Editor (automatic `.bak` backup, non-SMC plugin sections preserved, credentials redacted), Plugin Manager Diagnostics, and Operator Audit History with TSV export.
+- **Filterable Dark Console & Live Alerts**: 4,000-entry `CLogWindow` ring buffer with severity/search filter bar (`Save Log` / `Clear`) and live `W:<warnings> F:<fatal>` alert pill in the top header bar.

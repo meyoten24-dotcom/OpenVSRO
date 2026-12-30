@@ -92,6 +92,7 @@ private:
     void ActionSelectedBodyStop(bool bSaveUsers);
     void ActionSelectedBodyService(bool bStart);
     void ActionSelectedBodyPing();
+    void ActionBatchShardBodies(bool bStart);
 
     void ActionSelectedShardServiceType(BYTE byType);
     void ActionSelectedShardRename();
@@ -100,6 +101,7 @@ private:
     void ActionQueryOnlineUsers();
     void ActionBanSelectedUser();
     void ActionOpenSelectedPlugin();
+    void ActionSaveServiceManagerCfg();
 
     void ActionSendBroadcastNotice();
     void ActionExportAudit();
@@ -139,6 +141,8 @@ private:
     HWND        m_hBtnSrvInSvc;
     HWND        m_hBtnSrvOutSvc;
     HWND        m_hBtnSrvPing;
+    HWND        m_hBtnSrvBatchStart;
+    HWND        m_hBtnSrvBatchStop;
 
     // Shards & Live Config page controls
     HWND        m_hShardList;
@@ -179,7 +183,11 @@ private:
     HWND        m_hSecFilterEdit;
     HWND        m_hSecList;
 
-    // Configuration Viewer page controls
+    // Configuration Viewer & ServiceManager.cfg Editor page controls
+    HWND        m_hCfgIpEdit;
+    HWND        m_hCfgPortEdit;
+    HWND        m_hCfgAutoStartChk;
+    HWND        m_hBtnCfgSave;
     HWND        m_hCfgList;
 
     // Audit History page controls

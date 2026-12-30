@@ -81,6 +81,8 @@ enum
     IDC_SRV_INSVC               = 6106,
     IDC_SRV_OUTSVC              = 6107,
     IDC_SRV_PING                = 6108,
+    IDC_SRV_BATCH_START         = 6109,
+    IDC_SRV_BATCH_STOP          = 6110,
 
     IDC_SHARD_LIST              = 6201,
     IDC_SHARD_OPERATING         = 6202,
@@ -102,6 +104,10 @@ enum
     IDC_SEC_LIST                = 6502,
 
     IDC_CFG_LIST                = 6601,
+    IDC_CFG_IP_EDIT             = 6602,
+    IDC_CFG_PORT_EDIT           = 6603,
+    IDC_CFG_AUTOSTART_CHK       = 6604,
+    IDC_CFG_SAVE_BTN            = 6605,
 
     IDC_AUDIT_LIST              = 6701,
     IDC_AUDIT_EXPORT            = 6702,
@@ -257,6 +263,8 @@ CSMDashboardView::CSMDashboardView()
       m_hBtnSrvInSvc(NULL),
       m_hBtnSrvOutSvc(NULL),
       m_hBtnSrvPing(NULL),
+      m_hBtnSrvBatchStart(NULL),
+      m_hBtnSrvBatchStop(NULL),
       m_hShardList(NULL),
       m_hBtnShardOperating(NULL),
       m_hBtnShardExamine(NULL),
@@ -280,6 +288,10 @@ CSMDashboardView::CSMDashboardView()
       m_hBtnNoticeSend(NULL),
       m_hSecFilterEdit(NULL),
       m_hSecList(NULL),
+      m_hCfgIpEdit(NULL),
+      m_hCfgPortEdit(NULL),
+      m_hCfgAutoStartChk(NULL),
+      m_hBtnCfgSave(NULL),
       m_hCfgList(NULL),
       m_hAuditList(NULL),
       m_hBtnAuditExport(NULL),
@@ -366,9 +378,11 @@ void CSMDashboardView::CreateControls()
     m_hBtnSrvStart    = MakeButton(m_hWnd, m_hInstance, IDC_SRV_START,    "Launch (0x7006)");
     m_hBtnSrvStop     = MakeButton(m_hWnd, m_hInstance, IDC_SRV_STOP,     "Stop (0x7007)");
     m_hBtnSrvSaveStop = MakeButton(m_hWnd, m_hInstance, IDC_SRV_SAVESTOP, "Save & Stop GS");
-    m_hBtnSrvInSvc    = MakeButton(m_hWnd, m_hInstance, IDC_SRV_INSVC,    "In-Service");
-    m_hBtnSrvOutSvc   = MakeButton(m_hWnd, m_hInstance, IDC_SRV_OUTSVC,   "Out-of-Service");
-    m_hBtnSrvPing     = MakeButton(m_hWnd, m_hInstance, IDC_SRV_PING,     "Ping Body");
+    m_hBtnSrvInSvc      = MakeButton(m_hWnd, m_hInstance, IDC_SRV_INSVC,       "In-Service");
+    m_hBtnSrvOutSvc     = MakeButton(m_hWnd, m_hInstance, IDC_SRV_OUTSVC,      "Out-of-Service");
+    m_hBtnSrvPing       = MakeButton(m_hWnd, m_hInstance, IDC_SRV_PING,        "Ping");
+    m_hBtnSrvBatchStart = MakeButton(m_hWnd, m_hInstance, IDC_SRV_BATCH_START, "Start Shard");
+    m_hBtnSrvBatchStop  = MakeButton(m_hWnd, m_hInstance, IDC_SRV_BATCH_STOP,  "Stop Shard");
 
     m_hSrvList = MakeListView(m_hWnd, m_hInstance, IDC_SRV_LIST);
     InsertLvCol(m_hSrvList, 0, "Body ID",     70);
@@ -447,6 +461,31 @@ void CSMDashboardView::CreateControls()
     InsertLvCol(m_hSecList, 3, "Description", 360);
 
     // --- Page 6: Configuration Viewer ---
+    // --- Page 6: ServiceManager.cfg Inspector & Safe Editor ---
+    m_hCfgIpEdit = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT",
+                                   g_SMCSetting.szDivisionManagerIP,
+                                   WS_CHILD | ES_AUTOHSCROLL,
+                                   0, 0, 175, 26, m_hWnd, (HMENU)(INT_PTR)IDC_CFG_IP_EDIT, m_hInstance, NULL);
+    SendMessageA(m_hCfgIpEdit, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+    SendMessageA(m_hCfgIpEdit, 0x1501, FALSE, (LPARAM)L"DivisionManager IP");
+
+    char szPortInit[16];
+    sprintf_s(szPortInit, sizeof(szPortInit), "%u", (unsigned)g_SMCSetting.wDivisionManagerPort);
+    m_hCfgPortEdit = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", szPortInit,
+                                     WS_CHILD | ES_AUTOHSCROLL | ES_NUMBER,
+                                     0, 0, 75, 26, m_hWnd, (HMENU)(INT_PTR)IDC_CFG_PORT_EDIT, m_hInstance, NULL);
+    SendMessageA(m_hCfgPortEdit, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+    SendMessageA(m_hCfgPortEdit, 0x1501, FALSE, (LPARAM)L"Port");
+
+    m_hCfgAutoStartChk = CreateWindowExA(0, "BUTTON", "ApplyAutoStartService",
+                                         WS_CHILD | BS_AUTOCHECKBOX,
+                                         0, 0, 165, 26, m_hWnd, (HMENU)(INT_PTR)IDC_CFG_AUTOSTART_CHK, m_hInstance, NULL);
+    SendMessageA(m_hCfgAutoStartChk, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+    SendMessageA(m_hCfgAutoStartChk, BM_SETCHECK,
+                 g_SMCSetting.bApplyAutoStartService ? BST_CHECKED : BST_UNCHECKED, 0);
+
+    m_hBtnCfgSave = MakeButton(m_hWnd, m_hInstance, IDC_CFG_SAVE_BTN, "Save ServiceManager.cfg");
+
     m_hCfgList = MakeListView(m_hWnd, m_hInstance, IDC_CFG_LIST);
     InsertLvCol(m_hCfgList, 0, "Section",     150);
     InsertLvCol(m_hCfgList, 1, "Key",         210);
@@ -558,6 +597,8 @@ void CSMDashboardView::UpdateControlVisibility()
     show(m_hBtnSrvInSvc, p1);
     show(m_hBtnSrvOutSvc, p1);
     show(m_hBtnSrvPing, p1);
+    show(m_hBtnSrvBatchStart, p1);
+    show(m_hBtnSrvBatchStop, p1);
 
     bool p2 = (m_nPage == SM_PAGE_SHARDS);
     show(m_hShardList, p2);
@@ -583,6 +624,10 @@ void CSMDashboardView::UpdateControlVisibility()
     show(m_hSecList, p5);
 
     bool p6 = (m_nPage == SM_PAGE_CONFIG);
+    show(m_hCfgIpEdit, p6);
+    show(m_hCfgPortEdit, p6);
+    show(m_hCfgAutoStartChk, p6);
+    show(m_hBtnCfgSave, p6);
     show(m_hCfgList, p6);
 
     bool p7 = (m_nPage == SM_PAGE_AUDIT);
@@ -627,15 +672,17 @@ void CSMDashboardView::LayoutControls(int nW, int nH)
     }
     else if (m_nPage == SM_PAGE_SERVERS)
     {
-        MoveWindow(m_hSrvShardCombo, pad, 56, 150, 220, TRUE);
-        MoveWindow(m_hSrvFilterEdit, pad + 158, 56, 195, 26, TRUE);
-        int bx = pad + 361;
-        MoveWindow(m_hBtnSrvStart,    bx,       55, 108, 28, TRUE);
-        MoveWindow(m_hBtnSrvStop,     bx + 114, 55,  96, 28, TRUE);
-        MoveWindow(m_hBtnSrvSaveStop, bx + 216, 55, 112, 28, TRUE);
-        MoveWindow(m_hBtnSrvInSvc,    bx + 334, 55,  88, 28, TRUE);
-        MoveWindow(m_hBtnSrvOutSvc,   bx + 428, 55, 102, 28, TRUE);
-        MoveWindow(m_hBtnSrvPing,     bx + 536, 55,  82, 28, TRUE);
+        MoveWindow(m_hSrvShardCombo, pad, 56, 138, 220, TRUE);
+        MoveWindow(m_hSrvFilterEdit, pad + 144, 56, 165, 26, TRUE);
+        int bx = pad + 315;
+        MoveWindow(m_hBtnSrvStart,      bx,       55,  96, 28, TRUE);
+        MoveWindow(m_hBtnSrvStop,       bx + 100, 55,  88, 28, TRUE);
+        MoveWindow(m_hBtnSrvSaveStop,   bx + 192, 55, 102, 28, TRUE);
+        MoveWindow(m_hBtnSrvInSvc,      bx + 298, 55,  78, 28, TRUE);
+        MoveWindow(m_hBtnSrvOutSvc,     bx + 380, 55,  92, 28, TRUE);
+        MoveWindow(m_hBtnSrvPing,       bx + 476, 55,  54, 28, TRUE);
+        MoveWindow(m_hBtnSrvBatchStart, bx + 538, 55,  84, 28, TRUE);
+        MoveWindow(m_hBtnSrvBatchStop,  bx + 626, 55,  82, 28, TRUE);
 
         int ly = 94;
         MoveWindow(m_hSrvList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
@@ -677,7 +724,11 @@ void CSMDashboardView::LayoutControls(int nW, int nH)
     }
     else if (m_nPage == SM_PAGE_CONFIG)
     {
-        int ly = 56;
+        MoveWindow(m_hCfgIpEdit,       pad,       56, 175, 26, TRUE);
+        MoveWindow(m_hCfgPortEdit,     pad + 183, 56,  75, 26, TRUE);
+        MoveWindow(m_hCfgAutoStartChk, pad + 268, 56, 165, 26, TRUE);
+        MoveWindow(m_hBtnCfgSave,      pad + 441, 55, 175, 28, TRUE);
+        int ly = 94;
         MoveWindow(m_hCfgList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
     }
     else if (m_nPage == SM_PAGE_AUDIT)
@@ -1466,6 +1517,169 @@ void CSMDashboardView::ActionSelectedBodyPing()
     g_SMAuditLog.Record("Servers", "Faculty Ping", szTarget, OP_FACULTY_REQ, "Sent", "");
 }
 
+void CSMDashboardView::ActionBatchShardBodies(bool bStart)
+{
+    if (!g_pSMNet || !g_pSMNet->IsConnected())
+    {
+        MessageBoxA(m_hWnd, "Not connected to DivisionManager.", "Batch Control", MB_ICONWARNING);
+        return;
+    }
+    if (!g_ServerArchitecture.HasPermission("ServerProcess_Launch_Shutdown") &&
+        !g_ServerArchitecture.HasPermission("ServerProcess_All"))
+    {
+        SMLog(SM_LOG_WARNING, "permission denied: ServerProcess_Launch_Shutdown");
+        g_SMAuditLog.Record("Servers", bStart ? "Batch Start Shard" : "Batch Stop Shard",
+                            "Shard", bStart ? OP_LAUNCH_REQ : OP_SHUTDOWN_REQ, "Denied", "Missing permission");
+        return;
+    }
+    if (m_wShardFilter == 0)
+    {
+        MessageBoxA(m_hWnd,
+                    "Select a specific Shard in the Shard Filter dropdown first.\n\n"
+                    "Batch Start/Stop is restricted to a single shard at a time to prevent accidental farm-wide shutdowns.",
+                    "Select Shard for Batch Operation", MB_ICONINFORMATION);
+        return;
+    }
+
+    CERT_SHARD* pShard = g_ServerArchitecture.FindShard(m_wShardFilter);
+    std::vector<SERVER_BODY*> vecTargets;
+    ServerBodyList* pBodies = g_ServerArchitecture.GetServerBodyList();
+    for (ServerBodyList::iterator it = pBodies->begin(); it != pBodies->end(); ++it)
+    {
+        SERVER_BODY* pB = *it;
+        if (!pB || pB->wShardID != m_wShardFilter)
+            continue;
+        if (bStart && pB->nState != BODY_STATE_RUNNING)
+            vecTargets.push_back(pB);
+        else if (!bStart && pB->nState == BODY_STATE_RUNNING)
+            vecTargets.push_back(pB);
+    }
+
+    if (vecTargets.empty())
+    {
+        MessageBoxA(m_hWnd,
+                    bStart ? "All server processes in the selected shard are already running."
+                           : "No running server processes found in the selected shard.",
+                    "Batch Control", MB_ICONINFORMATION);
+        return;
+    }
+
+    char szPrompt[384];
+    sprintf_s(szPrompt, sizeof(szPrompt),
+              "%s %u server process(es) belonging to shard %u (%s)?\n\n"
+              "%s",
+              bStart ? "LAUNCH" : "STOP",
+              (unsigned)vecTargets.size(),
+              (unsigned)m_wShardFilter,
+              pShard ? pShard->szName : "?",
+              bStart ? "Each offline/standby body will receive 0x7006."
+                     : "Running SR_GameServer bodies will receive Save & Stop (0x7308); other bodies will receive 0x7007.");
+    if (MessageBoxA(m_hWnd, szPrompt,
+                    bStart ? "Confirm Batch Shard Launch" : "Confirm Batch Shard Stop",
+                    MB_YESNO | (bStart ? MB_ICONQUESTION : MB_ICONWARNING)) != IDYES)
+        return;
+
+    int nSent = 0;
+    for (size_t i = 0; i < vecTargets.size(); ++i)
+    {
+        SERVER_BODY* pB = vecTargets[i];
+        WORD wOp = bStart ? (WORD)OP_LAUNCH_REQ : (WORD)OP_SHUTDOWN_REQ;
+        if (!bStart && pB->pModule && !_stricmp(pB->pModule->szName, "SR_GameServer"))
+            wOp = OP_SHUTDOWN_SAVE_REQ;
+
+        CMsg* pMsg = g_pSMNet->AllocMsg(wOp);
+        *pMsg << pB->wID;
+        if (bStart)
+        {
+            BYTE byAutoStart = g_SMCSetting.bApplyAutoStartService ? 1 : 0;
+            *pMsg << byAutoStart;
+        }
+        g_pSMNet->SendMsg(pMsg);
+        ++nSent;
+    }
+
+    char szDetail[96];
+    sprintf_s(szDetail, sizeof(szDetail), "%d process(es) queued", nSent);
+    g_SMAuditLog.Record("Servers", bStart ? "Batch Start Shard" : "Batch Stop Shard",
+                        pShard ? pShard->szName : "Shard",
+                        bStart ? OP_LAUNCH_REQ : OP_SHUTDOWN_REQ, "Sent", szDetail);
+    SMLog(SM_LOG_NOTIFY, "batch shard %s sent for ^4%s (%d bodies)",
+          bStart ? "START" : "STOP", pShard ? pShard->szName : "?", nSent);
+}
+
+void CSMDashboardView::ActionSaveServiceManagerCfg()
+{
+    char szIP[MAX_PATH] = { 0 };
+    char szPort[32] = { 0 };
+    GetWindowTextA(m_hCfgIpEdit, szIP, sizeof(szIP));
+    GetWindowTextA(m_hCfgPortEdit, szPort, sizeof(szPort));
+    long lPort = atol(szPort);
+    if (szIP[0] == 0 || strchr(szIP, '"') != NULL || strchr(szIP, '\r') != NULL || strchr(szIP, '\n') != NULL)
+    {
+        MessageBoxA(m_hWnd, "Enter a valid DivisionManager IP / hostname without quotes.", "Validation Error", MB_ICONWARNING);
+        return;
+    }
+    if (lPort <= 0 || lPort > 65535)
+    {
+        MessageBoxA(m_hWnd, "DivisionManager port must be between 1 and 65535.", "Validation Error", MB_ICONWARNING);
+        return;
+    }
+    bool bAutoStart = (SendMessageA(m_hCfgAutoStartChk, BM_GETCHECK, 0, 0) == BST_CHECKED);
+
+    char szPrompt[384];
+    sprintf_s(szPrompt, sizeof(szPrompt),
+              "Save updated ServiceManager.cfg?\n\n"
+              "  DivisionManager \"%s\", %ld\n"
+              "  ApplyAutoStartService %d\n\n"
+              "A backup copy (ServiceManager.cfg.bak) will be written first.\n"
+              "Restart SMC for new DivisionManager host/port settings to take effect.",
+              szIP, lPort, bAutoStart ? 1 : 0);
+    if (MessageBoxA(m_hWnd, szPrompt, "Confirm Save ServiceManager.cfg", MB_YESNO | MB_ICONQUESTION) != IDYES)
+        return;
+
+    CopyFileA("ServiceManager.cfg", "ServiceManager.cfg.bak", FALSE);
+
+    FILE* fp = NULL;
+    if (fopen_s(&fp, "ServiceManager.cfg", "wb") != 0 || !fp)
+    {
+        MessageBoxA(m_hWnd, "Failed to write ServiceManager.cfg (check folder permissions).", "Save Failed", MB_ICONERROR);
+        g_SMAuditLog.Record("Config", "Save ServiceManager.cfg", "ServiceManager.cfg", 0, "Failed", "Write error");
+        return;
+    }
+
+    fprintf(fp, "SMC\r\n{\r\n");
+    fprintf(fp, "\tDivisionManager \"%s\", %ld\r\n", szIP, lPort);
+    fprintf(fp, "\tApplyAutoStartService %d\r\n", bAutoStart ? 1 : 0);
+    fprintf(fp, "}\r\n");
+
+    // Preserve all non-SMC plugin sections verbatim
+    for (SMCSettingSectionMap::iterator itSec = g_SMCSetting.mapSection.begin();
+         itSec != g_SMCSetting.mapSection.end(); ++itSec)
+    {
+        if (!itSec->second || !_stricmp(itSec->first.c_str(), "SMC"))
+            continue;
+        fprintf(fp, "\r\n%s\r\n{\r\n", itSec->first.c_str());
+        for (SMCSettingValueMap::iterator itVal = itSec->second->begin();
+             itVal != itSec->second->end(); ++itVal)
+        {
+            fprintf(fp, "\t%s %s\r\n", itVal->first.c_str(), itVal->second.c_str());
+        }
+        fprintf(fp, "}\r\n");
+    }
+    fclose(fp);
+
+    strcpy_s(g_SMCSetting.szDivisionManagerIP, MAX_PATH, szIP);
+    g_SMCSetting.wDivisionManagerPort = (WORD)lPort;
+    g_SMCSetting.bApplyAutoStartService = bAutoStart ? 1 : 0;
+    g_SMCSetting.SetValue("SMC", "ApplyAutoStartService", bAutoStart ? "1" : "0");
+
+    char szDetail[160];
+    sprintf_s(szDetail, sizeof(szDetail), "%s:%ld autoStart=%d (backup: .bak)", szIP, lPort, bAutoStart ? 1 : 0);
+    g_SMAuditLog.Record("Config", "Save ServiceManager.cfg", "ServiceManager.cfg", 0, "Success", szDetail);
+    SMLog(SM_LOG_NOTIFY, "ServiceManager.cfg saved (^4%s:%ld^0; backup written to ServiceManager.cfg.bak)", szIP, lPort);
+    PopulateConfigList();
+}
+
 void CSMDashboardView::ActionSelectedShardServiceType(BYTE byType)
 {
     WORD wShardID = GetSelectedShardID();
@@ -2186,6 +2400,14 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
         SetBkColor(hdcEdit, CLR_BG_SURFACE);
         return (LRESULT)g_SMTheme.m_hBrSurface;
     }
+    case WM_CTLCOLORSTATIC:
+    case WM_CTLCOLORBTN:
+    {
+        HDC hdcCtrl = (HDC)wParam;
+        SetTextColor(hdcCtrl, CLR_TEXT_PRIMARY);
+        SetBkColor(hdcCtrl, CLR_BG_APP);
+        return (LRESULT)g_SMTheme.m_hBrApp;
+    }
     case WM_NOTIFY:
     {
         NMHDR* pHdr = (NMHDR*)lParam;
@@ -2229,6 +2451,8 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
         case IDC_SRV_INSVC:          ActionSelectedBodyService(true); return 0;
         case IDC_SRV_OUTSVC:         ActionSelectedBodyService(false); return 0;
         case IDC_SRV_PING:           ActionSelectedBodyPing(); return 0;
+        case IDC_SRV_BATCH_START:    ActionBatchShardBodies(true); return 0;
+        case IDC_SRV_BATCH_STOP:     ActionBatchShardBodies(false); return 0;
 
         case IDC_SHARD_OPERATING:    ActionSelectedShardServiceType(SM_SHARD_SERVICE_OPERATING); return 0;
         case IDC_SHARD_EXAMINE:      ActionSelectedShardServiceType(SM_SHARD_SERVICE_EXAMINE); return 0;
@@ -2242,6 +2466,7 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
         case IDC_USER_QUERY_BTN:     ActionQueryOnlineUsers(); return 0;
         case IDC_USER_BAN_BTN:       ActionBanSelectedUser(); return 0;
         case IDC_PLUGIN_OPEN_BTN:    ActionOpenSelectedPlugin(); return 0;
+        case IDC_CFG_SAVE_BTN:       ActionSaveServiceManagerCfg(); return 0;
 
         case IDC_AUDIT_EXPORT:       ActionExportAudit(); return 0;
         case IDC_AUDIT_CLEAR:        g_SMAuditLog.Clear(); RefreshLiveData(); return 0;
