@@ -1,4 +1,26 @@
-## `SQL-001_shard_ExistsServiceOffRentItem.sql`
+# Complete Audit of Repository SQL Hotfix Scripts (`sql/SQL-*.sql`)
+**Total Scripts Audited:** `11` (all **11/11** verified both against the real commercial vSRO 1.188 4-DB `.bak` backup set AND live on SQL Server 2025 Express `17.0.1000.7` in GitHub Actions CI Releases `v0.0.7`..`v0.0.9`).
+
+## Summary Matrix
+| Script | Target DB | Object | Status in Commercial vSRO 1.188 `.bak` | Live SQL Server 2025 CI |
+|---|---|---|---|---|
+| `SQL-001_shard_ExistsServiceOffRentItem.sql` | `SRO_VT_SHARD` | `_ExistsServiceOffRentItem (SP)` | MISSING in commercial `.bak` | Live CI PASSED (2x idempotent + functional check) |
+| `SQL-002_account_WriteOutResetPlayTime.sql` | `SRO_VT_ACCOUNT` | `_WriteOutResetPlayTime (TBL)` | EXISTS, 0 rows in commercial `.bak` (missing seed row) | Live CI PASSED (2x idempotent + LatestResetTime=1) |
+| `SQL-003_account_sr_member1.sql` | `SRO_VT_ACCOUNT` | `sr_member1 (View)` | MISSING in commercial `.bak` | Live CI PASSED (2x idempotent + sr_code/sr_id query) |
+| `SQL-005_shard_SMC_EDIT_TRIJOB.sql` | `SRO_VT_SHARD` | `_SMC_EDIT_TRIJOB (SP)` | BUGGY ORIGINAL in commercial `.bak` (omits `@CharID =`) | Live CI PASSED (2x idempotent + Trijob update returns 1) |
+| `SQL-007_shard_ClearCOSInvItems.sql` | `SRO_VT_SHARD` | `_ClearCOSInvItems (SP)` | BUGGY ORIGINAL in commercial `.bak` (no `SET NOCOUNT ON`) | Live CI PASSED (2x idempotent + COS cleanup returns 1) |
+| `SQL-008_shard_DeleteGPHistory.sql` | `SRO_VT_SHARD` | `_DeleteGPHistory (SP)` | BUGGY ORIGINAL in commercial `.bak` (`@CurCount TINYINT`) | Live CI PASSED (2x idempotent + 300-row guild >255 test) |
+| `SQL-009_shard_InsertSchedule_AllShard.sql` | `SRO_VT_SHARD` | `_InsertSchedule_AllShard (SP)` | MISSING in commercial `.bak` | Live CI PASSED (2x idempotent + returns ScheduleIdx/DefineIdx) |
+| `SQL-010_shard_SMC_DEL_TimedJob.sql` | `SRO_VT_SHARD` | `_SMC_DEL_TimedJob (SP)` | MISSING in commercial `.bak` | Live CI PASSED (2x idempotent + returns 1 / -1) |
+| `SQL-011_shard_SMC_EDIT_GUILDNICK.sql` | `SRO_VT_SHARD` | `_SMC_EDIT_GUILDNICK (SP)` | MISSING in commercial `.bak` | Live CI PASSED (2x idempotent + updates Nickname) |
+| `SQL-012_account_GetUserSecurityGroup.sql` | `SRO_VT_ACCOUNT` | `_GetUserSecurityGroup (SP)` | MISSING in commercial `.bak` | Live CI PASSED (2x idempotent + returns sec_primary/sec_content + fallback 3,3) |
+| `SQL-013_account_CertifyTB_User_Portal.sql` | `SRO_VT_ACCOUNT` | `_CertifyTB_User_Portal (SP)` | MISSING in commercial `.bak` | Live CI PASSED (2x idempotent + returns 0/1/3 status codes) |
+
+---
+
+## Verbatim Script Contents
+
+### `SQL-001_shard_ExistsServiceOffRentItem.sql`
 
 ```sql
 -- SQL-001: _ExistsServiceOffRentItem belongs to the shard database.
@@ -25,7 +47,7 @@ end
 GO
 ```
 
-## `SQL-002_account_WriteOutResetPlayTime.sql`
+### `SQL-002_account_WriteOutResetPlayTime.sql`
 
 ```sql
 -- SQL-002: _WriteOutResetPlayTime gets the one row the GlobalManager reads.
@@ -39,7 +61,7 @@ IF NOT EXISTS (SELECT * FROM _WriteOutResetPlayTime)
 GO
 ```
 
-## `SQL-003_account_sr_member1.sql`
+### `SQL-003_account_sr_member1.sql`
 
 ```sql
 -- SQL-003: sr_member1 for the punishment procedures.
@@ -56,7 +78,7 @@ IF OBJECT_ID('dbo.sr_member1') IS NULL
 GO
 ```
 
-## `SQL-005_shard_SMC_EDIT_TRIJOB.sql`
+### `SQL-005_shard_SMC_EDIT_TRIJOB.sql`
 
 ```sql
 -- SQL-005: FIX of Joymax's _SMC_EDIT_TRIJOB (vSRO 1.188 SRO_VT_SHARD, created 2007-06-25).
@@ -100,7 +122,7 @@ AS
 GO
 ```
 
-## `SQL-007_shard_ClearCOSInvItems.sql`
+### `SQL-007_shard_ClearCOSInvItems.sql`
 
 ```sql
 -- SQL-007: FIX of Joymax's _ClearCOSInvItems (vSRO 1.188 SRO_VT_SHARD): SET NOCOUNT ON added.
@@ -156,7 +178,7 @@ ALTER PROCEDURE [dbo].[_ClearCOSInvItems]
 GO
 ```
 
-## `SQL-008_shard_DeleteGPHistory.sql`
+### `SQL-008_shard_DeleteGPHistory.sql`
 
 ```sql
 -- SQL-008: FIX of Joymax's _DeleteGPHistory (vSRO 1.188 SRO_VT_SHARD): @CurCount is an int.
@@ -209,5 +231,314 @@ AS
 	END
 
 	RETURN 0
+GO
+```
+
+### `SQL-009_shard_InsertSchedule_AllShard.sql`
+
+```sql
+-- Reconstructed from OpenVSRO SR_ShardManager/AQScheduleJobs.cpp:480-510
+-- and live SRO_VT_SHARD.{_Schedule, _RefScheduleDefine} schemas.
+-- Returns {ScheduleIdx INT, ScheduleDefineIdx INT}.
+-- Compatible with SQL Server 2008+.
+USE [SRO_VT_SHARD]
+GO
+
+-- A procedure of that name that is already there stays: it may be Joymax's own.
+IF OBJECT_ID(N'[dbo].[_InsertSchedule_AllShard]', N'P') IS NOT NULL
+    SET NOEXEC ON;
+GO
+
+CREATE PROCEDURE [dbo].[_InsertSchedule_AllShard]
+    @szDefineName       VARCHAR(124),
+    @szStartDate        DATETIME,
+    @szEndDate          DATETIME,
+    @nMainType          INT,
+    @nMainTypeData      INT,
+    @btDayOfWeek        TINYINT,
+    @btDays             TINYINT,
+    @btWeeks            TINYINT,
+    @btMonths           TINYINT,
+    @btStartTimeHour    TINYINT,
+    @btStartTimeMinute  TINYINT,
+    @btStartTimeSecond  TINYINT,
+    @nDurationSecond    INT,
+    @nRepititionTerm    INT,
+    @nMaintainTime      INT,
+    @szDesc             VARCHAR(2000),
+    @szParam            VARCHAR(256)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @nScheduleDefineIdx INT;
+    SELECT @nScheduleDefineIdx = [ScheduleDefineIdx]
+    FROM [dbo].[_RefScheduleDefine] WITH (NOLOCK)
+    WHERE [ScheduleName] = @szDefineName;
+
+    IF (@nScheduleDefineIdx IS NULL OR @nScheduleDefineIdx = 0)
+    BEGIN
+        INSERT INTO [dbo].[_RefScheduleDefine] ([ScheduleName], [Description])
+        VALUES (@szDefineName, @szDesc);
+
+        SET @nScheduleDefineIdx = CONVERT(INT, SCOPE_IDENTITY());
+    END
+
+    INSERT INTO [dbo].[_Schedule]
+    (
+        [ScheduleDefineIdx],
+        [DateStart],
+        [DateEnd],
+        [MainInterval_Type],
+        [MainInterval_TypeDate],
+        [SubInterval_DayOfWeek],
+        [SubInterval_Days],
+        [SubInterval_Weeks],
+        [SubInterval_Months],
+        [SubInterval_StartTimeHour],
+        [SubInterval_StartTimeMinute],
+        [SubInterval_StartTimeSecond],
+        [SubInterval_DurationSecond],
+        [SubInterval_RepititionTerm],
+        [SubInterval_MaintainTime],
+        [Param],
+        [Description]
+    )
+    VALUES
+    (
+        @nScheduleDefineIdx,
+        @szStartDate,
+        @szEndDate,
+        @nMainType,
+        @nMainTypeData,
+        @btDayOfWeek,
+        @btDays,
+        @btWeeks,
+        @btMonths,
+        @btStartTimeHour,
+        @btStartTimeMinute,
+        @btStartTimeSecond,
+        @nDurationSecond,
+        @nRepititionTerm,
+        @nMaintainTime,
+        @szParam,
+        @szDesc
+    );
+
+    DECLARE @nScheduleIdx INT;
+    SET @nScheduleIdx = CONVERT(INT, SCOPE_IDENTITY());
+
+    SELECT @nScheduleIdx, @nScheduleDefineIdx;
+END
+GO
+
+SET NOEXEC OFF;
+GO
+```
+
+### `SQL-010_shard_SMC_DEL_TimedJob.sql`
+
+```sql
+-- Reconstructed from OpenVSRO SR_ShardManager/CharDataEditor.cpp:797
+-- mirroring official SRO_VT_SHARD.dbo._SMC_EDIT_TRIJOB return convention
+-- (-1: character not found, -2: delete failed, 1: ok).
+-- Compatible with SQL Server 2008+.
+USE [SRO_VT_SHARD]
+GO
+
+-- A procedure of that name that is already there stays: it may be Joymax's own.
+IF OBJECT_ID(N'[dbo].[_SMC_DEL_TimedJob]', N'P') IS NOT NULL
+    SET NOEXEC ON;
+GO
+
+CREATE PROCEDURE [dbo].[_SMC_DEL_TimedJob]
+    @CharName   VARCHAR(64),
+    @ID         INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @CharID INT;
+    SELECT @CharID = [CharID]
+    FROM [dbo].[_Char] WITH (NOLOCK)
+    WHERE [CharName16] = @CharName;
+
+    IF (@@ERROR <> 0 OR @@ROWCOUNT = 0 OR @CharID IS NULL)
+    BEGIN
+        SELECT -1;
+        RETURN;
+    END
+
+    DELETE FROM [dbo].[_TimedJob]
+    WHERE [ID] = @ID AND [CharID] = @CharID;
+
+    IF (@@ERROR <> 0 OR @@ROWCOUNT = 0)
+    BEGIN
+        SELECT -2;
+        RETURN;
+    END
+
+    SELECT 1;
+END
+GO
+
+SET NOEXEC OFF;
+GO
+```
+
+### `SQL-011_shard_SMC_EDIT_GUILDNICK.sql`
+
+```sql
+-- Reconstructed from OpenVSRO SR_ShardManager/CharDataEditor.cpp:819
+-- mirroring official SRO_VT_SHARD.dbo._SMC_EDIT_GUILDGOLD return convention
+-- (-1: guild not found, -2: member not found/update failed, 1: ok).
+-- Compatible with SQL Server 2008+.
+USE [SRO_VT_SHARD]
+GO
+
+-- A procedure of that name that is already there stays: it may be Joymax's own.
+IF OBJECT_ID(N'[dbo].[_SMC_EDIT_GUILDNICK]', N'P') IS NOT NULL
+    SET NOEXEC ON;
+GO
+
+CREATE PROCEDURE [dbo].[_SMC_EDIT_GUILDNICK]
+    @GuildName  VARCHAR(64),
+    @CharName   VARCHAR(64),
+    @Nickname   VARCHAR(64)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @GuildID INT;
+    SELECT @GuildID = [ID]
+    FROM [dbo].[_Guild] WITH (NOLOCK)
+    WHERE [Name] = @GuildName;
+
+    IF (@@ERROR <> 0 OR @@ROWCOUNT = 0 OR @GuildID IS NULL)
+    BEGIN
+        SELECT -1;
+        RETURN;
+    END
+
+    UPDATE [dbo].[_GuildMember]
+    SET [Nickname] = @Nickname
+    WHERE [GuildID] = @GuildID AND [CharName] = @CharName;
+
+    IF (@@ERROR <> 0 OR @@ROWCOUNT = 0)
+    BEGIN
+        SELECT -2;
+        RETURN;
+    END
+
+    SELECT 1;
+END
+GO
+
+SET NOEXEC OFF;
+GO
+```
+
+### `SQL-012_account_GetUserSecurityGroup.sql`
+
+```sql
+-- Reconstructed from OpenVSRO GatewayServer/CertifyDB.cpp:460-466.
+-- Returns {sec_primary TINYINT, sec_content TINYINT} (2 bytes).
+-- Fallback (3, 3) matches CertifyDB.cpp:464-465 when no row exists.
+-- Compatible with SQL Server 2008+.
+USE [SRO_VT_ACCOUNT]
+GO
+
+-- A procedure of that name that is already there stays: it may be Joymax's own.
+IF OBJECT_ID(N'[dbo].[_GetUserSecurityGroup]', N'P') IS NOT NULL
+    SET NOEXEC ON;
+GO
+
+CREATE PROCEDURE [dbo].[_GetUserSecurityGroup]
+    @szUserID   VARCHAR(25)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @sec_primary TINYINT;
+    DECLARE @sec_content TINYINT;
+    SET @sec_primary = 3;
+    SET @sec_content = 3;
+
+    SELECT @sec_primary = [sec_primary], @sec_content = [sec_content]
+    FROM [dbo].[TB_User] WITH (NOLOCK)
+    WHERE [StrUserID] = @szUserID;
+
+    IF (@@ERROR <> 0 OR @@ROWCOUNT = 0)
+    BEGIN
+        SELECT CONVERT(TINYINT, 3), CONVERT(TINYINT, 3);
+        RETURN;
+    END
+
+    SELECT @sec_primary, @sec_content;
+END
+GO
+
+SET NOEXEC OFF;
+GO
+```
+
+### `SQL-013_account_CertifyTB_User_Portal.sql`
+
+```sql
+-- Reconstructed from OpenVSRO GatewayServer/CertifyDB.cpp:54-60,513-524
+-- mirroring official SRO_VT_ACCOUNT.dbo._CertifyTB_User (no local password check;
+-- caller verifies password via Joymax CGI first).
+-- Returns CERTIFY_TB_ROW (7 bytes): {byResult TINYINT, dwJID INT, sec_primary TINYINT, sec_content TINYINT}.
+--   0 = ok, 1 = account not found, 3 = blocked (_BlockedUser Type = 1).
+-- Compatible with SQL Server 2008+.
+USE [SRO_VT_ACCOUNT]
+GO
+
+-- A procedure of that name that is already there stays: it may be Joymax's own.
+IF OBJECT_ID(N'[dbo].[_CertifyTB_User_Portal]', N'P') IS NOT NULL
+    SET NOEXEC ON;
+GO
+
+CREATE PROCEDURE [dbo].[_CertifyTB_User_Portal]
+    @szUserID   VARCHAR(25)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @nUserJID    INT;
+    DECLARE @sec_primary TINYINT;
+    DECLARE @sec_content TINYINT;
+    SET @nUserJID    = 0;
+    SET @sec_primary = 0;
+    SET @sec_content = 0;
+
+    SELECT @nUserJID = [JID], @sec_primary = [sec_primary], @sec_content = [sec_content]
+    FROM [dbo].[TB_User] WITH (NOLOCK)
+    WHERE [StrUserID] = @szUserID;
+
+    IF (@nUserJID = 0 OR @nUserJID IS NULL OR @@ERROR <> 0 OR @@ROWCOUNT = 0)
+    BEGIN
+        SELECT CONVERT(TINYINT, 1), CONVERT(INT, 0), CONVERT(TINYINT, 0), CONVERT(TINYINT, 0);
+        RETURN;
+    END
+
+    IF EXISTS
+    (
+        SELECT 1
+        FROM [dbo].[_BlockedUser] WITH (NOLOCK)
+        WHERE [UserJID] = @nUserJID
+          AND [Type] = 1
+          AND GETDATE() BETWEEN [timeBegin] AND [timeEnd]
+    )
+    BEGIN
+        SELECT CONVERT(TINYINT, 3), @nUserJID, CONVERT(TINYINT, 0), CONVERT(TINYINT, 0);
+        RETURN;
+    END
+
+    SELECT CONVERT(TINYINT, 0), @nUserJID, @sec_primary, @sec_content;
+END
+GO
+
+SET NOEXEC OFF;
 GO
 ```
