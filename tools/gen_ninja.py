@@ -438,8 +438,16 @@ def build(args):
         generate(macros)
     else:
         write_stl(b)
-    return subprocess.call([os.path.join(ROOT, NINJA), '-f', manifest] + (targets or ['all']),
-                           cwd=ROOT)
+    rc = subprocess.call([os.path.join(ROOT, NINJA), '-f', manifest] + (targets or ['all']),
+                         cwd=ROOT)
+    if (rc == 0 and os.environ.get('GITHUB_ACTIONS') == 'true'
+            and 'smc_all' in targets
+            and os.environ.get('OPENVSRO_SKIP_FARM_TEST') != '1'):
+        print('\n=== GitHub Actions CI: running live SQL Server (127.0.0.1:1433) + Windows Farm + Native SMC smoke test ===',
+              flush=True)
+        rc = subprocess.call([os.path.join(ROOT, NINJA), '-f', manifest, 'win_sql_farm_test'],
+                             cwd=ROOT)
+    return rc
 
 
 def main():

@@ -731,6 +731,32 @@ def describe(b, o):
         smc_all.append(dll)
     b.alias('smc_all', smc_all)
 
+    # Live SQL Server (127.0.0.1:1433) + Windows OpenVSRO Server Farm + Native SMC smoke test
+    # (BLK-01 & BLK-03). Run on demand with `build.cmd win_sql_farm_test`, or automatically inside
+    # GitHub Actions Windows CI when building `smc_all` (opt-out with OPENVSRO_SKIP_FARM_TEST=1).
+    farm_test_deps = [
+        BIN + '\\CertificationServer.exe',
+        BIN + '\\GlobalManager.exe',
+        BIN + '\\MachineManager.exe',
+        BIN + '\\DownloadServer.exe',
+        BIN + '\\GatewayServer.exe',
+        BIN + '\\FarmManager.exe',
+        BIN + '\\ServerFrameworkRes.dll',
+    ] + smc_all
+    farm_test_stamp = TEST + '\\win_sql_farm_test.txt'
+    b.command(
+        farm_test_stamp,
+        farm_test_deps + [
+            'tests\\ci\\run_windows_sql_farm_ci.ps1',
+            'tests\\ci\\windows_farm_smoke_test.py',
+            'tests\\ci\\bootstrap_sql.sql',
+        ],
+        'powershell -NoProfile -ExecutionPolicy Bypass -File tests\\ci\\run_windows_sql_farm_ci.ps1 '
+        '-BinDir %s && echo PASSED > %s' % (BIN, farm_test_stamp),
+        'TEST',
+    )
+    b.alias('win_sql_farm_test', farm_test_stamp)
+
     # ------------------------------------------------------------------ sro_client
     # sro_client (the 2011-07-28 vSRO game client, VC++ 2005 SP1). SRO_CLIENT selects the client
     # build of the shared code (JMX_Library\..., Common\...); CL_APP_INC makes the original client
