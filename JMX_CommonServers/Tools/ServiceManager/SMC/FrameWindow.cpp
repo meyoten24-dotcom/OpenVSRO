@@ -941,13 +941,16 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
                 SMLog(SM_LOG_FATAL, "fresh security data failed ..!!");
             }
         }
-        // Mirror 0xB200 (Online User Query) to the native Online Users page BEFORE plugins
-        // consume the massive stream, then clone/rewind the read cursors (CMassiveMsg::BeginRead
-        // asserts MASSIVE_MODE_WRITE) so UserControl.dll receives the exact same unread payload.
-        if (pMassive->m_wOpcode == 0xB200)
+        // Mirror shared massive replies (0xB200 Online User Query, 0x800A Character Lookup,
+        // 0x8019/0x801A/0x801B Event Schedules) to CSMDashboardView BEFORE plugins consume the
+        // stream by cloning unread bytes via CMassiveMsg::AppendFrom (BeginRead asserts WRITE).
+        WORD wMassiveOp = pMassive->m_wOpcode;
+        bool bMirrorToDash = (wMassiveOp == 0xB200 || wMassiveOp == 0x800A ||
+                              wMassiveOp == 0x8019 || wMassiveOp == 0x801A || wMassiveOp == 0x801B);
+        if (bMirrorToDash)
         {
             CMassiveMsg* pCopy = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
-            pCopy->SetOpcode(pMassive->m_wOpcode);
+            pCopy->SetOpcode(wMassiveOp);
             if (pCopy->AppendFrom(pMassive, TRUE))
             {
                 pCopy->BeginRead();
@@ -964,7 +967,7 @@ LRESULT CFrameWindow::OnDispatch(WPARAM wParam, LPARAM lParam)
                 break;
             }
         }
-        if (!bHandled && pMassive->m_wOpcode != 0xB200)
+        if (!bHandled && !bMirrorToDash)
             m_DashboardView.HandleFallbackMassiveReply(pMassive);
         pMassive->Free();
     }

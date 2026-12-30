@@ -404,6 +404,84 @@ static void TestWireFormatFraming()
         pMirror->Free();
         pRead->Free();
     }
+
+    // 4. 0x8019 Event Schedule Define massive mirror (SR_ShardManager AQ_ScheduleInit)
+    {
+        CMassiveMsg* pWrite = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
+        pWrite->SetOpcode(0x8019);
+        WriteByte(pWrite, 1); // result OK
+        DWORD dwNow = 1798500000;
+        pWrite->Write(&dwNow, 4);
+        WriteByte(pWrite, 1); // more = 1
+        DWORD dwDefIdx = 42;
+        char szName[0x7C] = { 0 };
+        char szDesc[0x7D0] = { 0 };
+        strcpy(szName, "UniqueSpawnEvent");
+        strcpy(szDesc, "Scheduled Tiger Girl & Cerberus invasion");
+        pWrite->Write(&dwDefIdx, 4);
+        pWrite->Write(szName, (int)sizeof(szName));
+        pWrite->Write(szDesc, (int)sizeof(szDesc));
+        WriteByte(pWrite, 0); // end
+
+        CMassiveMsg* pRead = LoopbackMassive(pWrite);
+        CMassiveMsg* pMirror = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
+        pMirror->SetOpcode(pRead->m_wOpcode);
+        CHECK(pMirror->AppendFrom(pRead, TRUE));
+        pMirror->BeginRead();
+
+        CMassiveMsg* apStreams[2] = { pMirror, pRead };
+        for (int pass = 0; pass < 2; ++pass)
+        {
+            CMassiveMsg* pCur = apStreams[pass];
+            BYTE byRes = 0, byMore = 0;
+            DWORD rTime = 0, rIdx = 0;
+            char rName[0x7C + 1] = { 0 };
+            char rDesc[0x7D0 + 1] = { 0 };
+            pCur->Read(&byRes, 1);
+            pCur->Read(&rTime, 4);
+            pCur->Read(&byMore, 1);
+            CHECK(byRes == 1 && rTime == dwNow && byMore == 1);
+            pCur->Read(&rIdx, 4);
+            pCur->Read(rName, 0x7C);
+            pCur->Read(rDesc, 0x7D0);
+            pCur->Read(&byMore, 1);
+            CHECK(rIdx == 42 && strcmp(rName, "UniqueSpawnEvent") == 0 && byMore == 0);
+        }
+        pMirror->Free();
+        pRead->Free();
+    }
+
+    // 5. 0x800A Character Online JID lookup massive mirror (SR_ShardManager OnMsg_400A)
+    {
+        CMassiveMsg* pWrite = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
+        pWrite->SetOpcode(0x800A);
+        BYTE byTag = 0x53;
+        DWORD dwJID = 9001;
+        pWrite->Write(&byTag, 1);
+        pWrite->WriteString("HeroChar");
+        pWrite->Write(&dwJID, 4);
+
+        CMassiveMsg* pRead = LoopbackMassive(pWrite);
+        CMassiveMsg* pMirror = CMassiveMsg::Alloc(ServerFramework::MASSIVE_MODE_WRITE);
+        pMirror->SetOpcode(pRead->m_wOpcode);
+        CHECK(pMirror->AppendFrom(pRead, TRUE));
+        pMirror->BeginRead();
+
+        CMassiveMsg* apStreams[2] = { pMirror, pRead };
+        for (int pass = 0; pass < 2; ++pass)
+        {
+            CMassiveMsg* pCur = apStreams[pass];
+            BYTE rTag = 0; WORD rLen = 0; DWORD rJID = 0;
+            pCur->Read(&rTag, 1);
+            pCur->Read(&rLen, 2);
+            std::vector<char> buf((size_t)rLen + 1, 0);
+            pCur->Read(&buf[0], rLen);
+            pCur->Read(&rJID, 4);
+            CHECK(rTag == 0x53 && strcmp(&buf[0], "HeroChar") == 0 && rJID == 9001);
+        }
+        pMirror->Free();
+        pRead->Free();
+    }
 }
 
 int main()

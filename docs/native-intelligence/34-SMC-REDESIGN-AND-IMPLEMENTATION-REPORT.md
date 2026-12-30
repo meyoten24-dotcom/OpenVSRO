@@ -36,21 +36,22 @@
 
 ---
 
-## 3. Built-In Native Workspace Pages (11 Pages) & Real Protocol Wiring
+## 3. Built-In Native Workspace Pages (12 Pages) & Real Protocol Wiring
 
 | # | Page | Real Data Source | Real Control Actions & Verified Wire Opcodes |
 |---|---|---|---|
 | **0** | **Live Dashboard** | `GetDivisionStatus`, `GetServerBodyList`, `GetShardList`, `GetMachineList`, `GetServerFaculty` (`0xB204`, `0x2005`, `0xB005`) | 6 live KPI cards + quick actions: Ping All (`0x7005`), Poll Machines (`0x7009`), Query Shards (`0x7012`), Refresh Launcher Notices (`0x7202`), Refresh Franchise IP (`0x7205`, permission `Refresh Franchise IP`). |
 | **1** | **Server Processes** | `GetServerBodyList` + `CountServerCords` + `GetServerFaculty` | Shard dropdown + live text filter; Launch (`0x7006`), Stop (`0x7007`), Save & Stop GS (`0x7308`), In-Service (`0x7008` op=1), Out-of-Service (`0x7008` op=2), Ping Body (`0x7005`), plus single-shard batch **Start Shard** / **Stop Shard** (uses `0x7308` for `SR_GameServer` bodies). Gated by `ServerProcess_Launch_Shutdown` / `Service_Start_Stop` / `ServerProcess_All`. |
-| **2** | **Shards & Config** | `GetShardList`, `GetShardStatus`, `GetShardServiceType` | Set Operating/Examine/Hidden (`0x7011`, permission `Change Shard ServiceType`), Rename Shard (`0x7010` change=1, <=16 chars) and Set MaxUser (`0x7010` change=2, 1..65535, permission `Change Shard Data` -> Cert `0x6310`). |
+| **2** | **Shards & Config** | `GetShardList`, `GetShardStatus`, `GetShardServiceType` | Set Operating/Examine/Hidden (`0x7011`, permission `Change Shard ServiceType`), Rename Shard (`0x7010` `byType=0`, <=16 chars) and Set MaxUser (`0x7010` `byType=1`, 1..65535, permission `Change Shard Data` -> Cert `0x6310`). |
 | **3** | **Machines Telemetry** | `GetMachineList`, `FindServerBody(wMachineManagerID)`, `GetMachineStatus` | Poll All Machines (`0x7009` with `pMM->wID` -> `0xB009` `adw[8]` PDH counters). |
 | **4** | **Broadcast Notice** | `GetShardList` + `FindServerBody(wManagerID)` | Target Single or All Running Shards -> `0x7203` relay wrapping `0x4004` to `SR_ShardManager` (gated by `SMC_Plugin_SR_Notice` / `ServerProcess_All`). |
 | **5** | **Security & Roles** | `GetSecurityDescList` + `HasPermission` (`0xB001` / `0x3306`) | Live search filter showing exact `GRANTED` / `DENIED` status for every security description in the current operator's group. |
 | **6** | **Configuration** | `g_SMCSetting` (`ServiceManager.cfg`) + `FindSecurityGroup` | Live configuration inspector & validated `ServiceManager.cfg` editor (`DivisionManagerIP`, `Port`, `ApplyAutoStartService`) with automatic `.bak` backup, verbatim preservation of non-SMC plugin sections, audit logging, and redacted credentials. |
 | **7** | **Audit History** | `g_SMAuditLog` | Reverse-chronological table of all session operations, results, and opcodes + `Export TSV` and `Clear History`. |
 | **8** | **Topology & Cords** | `GetServerCordList` + `FindServerBody` (`0xB002` / `0x2005`) | Searchable live table of every inter-server `SERVER_CORD` (`Cord ID`, `From Body`, `To Body`, `Public`/`Private`, `Connected`/`Down`, `Session ID`). |
-| **9** | **Online Users & Kick** | GlobalManager `0x7200` -> massive `0xB200` | Wildcard query (`*` or username) listing live concurrent accounts (`JID`, `Account ID`, `Shard`, `IP`, `Content ID`, `Login Time`) + permission-gated `Kick / Ban User` (`0x7201` -> `0xB201`, permission `ConcurrentUser_BAN`). |
+| **9** | **Online Users & Kick** | GlobalManager `0x7200` -> massive `0xB200`; ShardManager `0x7203` -> `0x400A` -> massive `0x800A` | Wildcard query (`*` or username) listing live concurrent accounts (`JID`, `Account ID`, `Shard`, `IP`, `Content ID`, `Login Time`), permission-gated `Kick / Ban User` (`0x7201` -> `0xB201`, `ConcurrentUser_BAN`), and live cross-shard online Character Name -> JID lookup (`0x400A` tag `0x53`). |
 | **10** | **Plugin Manager** | `SMPlugins\*.dll` scan during `LoadPlugins()` | Diagnostic inventory of every discovered plugin DLL, tab name, `SMC_Plugin_<name>` permission key, and `Loaded` / `DENIED` / `Failed` status, plus double-click or button launch into the plugin's native `CTabWindow` view. |
+| **11** | **Events & Schedules** | `SR_ShardManager` via `0x7203` -> `0x4019` (`_RefScheduleDefine`), `0x401A` (`_Schedule`), `0x401B` (`SH_CHANGE_DELETE`) | Live shard event define explorer, active schedule inspector (valid window, rule type, start/duration, params), and confirmed live schedule deletion (`SMC_Plugin_SR_Scheduler` / `ServerProcess_All`), mirrored non-destructively alongside `SR_Scheduler.dll`. |
 | **—** | **Native Plugins (`SMPlugins\*.dll`)** | `CTabWindow` host (`SM_PAGE_PLUGIN_BASE + idx`) | Auto-classified into their matching operational sidebar categories (`ServerControl`, `ModulePatch`, `Notice`, `SR_Notice`, `SR_Scheduler`, `UserControl`, `SR_UserEdit`, `SR_UserData`, `SR_UserPunishment`, `CAS`, `SR_Statistics`, `SR_UserLog`, `UserStatistics`, `ConcurrentUserLog`, `Security`, `IPBlock`). |
 
 ---
@@ -60,8 +61,9 @@
 | Check | Status | Details |
 |---|---|---|
 | `targets.py` Python AST & `ide/SMC.vcxproj*` XML | **PASSED** | Clean parse; all 4 new `.cpp`/`.h` pairs registered in Ninja and Visual Studio projects. |
-| Header `#include` resolution, unique handlers & symbol cross-check | **PASSED** | All 16 SMC files checked (`14` unique msg handlers, `11` unique cmd handlers, `0` errors). |
+| Header `#include` resolution, unique handlers & symbol cross-check | **PASSED** | All 16 SMC files checked (`0` errors). |
 | `python3 -I tools/check_reinvention.py` | **PASSED** | `check_reinvention: clean`. |
 | Framework ABI untouched (`git diff Framework/`) | **PASSED** | `0` modified lines in `JMX_CommonServers/Tools/ServiceManager/Framework/`. |
-| **Windows MSVC v145 CI Build (`build.cmd smc_all`)** | **PASSED (CI)** | Verified on GitHub Actions `windows-2025` runner (Run `#52612083221`, commit `be6017b3`, `0` errors & `0` warnings across all SMC files; `OpenVSRO-SMC-v0.0.1.zip` published) and re-verified on the Phase 14b push. |
+| **Automated Native Unit Tests (`tests/SMCCoreTest.cpp`)** | **PASSED (Linux CI)** | Compiles and runs on GitHub Actions `ubuntu-latest` GCC 14 (`ninja -f build/linux/build.ninja servers tests`), testing wire struct sizes, `0xB001`/`0xB002`/`0x2005`/`0xB204`, `CSMAuditLog` TSV export, `0x7010`/`0xB012` framing, and `0xB200`/`0x800A`/`0x8019` `CMassiveMsg::AppendFrom` dual-consumer mirroring. |
+| **Windows MSVC v145 CI Build (`build.cmd smc_all`)** | **PASSED (CI)** | Verified on GitHub Actions `windows-2025` runner (MSVC v145 x64 C++20 `/W3`, `0` errors & `0` SMC warnings across `smc.exe` + all `16` `SMPlugins\*.dll`; Releases `v0.0.1`..`v0.0.4`+). |
 | Live Runtime & SQL Server Integration Test | **BLOCKED** | No live `GlobalManager`/`SR_ShardManager` or SQL Server at `127.0.0.1:1433` in Linux sandbox. |

@@ -235,6 +235,7 @@ void CSMNavSidebar::RebuildItems()
 
     // 2: EVENTS & NOTICES
     addCat(2, NULL);
+    addItem(2, SM_PAGE_EVENTS,    "Events & Schedules",  NULL);
     addItem(2, SM_PAGE_NOTICE,    "Broadcast Notice",    NULL);
     addPluginsForCat(2);
 

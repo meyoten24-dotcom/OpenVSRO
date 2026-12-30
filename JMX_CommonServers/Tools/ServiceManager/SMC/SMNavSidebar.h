@@ -18,6 +18,7 @@ enum SM_NAV_PAGE
     SM_PAGE_TOPOLOGY        = 8,
     SM_PAGE_USERS           = 9,
     SM_PAGE_PLUGINS         = 10,
+    SM_PAGE_EVENTS          = 11,
     SM_PAGE_PLUGIN_BASE     = 100,  // SM_PAGE_PLUGIN_BASE + plugin index
 };
 

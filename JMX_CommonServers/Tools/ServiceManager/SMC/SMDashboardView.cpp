@@ -1,10 +1,12 @@
 #include "SMDashboardView.h"
 
 #include <commctrl.h>
+#include <sqltypes.h>
 #include <cctype>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <vector>
 
 #include "BSNet/Msg.h"
@@ -41,6 +43,10 @@ enum
     OP_REFRESH_FRANCHISE_IP_REQ = 0x7205,
     OP_SHUTDOWN_SAVE_REQ        = 0x7308,
     OP_SHARD_NOTICE_REQ         = 0x4004,
+    OP_SHARD_CHAR_JID_REQ       = 0x400A,
+    OP_SHARD_SCHED_INIT_REQ     = 0x4019,
+    OP_SHARD_SCHED_DEFINE_REQ   = 0x401A,
+    OP_SHARD_SCHED_CHANGE_REQ   = 0x401B,
 
     OP_FACULTY_ACK              = 0xB005,
     OP_LAUNCH_ACK               = 0xB006,
@@ -56,6 +62,15 @@ enum
     OP_REFRESH_FRANCHISE_IP_ACK = 0xB205,
     OP_SHUTDOWN_SAVE_ACK        = 0xB308,
     OP_SHARD_NOTICE_ACK         = 0x8004,
+    OP_SHARD_CHAR_JID_ACK       = 0x800A,   // massive via 0xB203
+    OP_SHARD_SCHED_INIT_ACK     = 0x8019,   // massive via 0xB203
+    OP_SHARD_SCHED_DEFINE_ACK   = 0x801A,   // massive via 0xB203
+    OP_SHARD_SCHED_CHANGE_ACK   = 0x801B,   // massive via 0xB203
+
+    SMC_CHAR_LOOKUP_TAG         = 0x53,     // Unique caller tag for SMC native 0x400A lookup
+    SMC_SCHED_ROW_WIRE_BYTES    = 0x913,    // Exact SH_SCHEDULE_ROW wire size (AQScheduleJobs)
+    SMC_SCHED_DEFINE_NAME_LEN   = 0x7C,
+    SMC_SCHED_DEFINE_DESC_LEN   = 0x7D0,
 
     BODY_STATE_OFFLINE          = 0,
     BODY_STATE_STANDBY          = 4,
@@ -120,10 +135,37 @@ enum
     IDC_USER_QUERY_BTN          = 6902,
     IDC_USER_BAN_BTN            = 6903,
     IDC_USER_LIST               = 6904,
+    IDC_USER_CHAR_EDIT          = 6905,
+    IDC_USER_CHAR_BTN           = 6906,
 
     IDC_PLUGIN_LIST             = 7001,
     IDC_PLUGIN_OPEN_BTN         = 7002,
+
+    IDC_EVT_SHARD_COMBO         = 7101,
+    IDC_EVT_QUERY_DEFS_BTN      = 7102,
+    IDC_EVT_QUERY_SCHEDS_BTN    = 7103,
+    IDC_EVT_DEL_SCHED_BTN       = 7104,
+    IDC_EVT_DEF_LIST            = 7105,
+    IDC_EVT_SCHED_LIST          = 7106,
 };
+
+static const char* ScheduleTypeToName(int nType)
+{
+    switch (nType)
+    {
+    case 1:  return "Every Days";
+    case 2:  return "Some Days";
+    case 3:  return "Every Weeks";
+    case 4:  return "Some Weeks";
+    case 5:  return "Every Months (DOW)";
+    case 6:  return "Every Months (Date)";
+    case 7:  return "Some Months (DOW)";
+    case 8:  return "Some Months (Date)";
+    case 9:  return "Repeat Sometime";
+    case 10: return "Once Date";
+    default: return "Custom";
+    }
+}
 
 static bool MatchFilterNoCase(const std::string& strText, const std::string& strNeedle)
 {
@@ -280,7 +322,16 @@ CSMDashboardView::CSMDashboardView()
       m_hUserQueryEdit(NULL),
       m_hBtnUserQuery(NULL),
       m_hBtnUserBan(NULL),
+      m_hUserCharEdit(NULL),
+      m_hBtnUserCharCheck(NULL),
       m_hUserList(NULL),
+      m_hEvtShardCombo(NULL),
+      m_hBtnEvtQueryDefs(NULL),
+      m_hBtnEvtQueryScheds(NULL),
+      m_hBtnEvtDeleteSched(NULL),
+      m_hEvtDefList(NULL),
+      m_hEvtSchedList(NULL),
+      m_dwEvtShardTime(0),
       m_hPluginList(NULL),
       m_hBtnPluginOpen(NULL),
       m_hNoticeShardCombo(NULL),
@@ -530,6 +581,13 @@ void CSMDashboardView::CreateControls()
     m_hBtnUserQuery = MakeButton(m_hWnd, m_hInstance, IDC_USER_QUERY_BTN, "Query Online (0x7200)");
     m_hBtnUserBan   = MakeButton(m_hWnd, m_hInstance, IDC_USER_BAN_BTN,   "Kick / Ban User (0x7201)");
 
+    m_hUserCharEdit = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
+                                      WS_CHILD | ES_AUTOHSCROLL,
+                                      0, 0, 175, 26, m_hWnd, (HMENU)(INT_PTR)IDC_USER_CHAR_EDIT, m_hInstance, NULL);
+    SendMessageA(m_hUserCharEdit, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+    SendMessageA(m_hUserCharEdit, 0x1501, FALSE, (LPARAM)L"CharName online check...");
+    m_hBtnUserCharCheck = MakeButton(m_hWnd, m_hInstance, IDC_USER_CHAR_BTN, "Find Char (0x400A)");
+
     m_hUserList = MakeListView(m_hWnd, m_hInstance, IDC_USER_LIST);
     InsertLvCol(m_hUserList, 0, "JID",          80);
     InsertLvCol(m_hUserList, 1, "Account ID",  160);
@@ -545,6 +603,28 @@ void CSMDashboardView::CreateControls()
     InsertLvCol(m_hPluginList, 1, "Tab Name",        165);
     InsertLvCol(m_hPluginList, 2, "Permission Key",  225);
     InsertLvCol(m_hPluginList, 3, "Load Status",     110);
+
+    // --- Page 11: Events & Schedules (0x4019 / 0x401A / 0x401B via 0x7203) ---
+    m_hEvtShardCombo = CreateWindowExA(0, "COMBOBOX", "",
+                                       WS_CHILD | CBS_DROPDOWNLIST | WS_VSCROLL,
+                                       0, 0, 210, 220, m_hWnd, (HMENU)(INT_PTR)IDC_EVT_SHARD_COMBO, m_hInstance, NULL);
+    SendMessageA(m_hEvtShardCombo, WM_SETFONT, (WPARAM)g_SMTheme.m_hFontBody, TRUE);
+    m_hBtnEvtQueryDefs   = MakeButton(m_hWnd, m_hInstance, IDC_EVT_QUERY_DEFS_BTN,   "Load Event Defines (0x4019)");
+    m_hBtnEvtQueryScheds = MakeButton(m_hWnd, m_hInstance, IDC_EVT_QUERY_SCHEDS_BTN, "Load Schedules (0x401A)");
+    m_hBtnEvtDeleteSched = MakeButton(m_hWnd, m_hInstance, IDC_EVT_DEL_SCHED_BTN,    "Delete Schedule (0x401B)");
+
+    m_hEvtDefList = MakeListView(m_hWnd, m_hInstance, IDC_EVT_DEF_LIST);
+    InsertLvCol(m_hEvtDefList, 0, "Define ID",     75);
+    InsertLvCol(m_hEvtDefList, 1, "Event Define", 210);
+    InsertLvCol(m_hEvtDefList, 2, "Description",  420);
+
+    m_hEvtSchedList = MakeListView(m_hWnd, m_hInstance, IDC_EVT_SCHED_LIST);
+    InsertLvCol(m_hEvtSchedList, 0, "Sched ID",    70);
+    InsertLvCol(m_hEvtSchedList, 1, "Type",       140);
+    InsertLvCol(m_hEvtSchedList, 2, "Valid Window", 180);
+    InsertLvCol(m_hEvtSchedList, 3, "Start / Dur", 130);
+    InsertLvCol(m_hEvtSchedList, 4, "Param",      150);
+    InsertLvCol(m_hEvtSchedList, 5, "Description", 220);
 }
 
 void CSMDashboardView::SetActivePage(int nPage)
@@ -643,11 +723,21 @@ void CSMDashboardView::UpdateControlVisibility()
     show(m_hUserQueryEdit, p9);
     show(m_hBtnUserQuery, p9);
     show(m_hBtnUserBan, p9);
+    show(m_hUserCharEdit, p9);
+    show(m_hBtnUserCharCheck, p9);
     show(m_hUserList, p9);
 
     bool p10 = (m_nPage == SM_PAGE_PLUGINS);
     show(m_hPluginList, p10);
     show(m_hBtnPluginOpen, p10);
+
+    bool p11 = (m_nPage == SM_PAGE_EVENTS);
+    show(m_hEvtShardCombo, p11);
+    show(m_hBtnEvtQueryDefs, p11);
+    show(m_hBtnEvtQueryScheds, p11);
+    show(m_hBtnEvtDeleteSched, p11);
+    show(m_hEvtDefList, p11);
+    show(m_hEvtSchedList, p11);
 }
 
 void CSMDashboardView::LayoutControls(int nW, int nH)
@@ -746,9 +836,11 @@ void CSMDashboardView::LayoutControls(int nW, int nH)
     }
     else if (m_nPage == SM_PAGE_USERS)
     {
-        MoveWindow(m_hUserQueryEdit, pad,       56, 230, 26, TRUE);
-        MoveWindow(m_hBtnUserQuery,  pad + 238, 55, 160, 28, TRUE);
-        MoveWindow(m_hBtnUserBan,    pad + 406, 55, 170, 28, TRUE);
+        MoveWindow(m_hUserQueryEdit,    pad,       56, 175, 26, TRUE);
+        MoveWindow(m_hBtnUserQuery,     pad + 181, 55, 148, 28, TRUE);
+        MoveWindow(m_hBtnUserBan,       pad + 335, 55, 155, 28, TRUE);
+        MoveWindow(m_hUserCharEdit,     pad + 506, 56, 155, 26, TRUE);
+        MoveWindow(m_hBtnUserCharCheck, pad + 667, 55, 132, 28, TRUE);
         int ly = 94;
         MoveWindow(m_hUserList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
     }
@@ -757,6 +849,20 @@ void CSMDashboardView::LayoutControls(int nW, int nH)
         MoveWindow(m_hBtnPluginOpen, pad, 56, 165, 28, TRUE);
         int ly = 96;
         MoveWindow(m_hPluginList, pad, ly, contentW, (nH - ly - pad > 40) ? nH - ly - pad : 40, TRUE);
+    }
+    else if (m_nPage == SM_PAGE_EVENTS)
+    {
+        MoveWindow(m_hEvtShardCombo,     pad,       56, 195, 220, TRUE);
+        MoveWindow(m_hBtnEvtQueryDefs,   pad + 203, 55, 180,  28, TRUE);
+        MoveWindow(m_hBtnEvtQueryScheds, pad + 391, 55, 165,  28, TRUE);
+        MoveWindow(m_hBtnEvtDeleteSched, pad + 564, 55, 170,  28, TRUE);
+
+        int ly = 94;
+        int nAvail = (nH - ly - pad > 120) ? (nH - ly - pad) : 120;
+        int nTopH = (nAvail * 45) / 100;
+        int nBotH = nAvail - nTopH - 10;
+        MoveWindow(m_hEvtDefList,   pad, ly,            contentW, nTopH, TRUE);
+        MoveWindow(m_hEvtSchedList, pad, ly + nTopH + 10, contentW, (nBotH > 40) ? nBotH : 40, TRUE);
     }
 }
 
@@ -819,6 +925,12 @@ void CSMDashboardView::RefreshLiveData()
     else if (m_nPage == SM_PAGE_PLUGINS)
     {
         PopulatePluginsList();
+    }
+    else if (m_nPage == SM_PAGE_EVENTS)
+    {
+        PopulateEventShards();
+        PopulateEventDefinesList();
+        PopulateEventSchedulesList();
     }
 }
 
@@ -1865,6 +1977,268 @@ void CSMDashboardView::ActionOpenSelectedPlugin()
         PostMessageA(m_hParent, WM_SM_NAV_SELECT, (WPARAM)nNavId, 0);
 }
 
+void CSMDashboardView::PopulateEventShards()
+{
+    if (!IsWindow(m_hEvtShardCombo))
+        return;
+    WORD wPrev = 0;
+    LRESULT nPrev = SendMessageA(m_hEvtShardCombo, CB_GETCURSEL, 0, 0);
+    if (nPrev != CB_ERR)
+        wPrev = (WORD)SendMessageA(m_hEvtShardCombo, CB_GETITEMDATA, nPrev, 0);
+
+    SendMessageA(m_hEvtShardCombo, CB_RESETCONTENT, 0, 0);
+    int nSel = 0;
+    int nIdx = 0;
+    CertShardList* pShards = g_ServerArchitecture.GetShardList();
+    for (CertShardList::iterator it = pShards->begin(); it != pShards->end(); ++it)
+    {
+        CERT_SHARD* pShard = *it;
+        if (!pShard)
+            continue;
+        char szLabel[96];
+        sprintf_s(szLabel, sizeof(szLabel), "Shard %u: %s", (unsigned)pShard->wID, pShard->szName);
+        int pos = (int)SendMessageA(m_hEvtShardCombo, CB_ADDSTRING, 0, (LPARAM)szLabel);
+        SendMessageA(m_hEvtShardCombo, CB_SETITEMDATA, pos, (LPARAM)pShard->wID);
+        if (wPrev && pShard->wID == wPrev)
+            nSel = nIdx;
+        ++nIdx;
+    }
+    if (nIdx > 0)
+        SendMessageA(m_hEvtShardCombo, CB_SETCURSEL, nSel, 0);
+}
+
+void CSMDashboardView::PopulateEventDefinesList()
+{
+    if (!IsWindow(m_hEvtDefList))
+        return;
+    SendMessageA(m_hEvtDefList, WM_SETREDRAW, FALSE, 0);
+    SendMessageA(m_hEvtDefList, LVM_DELETEALLITEMS, 0, 0);
+    for (size_t i = 0; i < m_vecEvtDefines.size(); ++i)
+    {
+        const SM_SCHEDULE_DEFINE_ROW& r = m_vecEvtDefines[i];
+        char szId[16];
+        sprintf_s(szId, sizeof(szId), "%lu", (unsigned long)r.dwDefineIdx);
+        int idx = InsertLvRow(m_hEvtDefList, (int)i, szId, (LPARAM)r.dwDefineIdx);
+        SetLvSubItem(m_hEvtDefList, idx, 1, r.strName.c_str());
+        SetLvSubItem(m_hEvtDefList, idx, 2, r.strDescription.c_str());
+    }
+    SendMessageA(m_hEvtDefList, WM_SETREDRAW, TRUE, 0);
+    InvalidateRect(m_hEvtDefList, NULL, FALSE);
+}
+
+void CSMDashboardView::PopulateEventSchedulesList()
+{
+    if (!IsWindow(m_hEvtSchedList))
+        return;
+    SendMessageA(m_hEvtSchedList, WM_SETREDRAW, FALSE, 0);
+    SendMessageA(m_hEvtSchedList, LVM_DELETEALLITEMS, 0, 0);
+    for (size_t i = 0; i < m_vecEvtSchedules.size(); ++i)
+    {
+        const SM_SCHEDULE_ENTRY_ROW& r = m_vecEvtSchedules[i];
+        char szId[16], szStartDur[48];
+        sprintf_s(szId, sizeof(szId), "%lu", (unsigned long)r.dwScheduleIdx);
+        sprintf_s(szStartDur, sizeof(szStartDur), "%02u:%02u:%02u / %ds",
+                  (unsigned)r.byHour, (unsigned)r.byMinute, (unsigned)r.bySecond, r.nDuration);
+        int idx = InsertLvRow(m_hEvtSchedList, (int)i, szId, (LPARAM)r.dwScheduleIdx);
+        SetLvSubItem(m_hEvtSchedList, idx, 1, ScheduleTypeToName(r.nType));
+        SetLvSubItem(m_hEvtSchedList, idx, 2, r.strWindow.c_str());
+        SetLvSubItem(m_hEvtSchedList, idx, 3, szStartDur);
+        SetLvSubItem(m_hEvtSchedList, idx, 4, r.strName.c_str());
+        SetLvSubItem(m_hEvtSchedList, idx, 5, r.strParam.c_str());
+    }
+    SendMessageA(m_hEvtSchedList, WM_SETREDRAW, TRUE, 0);
+    InvalidateRect(m_hEvtSchedList, NULL, FALSE);
+}
+
+void CSMDashboardView::ActionLookupCharOnline()
+{
+    if (!g_pSMNet || !g_pSMNet->IsConnected())
+    {
+        SMLog(SM_LOG_WARNING, "cannot check character: not connected");
+        return;
+    }
+    char szChar[64] = { 0 };
+    GetWindowTextA(m_hUserCharEdit, szChar, sizeof(szChar));
+    if (szChar[0] == 0)
+    {
+        MessageBoxA(m_hWnd, "Enter an exact character name to check across running shards.", "Character Lookup", MB_ICONINFORMATION);
+        return;
+    }
+
+    int nSent = 0;
+    CertShardList* pShards = g_ServerArchitecture.GetShardList();
+    for (CertShardList::iterator it = pShards->begin(); it != pShards->end(); ++it)
+    {
+        CERT_SHARD* pShard = *it;
+        if (!pShard)
+            continue;
+        SERVER_BODY* pMgr = g_ServerArchitecture.FindServerBody(pShard->wManagerID);
+        if (!pMgr || pMgr->nState != BODY_STATE_RUNNING)
+            continue;
+        CMsg* pMsg = g_pSMNet->AllocMsg(OP_RELAY_SHARD_REQ);
+        WORD wInner = OP_SHARD_CHAR_JID_REQ;
+        BYTE byTag = SMC_CHAR_LOOKUP_TAG;
+        *pMsg << pShard->wManagerID;
+        *pMsg << wInner;
+        *pMsg << byTag;
+        *pMsg << (const char*)szChar;
+        g_pSMNet->SendMsg(pMsg);
+        ++nSent;
+    }
+    char szInfo[96];
+    sprintf_s(szInfo, sizeof(szInfo), "Queried %d running shard(s)", nSent);
+    g_SMAuditLog.Record("Administration", "Lookup Online Character", szChar, OP_SHARD_CHAR_JID_REQ,
+                        nSent > 0 ? "Sent" : "No Running Shard", szInfo);
+    SMLog(SM_LOG_NOTIFY, "character online lookup sent for ^3%s^0 (%s)", szChar, szInfo);
+}
+
+void CSMDashboardView::ActionQueryEventDefines()
+{
+    if (!g_pSMNet || !g_pSMNet->IsConnected())
+    {
+        SMLog(SM_LOG_WARNING, "cannot load event defines: not connected");
+        return;
+    }
+    if (!g_ServerArchitecture.HasPermission("SMC_Plugin_SR_Scheduler") &&
+        !g_ServerArchitecture.HasPermission("ServerProcess_All"))
+    {
+        SMLog(SM_LOG_WARNING, "permission denied: requires SMC_Plugin_SR_Scheduler");
+        g_SMAuditLog.Record("Events", "Load Event Defines", "Shard", OP_SHARD_SCHED_INIT_REQ, "Denied", "Missing permission");
+        return;
+    }
+    LRESULT nSel = SendMessageA(m_hEvtShardCombo, CB_GETCURSEL, 0, 0);
+    if (nSel == CB_ERR)
+    {
+        MessageBoxA(m_hWnd, "Select a target shard first.", "Events & Schedules", MB_ICONINFORMATION);
+        return;
+    }
+    WORD wShardID = (WORD)SendMessageA(m_hEvtShardCombo, CB_GETITEMDATA, nSel, 0);
+    CERT_SHARD* pShard = g_ServerArchitecture.FindShard(wShardID);
+    SERVER_BODY* pMgr = pShard ? g_ServerArchitecture.FindServerBody(pShard->wManagerID) : NULL;
+    if (!pMgr || pMgr->nState != BODY_STATE_RUNNING)
+    {
+        MessageBoxA(m_hWnd, "Selected shard's SR_ShardManager is not running.", "Events & Schedules", MB_ICONWARNING);
+        return;
+    }
+    m_vecEvtDefines.clear();
+    m_vecEvtSchedules.clear();
+    PopulateEventDefinesList();
+    PopulateEventSchedulesList();
+
+    CMsg* pMsg = g_pSMNet->AllocMsg(OP_RELAY_SHARD_REQ);
+    WORD wInner = OP_SHARD_SCHED_INIT_REQ;
+    *pMsg << pShard->wManagerID;
+    *pMsg << wInner;
+    g_pSMNet->SendMsg(pMsg);
+    g_SMAuditLog.Record("Events", "Load Event Defines", pShard->szName, OP_SHARD_SCHED_INIT_REQ, "Sent", "0x7203 -> 0x4019");
+}
+
+void CSMDashboardView::ActionQueryEventSchedules()
+{
+    if (!g_pSMNet || !g_pSMNet->IsConnected())
+        return;
+    if (!g_ServerArchitecture.HasPermission("SMC_Plugin_SR_Scheduler") &&
+        !g_ServerArchitecture.HasPermission("ServerProcess_All"))
+    {
+        SMLog(SM_LOG_WARNING, "permission denied: requires SMC_Plugin_SR_Scheduler");
+        return;
+    }
+    LRESULT nSelShard = SendMessageA(m_hEvtShardCombo, CB_GETCURSEL, 0, 0);
+    int nSelDef = (int)SendMessageA(m_hEvtDefList, LVM_GETNEXTITEM, (WPARAM)-1, LVNI_SELECTED);
+    if (nSelShard == CB_ERR || nSelDef < 0)
+    {
+        MessageBoxA(m_hWnd, "Select both a shard and an event define row first.", "Events & Schedules", MB_ICONINFORMATION);
+        return;
+    }
+    WORD wShardID = (WORD)SendMessageA(m_hEvtShardCombo, CB_GETITEMDATA, nSelShard, 0);
+    CERT_SHARD* pShard = g_ServerArchitecture.FindShard(wShardID);
+    if (!pShard)
+        return;
+
+    LVITEMA item;
+    memset(&item, 0, sizeof(item));
+    item.mask = LVIF_PARAM;
+    item.iItem = nSelDef;
+    if (!SendMessageA(m_hEvtDefList, LVM_GETITEMA, 0, (LPARAM)&item))
+        return;
+    DWORD dwDefineIdx = (DWORD)item.lParam;
+
+    m_vecEvtSchedules.clear();
+    PopulateEventSchedulesList();
+
+    CMsg* pMsg = g_pSMNet->AllocMsg(OP_RELAY_SHARD_REQ);
+    WORD wInner = OP_SHARD_SCHED_DEFINE_REQ;
+    *pMsg << pShard->wManagerID;
+    *pMsg << wInner;
+    *pMsg << dwDefineIdx;
+    g_pSMNet->SendMsg(pMsg);
+
+    char szInfo[64];
+    sprintf_s(szInfo, sizeof(szInfo), "DefineIdx=%lu", (unsigned long)dwDefineIdx);
+    g_SMAuditLog.Record("Events", "Load Schedules", pShard->szName, OP_SHARD_SCHED_DEFINE_REQ, "Sent", szInfo);
+}
+
+void CSMDashboardView::ActionDeleteSelectedSchedule()
+{
+    if (!g_pSMNet || !g_pSMNet->IsConnected())
+        return;
+    if (!g_ServerArchitecture.HasPermission("SMC_Plugin_SR_Scheduler") &&
+        !g_ServerArchitecture.HasPermission("ServerProcess_All"))
+    {
+        SMLog(SM_LOG_WARNING, "permission denied: requires SMC_Plugin_SR_Scheduler");
+        g_SMAuditLog.Record("Events", "Delete Schedule", "Schedule", OP_SHARD_SCHED_CHANGE_REQ, "Denied", "Missing permission");
+        return;
+    }
+    LRESULT nSelShard = SendMessageA(m_hEvtShardCombo, CB_GETCURSEL, 0, 0);
+    int nSelDef = (int)SendMessageA(m_hEvtDefList, LVM_GETNEXTITEM, (WPARAM)-1, LVNI_SELECTED);
+    int nSelSched = (int)SendMessageA(m_hEvtSchedList, LVM_GETNEXTITEM, (WPARAM)-1, LVNI_SELECTED);
+    if (nSelShard == CB_ERR || nSelDef < 0 || nSelSched < 0)
+    {
+        MessageBoxA(m_hWnd, "Select a shard, event define, and schedule row to delete.", "Events & Schedules", MB_ICONINFORMATION);
+        return;
+    }
+    WORD wShardID = (WORD)SendMessageA(m_hEvtShardCombo, CB_GETITEMDATA, nSelShard, 0);
+    CERT_SHARD* pShard = g_ServerArchitecture.FindShard(wShardID);
+    if (!pShard)
+        return;
+
+    LVITEMA itDef, itSch;
+    memset(&itDef, 0, sizeof(itDef));
+    memset(&itSch, 0, sizeof(itSch));
+    itDef.mask = LVIF_PARAM; itDef.iItem = nSelDef;
+    itSch.mask = LVIF_PARAM; itSch.iItem = nSelSched;
+    if (!SendMessageA(m_hEvtDefList, LVM_GETITEMA, 0, (LPARAM)&itDef) ||
+        !SendMessageA(m_hEvtSchedList, LVM_GETITEMA, 0, (LPARAM)&itSch))
+        return;
+    DWORD dwDefineIdx = (DWORD)itDef.lParam;
+    DWORD dwSchedIdx  = (DWORD)itSch.lParam;
+
+    char szPrompt[256];
+    sprintf_s(szPrompt, sizeof(szPrompt),
+              "Delete schedule #%lu (define #%lu) from shard %s via SR_ShardManager (0x401B)?",
+              (unsigned long)dwSchedIdx, (unsigned long)dwDefineIdx, pShard->szName);
+    if (MessageBoxA(m_hWnd, szPrompt, "Confirm Schedule Delete", MB_YESNO | MB_ICONWARNING) != IDYES)
+        return;
+
+    BYTE abyEmptyRow[SMC_SCHED_ROW_WIRE_BYTES];
+    memset(abyEmptyRow, 0, sizeof(abyEmptyRow));
+    CMsg* pMsg = g_pSMNet->AllocMsg(OP_RELAY_SHARD_REQ);
+    WORD wInner = OP_SHARD_SCHED_CHANGE_REQ;
+    BYTE byDelete = 1; // SH_CHANGE_DELETE
+    *pMsg << pShard->wManagerID;
+    *pMsg << wInner;
+    *pMsg << byDelete;
+    *pMsg << dwDefineIdx;
+    *pMsg << dwSchedIdx;
+    pMsg->WriteBytes(abyEmptyRow, (WORD)sizeof(abyEmptyRow));
+    g_pSMNet->SendMsg(pMsg);
+
+    char szInfo[64];
+    sprintf_s(szInfo, sizeof(szInfo), "Define=%lu Sched=%lu", (unsigned long)dwDefineIdx, (unsigned long)dwSchedIdx);
+    g_SMAuditLog.Record("Events", "Delete Schedule", pShard->szName, OP_SHARD_SCHED_CHANGE_REQ, "Sent", szInfo);
+    SMLog(SM_LOG_NOTIFY, "schedule delete requested : ^3%s^0 (%s)", pShard->szName, szInfo);
+}
+
 void CSMDashboardView::ActionSendBroadcastNotice()
 {
     if (!g_pSMNet || !g_pSMNet->IsConnected())
@@ -1952,6 +2326,144 @@ bool CSMDashboardView::HandleFallbackMassiveReply(CMassiveMsg* pMassive)
 {
     if (!pMassive)
         return false;
+
+    if (pMassive->m_wOpcode == OP_SHARD_CHAR_JID_ACK)
+    {
+        BYTE byTag = 0;
+        std::string strChar;
+        DWORD dwJID = (DWORD)-1;
+        pMassive->Read(&byTag, 1);
+        ReadMassiveStdString(pMassive, strChar);
+        pMassive->Read(&dwJID, 4);
+        if (byTag == SMC_CHAR_LOOKUP_TAG)
+        {
+            char szRes[192];
+            if (dwJID != (DWORD)-1)
+            {
+                sprintf_s(szRes, sizeof(szRes), "Character '%s' is ONLINE (JID=%lu)", strChar.c_str(), (unsigned long)dwJID);
+                SMLog(SM_LOG_NOTIFY, "char lookup : ^4%s", szRes);
+                g_SMAuditLog.Record("Administration", "Lookup Online Character", strChar.c_str(), OP_SHARD_CHAR_JID_ACK, "Online", szRes);
+                if (m_nPage == SM_PAGE_USERS)
+                    MessageBoxA(m_hWnd, szRes, "Character Online Lookup", MB_ICONINFORMATION);
+            }
+            else
+            {
+                sprintf_s(szRes, sizeof(szRes), "Character '%s' is OFFLINE on queried shard", strChar.c_str());
+                SMLog(SM_LOG_NOTIFY, "char lookup : ^3%s", szRes);
+                g_SMAuditLog.Record("Administration", "Lookup Online Character", strChar.c_str(), OP_SHARD_CHAR_JID_ACK, "Offline", szRes);
+            }
+        }
+        return true;
+    }
+
+    if (pMassive->m_wOpcode == OP_SHARD_SCHED_INIT_ACK)
+    {
+        BYTE byResult = 0, byMore = 0;
+        DWORD dwTime = 0;
+        pMassive->Read(&byResult, 1);
+        pMassive->Read(&dwTime, 4);
+        pMassive->Read(&byMore, 1);
+        m_dwEvtShardTime = dwTime;
+        m_vecEvtDefines.clear();
+        char szName[SMC_SCHED_DEFINE_NAME_LEN + 1];
+        char szDesc[SMC_SCHED_DEFINE_DESC_LEN + 1];
+        while (byMore)
+        {
+            SM_SCHEDULE_DEFINE_ROW row;
+            memset(szName, 0, sizeof(szName));
+            memset(szDesc, 0, sizeof(szDesc));
+            pMassive->Read(&row.dwDefineIdx, 4);
+            pMassive->Read(szName, SMC_SCHED_DEFINE_NAME_LEN);
+            pMassive->Read(szDesc, SMC_SCHED_DEFINE_DESC_LEN);
+            row.strName = szName;
+            row.strDescription = szDesc;
+            m_vecEvtDefines.push_back(row);
+            pMassive->Read(&byMore, 1);
+        }
+        char szInfo[64];
+        sprintf_s(szInfo, sizeof(szInfo), "%u event defines loaded", (unsigned)m_vecEvtDefines.size());
+        SMLog(SM_LOG_NOTIFY, "event defines loaded : ^4%s", szInfo);
+        g_SMAuditLog.Record("Events", "Event Defines Ack", "ShardManager", OP_SHARD_SCHED_INIT_ACK, "Success", szInfo);
+        if (m_nPage == SM_PAGE_EVENTS)
+            PopulateEventDefinesList();
+        return true;
+    }
+
+    if (pMassive->m_wOpcode == OP_SHARD_SCHED_DEFINE_ACK)
+    {
+        BYTE byResult = 0, byMore = 0;
+        pMassive->Read(&byResult, 1);
+        pMassive->Read(&byMore, 1);
+        m_vecEvtSchedules.clear();
+        while (byMore)
+        {
+            SM_SCHEDULE_ENTRY_ROW row;
+            TIMESTAMP_STRUCT tsBegin, tsEnd;
+            BYTE byDOW = 0, byDay = 0, byWeek = 0, byMonth = 0;
+            int nRepInt = 0, nRepLen = 0;
+            char szName[257], szParam[2001];
+            memset(&tsBegin, 0, sizeof(tsBegin));
+            memset(&tsEnd, 0, sizeof(tsEnd));
+            memset(szName, 0, sizeof(szName));
+            memset(szParam, 0, sizeof(szParam));
+
+            pMassive->Read(&row.dwScheduleIdx, 4);
+            pMassive->Read(&row.dwDefineIdx, 4);
+            pMassive->Read(&tsBegin, sizeof(tsBegin));
+            pMassive->Read(&tsEnd, sizeof(tsEnd));
+            pMassive->Read(&row.nType, 4);
+            pMassive->Read(&row.nInterval, 4);
+            pMassive->Read(&byDOW, 1);
+            pMassive->Read(&byDay, 1);
+            pMassive->Read(&byWeek, 1);
+            pMassive->Read(&byMonth, 1);
+            pMassive->Read(&row.byHour, 1);
+            pMassive->Read(&row.byMinute, 1);
+            pMassive->Read(&row.bySecond, 1);
+            pMassive->Read(&row.nDuration, 4);
+            pMassive->Read(&nRepInt, 4);
+            pMassive->Read(&nRepLen, 4);
+            pMassive->Read(szName, 256);
+            pMassive->Read(szParam, 2000);
+
+            char szWin[64];
+            sprintf_s(szWin, sizeof(szWin), "%04d-%02d-%02d -> %04d-%02d-%02d",
+                      (int)tsBegin.year, (int)tsBegin.month, (int)tsBegin.day,
+                      (int)tsEnd.year, (int)tsEnd.month, (int)tsEnd.day);
+            row.strWindow = szWin;
+            row.strName = szName;
+            row.strParam = szParam;
+            m_vecEvtSchedules.push_back(row);
+            pMassive->Read(&byMore, 1);
+        }
+        char szInfo[64];
+        sprintf_s(szInfo, sizeof(szInfo), "%u schedule entries loaded", (unsigned)m_vecEvtSchedules.size());
+        SMLog(SM_LOG_NOTIFY, "schedules loaded : ^4%s", szInfo);
+        g_SMAuditLog.Record("Events", "Schedules Ack", "ShardManager", OP_SHARD_SCHED_DEFINE_ACK, "Success", szInfo);
+        if (m_nPage == SM_PAGE_EVENTS)
+            PopulateEventSchedulesList();
+        return true;
+    }
+
+    if (pMassive->m_wOpcode == OP_SHARD_SCHED_CHANGE_ACK)
+    {
+        BYTE byRes = 0, byChange = 0;
+        DWORD dwDef = 0, dwSched = 0;
+        BYTE abyRow[SMC_SCHED_ROW_WIRE_BYTES];
+        pMassive->Read(&byRes, 1);
+        pMassive->Read(&byChange, 1);
+        pMassive->Read(&dwDef, 4);
+        pMassive->Read(&dwSched, 4);
+        pMassive->Read(abyRow, sizeof(abyRow));
+        char szInfo[64];
+        sprintf_s(szInfo, sizeof(szInfo), "change=%u define=%lu sched=%lu", (unsigned)byChange, (unsigned long)dwDef, (unsigned long)dwSched);
+        SMLog(SM_LOG_NOTIFY, "schedule change confirmed : ^4%s", szInfo);
+        g_SMAuditLog.Record("Events", "Schedule Change Ack", "ShardManager", OP_SHARD_SCHED_CHANGE_ACK, byRes == 1 ? "Success" : "Failed", szInfo);
+        if (m_nPage == SM_PAGE_EVENTS && byRes == 1)
+            ActionQueryEventSchedules();
+        return true;
+    }
+
     if (pMassive->m_wOpcode != OP_QUERY_USER_ACK)
         return false;
 
@@ -2323,8 +2835,9 @@ void CSMDashboardView::Paint(HDC hdc)
     case SM_PAGE_CONFIG:   pszTitle = "ServiceManager Configuration";   pszSub = "Loaded ServiceManager.cfg values and session metadata (credentials redacted)"; break;
     case SM_PAGE_AUDIT:    pszTitle = "Operator Audit History";         pszSub = "Chronological trail of all administrative actions sent during this session"; break;
     case SM_PAGE_TOPOLOGY: pszTitle = "Server Topology & Inter-Server Cords"; pszSub = "Live SERVER_CORD connectivity graph from 0xB002 / 0x2005"; break;
-    case SM_PAGE_USERS:    pszTitle = "Online Users & Live Kick / Ban"; pszSub = "Query concurrent accounts via GlobalManager (0x7200) and disconnect/ban (0x7201)"; break;
+    case SM_PAGE_USERS:    pszTitle = "Online Users & Live Kick / Ban"; pszSub = "Query concurrent accounts (0x7200), disconnect/ban (0x7201) & character lookup (0x400A)"; break;
     case SM_PAGE_PLUGINS:  pszTitle = "Native Plugin Diagnostics";      pszSub = "Discovered SMPlugins\\*.dll modules, permission keys, and load status"; break;
+    case SM_PAGE_EVENTS:   pszTitle = "Events & Live Shard Schedules";  pszSub = "Live _RefScheduleDefine & _Schedule management via SR_ShardManager (0x4019/0x401A/0x401B)"; break;
     }
 
     SetBkMode(hMemDC, TRANSPARENT);
@@ -2465,6 +2978,11 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
             ActionOpenSelectedPlugin();
             return 0;
         }
+        if (pHdr && pHdr->code == NM_DBLCLK && pHdr->hwndFrom == m_hEvtDefList)
+        {
+            ActionQueryEventSchedules();
+            return 0;
+        }
         break;
     }
     case WM_COMMAND:
@@ -2512,6 +3030,10 @@ LRESULT CSMDashboardView::HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 
         case IDC_USER_QUERY_BTN:     ActionQueryOnlineUsers(); return 0;
         case IDC_USER_BAN_BTN:       ActionBanSelectedUser(); return 0;
+        case IDC_USER_CHAR_BTN:      ActionLookupCharOnline(); return 0;
+        case IDC_EVT_QUERY_DEFS_BTN:   ActionQueryEventDefines(); return 0;
+        case IDC_EVT_QUERY_SCHEDS_BTN: ActionQueryEventSchedules(); return 0;
+        case IDC_EVT_DEL_SCHED_BTN:    ActionDeleteSelectedSchedule(); return 0;
         case IDC_PLUGIN_OPEN_BTN:    ActionOpenSelectedPlugin(); return 0;
         case IDC_CFG_SAVE_BTN:       ActionSaveServiceManagerCfg(); return 0;
 

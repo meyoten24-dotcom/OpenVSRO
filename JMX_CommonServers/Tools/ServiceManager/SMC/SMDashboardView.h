@@ -34,7 +34,29 @@ struct SM_PLUGIN_INFO_ROW
     int         nNavId;         // SM_PAGE_PLUGIN_BASE + idx, or -1
 };
 
-// Multi-page native Win32 Operations Workspace for OpenVSRO SMC (11 real pages).
+struct SM_SCHEDULE_DEFINE_ROW
+{
+    DWORD       dwDefineIdx;
+    std::string strName;
+    std::string strDescription;
+};
+
+struct SM_SCHEDULE_ENTRY_ROW
+{
+    DWORD       dwScheduleIdx;
+    DWORD       dwDefineIdx;
+    int         nType;
+    int         nInterval;
+    BYTE        byHour;
+    BYTE        byMinute;
+    BYTE        bySecond;
+    int         nDuration;
+    std::string strWindow;
+    std::string strName;
+    std::string strParam;
+};
+
+// Multi-page native Win32 Operations Workspace for OpenVSRO SMC (12 real pages).
 // Every metric, status, and control reads/writes real OpenVSRO server state via
 // g_ServerArchitecture, g_pSMNet, and g_SMCSetting with permission checks and audit logging.
 class CSMDashboardView
@@ -80,6 +102,9 @@ private:
     void PopulateAuditList();
     void PopulateNoticeShards();
     void PopulateServerShardFilter();
+    void PopulateEventShards();
+    void PopulateEventDefinesList();
+    void PopulateEventSchedulesList();
 
     // Real permission-gated protocol actions
     void ActionPingAllBodies();
@@ -100,6 +125,10 @@ private:
 
     void ActionQueryOnlineUsers();
     void ActionBanSelectedUser();
+    void ActionLookupCharOnline();
+    void ActionQueryEventDefines();
+    void ActionQueryEventSchedules();
+    void ActionDeleteSelectedSchedule();
     void ActionOpenSelectedPlugin();
     void ActionSaveServiceManagerCfg();
 
@@ -162,12 +191,25 @@ private:
     HWND        m_hTopoFilterEdit;
     HWND        m_hTopoList;
 
-    // Online Users & Kick/Ban page controls (0x7200 / 0x7201)
+    // Online Users & Kick/Ban page controls (0x7200 / 0x7201 + 0x400A char lookup)
     HWND        m_hUserQueryEdit;
     HWND        m_hBtnUserQuery;
     HWND        m_hBtnUserBan;
+    HWND        m_hUserCharEdit;
+    HWND        m_hBtnUserCharCheck;
     HWND        m_hUserList;
     std::vector<SM_ONLINE_USER_ROW> m_vecOnlineUsers;
+
+    // Events & Schedules page controls (0x4019 / 0x401A / 0x401B via 0x7203)
+    HWND        m_hEvtShardCombo;
+    HWND        m_hBtnEvtQueryDefs;
+    HWND        m_hBtnEvtQueryScheds;
+    HWND        m_hBtnEvtDeleteSched;
+    HWND        m_hEvtDefList;
+    HWND        m_hEvtSchedList;
+    DWORD       m_dwEvtShardTime;
+    std::vector<SM_SCHEDULE_DEFINE_ROW> m_vecEvtDefines;
+    std::vector<SM_SCHEDULE_ENTRY_ROW>  m_vecEvtSchedules;
 
     // Plugin Manager page controls
     HWND        m_hPluginList;
