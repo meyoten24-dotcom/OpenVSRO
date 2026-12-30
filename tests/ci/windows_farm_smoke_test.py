@@ -208,8 +208,8 @@ def phase1_sql_bootstrap_and_audit(args, public_ip: str, odbc_driver: str, repor
             "FROM sys.tables t ORDER BY t.name; "
             "SELECT 'PROC|' + p.name FROM sys.procedures p ORDER BY p.name; "
             "SELECT 'VIEW|' + v.name FROM sys.views v ORDER BY v.name; "
-            "SELECT 'INDEX|' + OBJECT_NAME(i.object_id) + '.' + ISNULL(i.name,'HEAP') + '|' + i.type_desc "
-            "FROM sys.indexes i JOIN sys.tables t ON t.object_id = i.object_id WHERE i.name IS NOT NULL ORDER BY 1;"
+            "SELECT 'INDEX|' + CAST(OBJECT_NAME(i.object_id) AS NVARCHAR(128)) + '.' + CAST(ISNULL(i.name,'HEAP') AS NVARCHAR(128)) + '|' + CAST(i.type_desc AS NVARCHAR(64)) COLLATE DATABASE_DEFAULT "
+            "FROM sys.indexes i JOIN sys.tables t ON t.object_id = i.object_id WHERE i.name IS NOT NULL ORDER BY t.name, i.name;"
         )
         out = run_sqlcmd(args.sql_server, args.sql_user, args.sql_pass, database=db, query=q)
         tables, procs, views, indexes = [], [], [], []
