@@ -621,6 +621,7 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
             raise RuntimeError(f'Timed out waiting for SMC main frame. Windows: {enum_pid_windows(proc.pid)}')
 
         print(f'  [PASS] Main frame created (hwnd=0x{frame_hwnd:X}); waiting for 0xB001/0xB002 login + plugin load...', flush=True)
+        alarm_noted = False
         settle_end = time.time() + 3.5
         while time.time() < settle_end:
             if proc.poll() is not None:
@@ -628,6 +629,13 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
                 raise RuntimeError(f'smc.exe crashed or closed after connecting (rc={proc.returncode}); files={files}')
             for hwnd, cls, txt, vis in enum_pid_windows(proc.pid):
                 if cls == '#32770' and vis:
+                    if txt == 'Alarm':
+                        # Expected modeless IDD_ALARM dialog from ServerControl.dll for stopped shard bodies
+                        if not alarm_noted:
+                            print('  [PASS] ServerControl.dll live modeless "Alarm" monitor appeared; silencing via IDOK', flush=True)
+                            alarm_noted = True
+                        user32.PostMessageA(hwnd, WM_COMMAND, 1, 0)  # IDOK -> StopAlarm() + SW_HIDE
+                        continue
                     body = get_dialog_message_text(hwnd)
                     raise RuntimeError(f'SMC displayed unexpected dialog after login: title="{txt}" body="{body}"')
             time.sleep(0.25)
@@ -662,6 +670,9 @@ def phase3_native_smc_gui_smoke_test(smc_dir: str, args) -> dict:
             dismissed = False
             for hwnd, cls, txt, vis in enum_pid_windows(proc.pid):
                 if cls == '#32770' and vis:
+                    if txt == 'Alarm':
+                        user32.PostMessageA(hwnd, WM_COMMAND, 1, 0)
+                        continue
                     body = get_dialog_message_text(hwnd)
                     print(f'  [INFO] Dismissing export confirmation dialog: title="{txt}" body="{body.splitlines()[0] if body else ""}"', flush=True)
                     user32.PostMessageA(hwnd, WM_COMMAND, 1, 0)  # IDOK
